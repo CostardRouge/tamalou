@@ -12,7 +12,7 @@ const fr = {
     'Qui publie Tamalou, qui l’héberge, et ce que le jeu sait de toi : presque rien. Pas de compte, pas de cookie, une mesure d’audience anonyme.',
   intro:
     'Qui publie Tamalou, qui l’héberge, et ce que le jeu sait de toi&#160;: presque rien. Pas de compte, pas de cookie, pas de publicité.',
-  updated: 'Dernière mise à jour le 17 octobre 2026.',
+  updated: 'Dernière mise à jour le 27 novembre 2026.',
   tocAria: 'Sur cette page',
   /** Above a translation (docs/plans/languages.md § 2.8): the French version prevails. Empty in French. */
   translated: '',
@@ -36,13 +36,19 @@ const fr = {
 
   deviceTitle: 'Sur ton appareil',
   device1:
-    'Une partie seul ou à plusieurs sur un seul appareil se joue entièrement dans ton navigateur&#160;: rien n’est envoyé. Le jeu garde dans le stockage local de ton navigateur, sur cet appareil seulement, la langue, les sons et vibrations, l’apparence de tes cartes, et ta dernière mise en place (mode, prénoms, nombre et niveau des bots, règles), pour la proposer la fois suivante, ainsi que ton prénom et ton avatar (une couleur et une icône), pour ne pas avoir à les choisir de nouveau&#160;; en rejoignant une salle, ton prénom et ton avatar sont montrés aux autres joueurs de cette salle&#160;; la liste de tes parties finies sur cet appareil (date, mode, prénoms des autres joueurs, ta place, tes points, tes Tamalou), pour «&#160;Mes parties&#160;», que tu peux sauvegarder dans un fichier et restaurer&#160;; si tu joues en ligne, un jeton par salle pendant un jour, pour reprendre ta place après une coupure&#160;; et le numéro tiré au hasard des statistiques de jeu (plus bas), tant que «&#160;Reconnaître cet appareil&#160;» est activé dans les réglages.',
+    'Une partie seul ou à plusieurs sur un seul appareil se joue entièrement dans ton navigateur&#160;: rien n’est envoyé. Le jeu garde dans le stockage local de ton navigateur, sur cet appareil seulement, la langue, les sons et vibrations, l’apparence de tes cartes, et ta dernière mise en place (mode, prénoms, nombre et niveau des bots, règles), pour la proposer la fois suivante, ainsi que ton prénom et ton avatar (une couleur et une icône), pour ne pas avoir à les choisir de nouveau&#160;; en rejoignant une salle, ton prénom et ton avatar sont montrés aux autres joueurs de cette salle&#160;; la liste de tes parties finies sur cet appareil (date, mode, prénoms des autres joueurs, ta place, tes points, tes Tamalou), pour «&#160;Mes parties&#160;», que tu peux sauvegarder dans un fichier et restaurer&#160;; si tu joues en ligne, un jeton par salle pendant un jour, pour reprendre ta place après une coupure&#160;; si tu crées un profil classé, son code secret (plus bas)&#160;; et le numéro tiré au hasard des statistiques de jeu (plus bas), tant que «&#160;Reconnaître cet appareil&#160;» est activé dans les réglages.',
   device2:
     'Ouvrir le jeu range aussi ses propres fichiers dans le cache du navigateur, pour qu’il marche hors ligne&#160;: des fichiers, jamais tes données. Pour tout effacer, efface les données de ce site dans les réglages de ton navigateur.',
 
   roomsTitle: 'Salles en ligne',
   rooms1:
     'Dans une salle en ligne, le prénom que tu tapes et tes coups passent par le serveur, qui les montre aux autres joueurs de la salle (chacun ne voit que ce que les règles lui permettent de voir). Rien n’est écrit sur disque&#160;: la salle vit en mémoire et disparaît après deux heures sans activité, ou quand une partie finie n’a plus personne. Toute personne qui a le code ou le lien d’une salle peut la rejoindre ou regarder&#160;: ne mets rien de personnel dans ton prénom.',
+
+  rankedTitle: 'Profil classé',
+  ranked1:
+    'Le mode classé, en ligne seulement, est le seul où le serveur de Tamalou garde quelque chose sur un joueur, et seulement si tu crées un profil classé. Ton appareil tire alors au hasard un code secret de 25 caractères, qu’il garde dans son stockage local (et dans le fichier «&#160;Sauvegarder&#160;» de Mes parties)&#160;; le serveur n’en garde qu’une empreinte, qui ne permet pas de le retrouver. Il garde aussi un nom tiré au sort (le seul que voient les joueurs que tu ne connais pas, jamais ton prénom), ton avatar, ton niveau, le nombre de tes parties classées et trois dates&#160;: la création du profil, ta dernière visite et ta dernière partie classée. Ni e-mail, ni mot de passe, ni adresse IP.',
+  ranked2:
+    'Ce profil sert au classement que tu demandes en le créant&#160;; il n’est relié ni aux statistiques de jeu ni à la mesure d’audience. Il est effacé 13 mois après ta dernière partie classée (ou après sa création si tu n’en as jamais joué), ou tout de suite quand tu touches «&#160;Supprimer mon profil&#160;» dans l’écran Classé, où «&#160;Mes données&#160;» télécharge aussi tout ce que le serveur garde sur toi. C’est la seule donnée de Tamalou qu’on ne veut pas perdre&#160;: l’éditeur en télécharge chaque semaine une copie de sauvegarde, gardée hors de Cloudflare 13 mois au plus. Qui a ton code a ton profil&#160;: ne le donne à personne.',
 
   countTitle: 'Mesure d’audience',
   count1:
@@ -68,11 +74,11 @@ const fr = {
 
   logsTitle: 'Hébergement et abus',
   logs1:
-    'Comme tout hébergeur, Cloudflare (et GitHub pour la copie) traite ton adresse IP pour délivrer les pages et protéger le site&#160;: voir la <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>. Tamalou s’en sert pour limiter le nombre de salles qu’une même adresse peut créer par minute, sans la garder. Cloudflare conserve quelques jours des journaux techniques des appels au serveur, que l’éditeur consulte pour corriger les erreurs.',
+    'Comme tout hébergeur, Cloudflare (et GitHub pour la copie) traite ton adresse IP pour délivrer les pages et protéger le site&#160;: voir la <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>. Tamalou s’en sert pour limiter le nombre de salles qu’une même adresse peut créer et d’appels qu’elle peut faire au profil classé par minute, sans la garder. Cloudflare conserve quelques jours des journaux techniques des appels au serveur, que l’éditeur consulte pour corriger les erreurs.',
 
   rightsTitle: 'Tes droits',
   rights1:
-    'Le RGPD te permet de demander l’accès aux données qui te concernent ou leur effacement. Tamalou n’en garde aucune qui te nomme&#160;: tes réglages sont sur ton appareil, une salle en ligne s’efface d’elle-même, et les statistiques de jeu sont anonymes. Pour toute question ou demande, écris à {email}&#160;; tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr">CNIL</a>.',
+    'Le RGPD te permet de demander l’accès aux données qui te concernent ou leur effacement. Tamalou n’en garde aucune qui te nomme&#160;: tes réglages sont sur ton appareil, une salle en ligne s’efface d’elle-même, les statistiques de jeu sont anonymes, et ton profil classé, si tu en crées un, ne porte ni ton prénom ni ton e-mail&#160;: tu le télécharges et l’effaces toi-même depuis l’écran Classé. Pour toute question ou demande, écris à {email}&#160;; tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr">CNIL</a>.',
 
   licenceTitle: 'Licence',
   licence1:

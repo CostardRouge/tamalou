@@ -110,7 +110,8 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 - 2026-10-17 — Owner to try the home page's first round and quiz on his phone (the round must be winnable by a first-timer; the table is zoomed to 66 % there).
 - 2026-11-27 — **Languages, next step L1** (`docs/plans/languages.md` § 6): L0, the foundations, is done (`docs/memory/languages.md`, French and English only); next the `/translate` skill, the glossary and style guides and Spanish complete, in its own session; then L2 (it, pt, de), L3 (ja, both Chinese).
 - 2026-11-27 — Owner to judge on his phone: the globe pill and its list on the home page and the legal notice, the «Also in English» line on the French home page when the phone speaks English, the game opening in English on an English phone (French phone: French), the list in Réglages and «Report a translation» once in English.
-- 2026-11-27 — **Ranked mode, next step R0** (`docs/plans/ranking.md` § 10, ADR-0029): the ranked identity, `LadderObject`, the `/admin/` export and the legal notice's section, in its own session; then R1 (ranked against bots, the first playable step), R2 (the leaderboard), R3 (the public queue, only once `/admin/` shows enough online games). When R0 ships, rewrite C18 in `CLAUDE.md` (it says so).
+- 2026-11-27 — **Ranked mode: R0 shipped, next step R1** (`docs/plans/ranking.md` § 10, ADR-0029, `ranking.md`): ranked games against bots on the Worker (`packages/ranking` gains OpenSkill and the bots' fixed ratings from `pnpm bots`), the level in cards, `last_game` set. Then R2 (the leaderboard), R3 (the public queue, only once `/admin/` shows enough online games).
+- 2026-11-27 — Owner to judge R0 once deployed: «Classé» on the launch screen, create a profile, note the code, open it on a second phone with the code, «Tirer un autre nom», «Mes données», delete; on `/admin/`, the «Classement» card, «Télécharger l'export» (then once a week; keep the files outside Cloudflare, 13 months at most, as the legal notice promises), and «Restaurer un export» once to see it say nothing changed.
 - 2026-10-17 — The backfilled releases v0.1.0 to v0.6.0 wait on `second-brain`'s "Backfill releases" workflow, run once by the owner with his token for every repository; v0.7.0–v0.9.0 are published — ADR-0019, `architecture.md`.
 
 
@@ -125,3 +126,4 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 | `docs/memory/site.md` | touching the home page, the site's pages and addresses, SEO, the service worker's scope |
 | `docs/memory/web.md` | touching `apps/web`: screens, connection, interaction, build |
 | `docs/memory/languages.md` | touching a dictionary, the language list, detection or menu, `lock.json` and `i18n:*`, `hreflang`, the CJK type |
+| `docs/memory/ranking.md` | touching the ranked mode: `packages/ranking`, `LadderObject`, «Classé», the ladder's backup |
