@@ -7,7 +7,7 @@ const en: LegalText = {
     'Who publishes Tamalou, who hosts it, and what the game knows about you: almost nothing. No account, no cookie, anonymous audience measurement.',
   intro:
     'Who publishes Tamalou, who hosts it, and what the game knows about you: almost nothing. No account, no cookie, no ads.',
-  updated: 'Last updated on 17 October 2026.',
+  updated: 'Last updated on 27 November 2026.',
   tocAria: 'On this page',
   translated: 'This translation is given for information; the French version prevails.',
 
@@ -29,13 +29,19 @@ const en: LegalText = {
 
   deviceTitle: 'On your device',
   device1:
-    'A game solo or around one device is played entirely in your browser: nothing is sent. The game keeps in your browser’s local storage, on this device only, the language, sounds and vibrations, how your cards look, and your last setup (mode, names, number and level of bots, rules), to offer it next time, as well as your name and your avatar (a colour and an icon), so you need not pick them again; when you join a room, your name and avatar are shown to the other players in it; the list of the games you finished on this device (date, mode, the other players’ names, your place, your points, your Tamalous), for “My games”, which you can save to a file and restore; if you play online, one token per room for a day, to take your seat back after a dropout; and the game statistics’ random number (below), as long as “Recognise this device” is on in the settings.',
+    'A game solo or around one device is played entirely in your browser: nothing is sent. The game keeps in your browser’s local storage, on this device only, the language, sounds and vibrations, how your cards look, and your last setup (mode, names, number and level of bots, rules), to offer it next time, as well as your name and your avatar (a colour and an icon), so you need not pick them again; when you join a room, your name and avatar are shown to the other players in it; the list of the games you finished on this device (date, mode, the other players’ names, your place, your points, your Tamalous), for “My games”, which you can save to a file and restore; if you play online, one token per room for a day, to take your seat back after a dropout; if you create a ranked profile, its secret code (below); and the game statistics’ random number (below), as long as “Recognise this device” is on in the settings.',
   device2:
     'Opening the game also stores its own files in the browser’s cache, so that it works offline: files, never your data. To erase everything, clear this site’s data in your browser’s settings.',
 
   roomsTitle: 'Online rooms',
   rooms1:
     'In an online room, the name you type and your moves go through the server, which shows them to the other players in the room (each one sees only what the rules let them see). Nothing is written to disk: the room lives in memory and disappears after two hours without activity, or once a finished game has nobody left. Anyone with a room’s code or link can join it or watch: keep your name impersonal.',
+
+  rankedTitle: 'Ranked profile',
+  ranked1:
+    'The ranked mode, online only, is the one place where Tamalou’s server keeps something about a player, and only if you create a ranked profile. Your device then draws a secret code of 25 characters at random and keeps it in its local storage (and in the file “Save” writes from My games); the server keeps only a fingerprint of it, which cannot give it back. It also keeps a name drawn at random (the only one players you do not know see, never your own name), your avatar, your level, the number of your ranked games and three dates: when the profile was created, your last visit and your last ranked game. No e-mail, no password, no IP address.',
+  ranked2:
+    'This profile serves the ranking you ask for by creating it; it is tied neither to the game statistics nor to audience measurement. It is erased 13 months after your last ranked game (or after it was created if you never played one), or at once when you touch “Delete my profile” on the Ranked screen, where “My data” also downloads everything the server keeps about you. It is the one piece of Tamalou’s data worth not losing: every week the publisher downloads a backup copy, kept outside Cloudflare for 13 months at most. Whoever has your code has your profile: give it to no one.',
 
   countTitle: 'Audience measurement',
   count1:
@@ -61,11 +67,11 @@ const en: LegalText = {
 
   logsTitle: 'Hosting and abuse',
   logs1:
-    'Like any host, Cloudflare (and GitHub for the copy) processes your IP address to deliver the pages and protect the site: see <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>. Tamalou uses it to limit how many rooms one address can create per minute, without keeping it. Cloudflare keeps technical logs of calls to the server for a few days, which the publisher reads to fix errors.',
+    'Like any host, Cloudflare (and GitHub for the copy) processes your IP address to deliver the pages and protect the site: see <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>. Tamalou uses it to limit how many rooms one address can create, and how many calls it can make to the ranked profile, per minute, without keeping it. Cloudflare keeps technical logs of calls to the server for a few days, which the publisher reads to fix errors.',
 
   rightsTitle: 'Your rights',
   rights1:
-    'The GDPR lets you ask for access to the data about you, or for its deletion. Tamalou keeps none that names you: your settings are on your device, an online room erases itself, and the game statistics are anonymous. For any question or request, write to {email}; you can also lodge a complaint with the <a href="https://www.cnil.fr">CNIL</a>.',
+    'The GDPR lets you ask for access to the data about you, or for its deletion. Tamalou keeps none that names you: your settings are on your device, an online room erases itself, the game statistics are anonymous, and your ranked profile, if you create one, carries neither your name nor your e-mail: you download it and erase it yourself from the Ranked screen. For any question or request, write to {email}; you can also lodge a complaint with the <a href="https://www.cnil.fr">CNIL</a>.',
 
   licenceTitle: 'Licence',
   licence1:
