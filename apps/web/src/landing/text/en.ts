@@ -8,6 +8,7 @@ const en: LandingText = {
   navAria: 'Sections',
   navRound: 'The round',
   navValues: 'Card values',
+  navLessons: 'Lessons',
   navModes: 'Modes',
   navPlay: 'Play',
   langMenu: 'Language: {lang}',
@@ -77,6 +78,7 @@ const en: LandingText = {
   actPass: 'Let it go',
   actReplay: 'Play this round again',
   play: 'Play a real game',
+  roundLessons: 'Learn the powers',
 
   movesTitle: 'The moves of Tamalou:',
   moves: ['Peek', 'Draw', 'Swap', 'Discard', 'A power', 'Quick discard', 'Tamalou!'],
@@ -101,6 +103,12 @@ const en: LandingText = {
   quizWrong: 'Missed: {n}. Face cards are worth 10, the ace 1.',
   quizNext: 'Next hand',
   quizScore: '{good} out of {tries}',
+
+  lessonsKicker: 'And the powers?',
+  lessonsTitle: 'Eight short lessons, on the real table',
+  lessonsSub:
+    'Look at a card, swap blind, the quick discard, the right time to call: each lesson shows one move, against Malo. A mistake is forgiven.',
+  lessonsGo: 'Start the first lesson',
 
   modesTitle: 'Then play for real',
   modesSub: 'Rounds that follow one another up to 100 points, against bots or humans, or both at the same table.',

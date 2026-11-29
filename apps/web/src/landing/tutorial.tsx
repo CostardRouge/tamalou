@@ -149,7 +149,7 @@ function noteText(n: Note | null, t: LandingText): string {
   }
 }
 
-export function Tutorial({ text: t, play }: { text: LandingText; play: string }) {
+export function Tutorial({ text: t, play, lessons }: { text: LandingText; play: string; lessons: string | null }) {
   const [s, setS] = useState(freshTut);
   const current = useRef(s);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -206,6 +206,12 @@ export function Tutorial({ text: t, play }: { text: LandingText; play: string })
             <a className="btn btn-a" href={play}>
               {t.play}
             </a>
+            {/* The game's first lesson (ADR-0030): the powers and the quick discard, after this round's basics. */}
+            {lessons ? (
+              <a className="btn btn-ghost" href={lessons}>
+                {t.roundLessons}
+              </a>
+            ) : null}
           </div>
         ) : null}
         <div className="coach-moves">

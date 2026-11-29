@@ -10,6 +10,7 @@ Planned layout, filled milestone by milestone (`docs/SPEC.md` §8):
 | `packages/engine` | the reducer, seeded RNG, `viewFor`, replay | `shared` |
 | `packages/bots` | three bot levels over a `PlayerView`, and the bot-vs-bot simulation CLI | `shared`, `engine` (for legal moves on a view) |
 | `packages/room` | seats, tokens, readiness, kick, turn timers, bot takeover, expiry: pure, clock injected | `shared`, `engine`, `bots` |
+| `packages/lessons` | the lessons (ADR-0030): fixed deals, guided steps, a pure runner over the real engine | `shared`, `engine` |
 | `packages/ranking` | the ranked mode (ADR-0029): identity, generated names, levels, ranked rules (`.`, browser-safe); the `Ladder` over SQLite, its API, OpenSkill (`./server`, Worker only) | `shared`, `bots` (types and `pnpm anchors`), `zod`, `openskill` |
 | `apps/web` | React UI; `GameConnection` with `LocalConnection` and `RemoteConnection` | everything in `packages/` |
 | `apps/server` | Node `ws` adapter of `room` for LAN; serves the built web app; Docker | `room` |
