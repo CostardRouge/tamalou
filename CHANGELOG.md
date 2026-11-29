@@ -15,6 +15,10 @@ code, though the game speaks French first. Codenames are French card words, in a
   strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a short text
   with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
   midnight, and «Mes parties» keeps each one with its day.
+- «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
+  name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
+  back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and
+  «Supprimer mon profil» erases it. Ranked games against bots come next; the legal notice says what is kept.
 - «Reconnaître cet appareil» in the settings: the game statistics may carry a number your device drew at random,
   so the publisher sees how many devices come back to play. It says nothing about you, is renewed every 13 months,
   and switching it off erases it. The legal notice says so.
@@ -22,11 +26,15 @@ code, though the game speaks French first. Codenames are French card words, in a
   before. It is in «Tamalou» when you customise the rules.
 - A rule for a player left with no card: by default they now call Tamalou and the others play their last turn; the
   round can also end at once, or nothing happen, as before.
+- The game opens in your phone's or computer's language the first time, English or French for now (French when it
+  speaks neither); a language you pick by hand is always kept first.
+- «Report a translation» in the settings, outside French: an e-mail to the publisher, ready to fill.
 
 ### Changed
 
-- The home page's language link is now a small pill with a globe and the language's own name («English»,
-  «Français») instead of «EN» / «FR».
+- The home page's language link is now a small pill with a globe and the page's language in its own name
+  («Français», «English»), which opens the list of languages, each written in itself; the settings show the same
+  list. A home page in another language than yours offers its version in yours, in one line under its header.
 - A hand closes up on the cards it still holds: the dashed places of thrown cards no longer show, nor lie over the
   cards left, and a player down to one card shows one card.
 - Easy bots no longer call Tamalou on their first turns: they wait until they have played three, so a round leaves

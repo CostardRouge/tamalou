@@ -176,7 +176,7 @@ Stack retenue :
   - **Difficile** : il a une bonne mémoire, estime les cartes inconnues par probabilité, utilise les pouvoirs de façon stratégique et choisit le bon moment pour annoncer Tamalou.
 - Un bot ne voit **que sa propre vue** (`viewFor`), exactement comme un humain.
 - Ses actions sont temporisées pour qu'on puisse suivre la partie, et ses défausses rapides ont un délai réaliste.
-- **[ADR-0029]** La **Partie du jour** : chaque jour une donne, la même pour tout le monde (graine tirée de la date du téléphone, trois bots moyens, Classique en une manche) ; on partage son score et la frise de ses coups, jamais ses cartes. Puis « Défie un ami » par un lien `#defi=`.
+- **[ADR-0030]** La **Partie du jour** : chaque jour une donne, la même pour tout le monde (graine tirée de la date du téléphone, trois bots moyens, Classique en une manche) ; on partage son score et la frise de ses coups, jamais ses cartes. Puis « Défie un ami » par un lien `#defi=`.
 
 ### 5.2 Écran partagé / pass-and-play
 - Les joueurs sont sur un seul appareil (téléphone, tablette ou ordinateur).
@@ -200,6 +200,7 @@ Stack retenue :
 - **Rejouer :** on peut enchaîner une nouvelle partie avec les mêmes joueurs et les mêmes règles.
 - Option : des spectateurs, qui ne voient que les informations publiques.
 - **[ADR-0024]** Statistiques d'usage anonymes (parties lancées et terminées, modes, réglages de l'appareil, façon d'entrer dans une salle), envoyées au serveur en ligne sous le même choix que la mesure d'audience, gardées 13 mois, lisibles par le propriétaire seul sur `/admin/`, connecté par son fournisseur OpenID Connect Sésame.
+- **[ADR-0029]** **Parties classées** (décidé le 2026-11-27, construit par étapes R0–R3, `docs/plans/ranking.md`) : un écran « Classé » ouvert depuis l'écran de lancement ; un joueur classé sans compte (un secret tiré sur l'appareil et un code de récupération) ; un niveau OpenSkill montré en treize paliers, du Deux à l'As ; une partie classée se joue toujours sur le serveur, même contre des bots seuls, aux règles imposées (Classique, défausse rapide, 30 s par tour, 5 manches) ; les inconnus ne voient qu'un pseudo généré ; quitter compte comme la dernière place. **C'est la seule exception aux données éphémères** : le serveur en ligne garde les joueurs classés et leurs parties (un Durable Object), effacés après 13 mois sans partie classée ou à la demande du joueur, et sauvegardés. Une salle entre amis n'est jamais classée et ne garde toujours rien.
 
 ### 5.4 Multi LAN
 - Le même protocole que le mode en ligne, servi **localement** par `apps/server` (Node) :

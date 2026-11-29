@@ -3,7 +3,7 @@ import { type DailyChallenge, dailyChallenge, dayNumber, localDay, readStripCode
 import { HUMAN_ID, LocalConnection } from '../connection/local.ts';
 import { getSettings } from '../feedback/settings.ts';
 import { PACE_FACTOR } from '../game/pace.ts';
-import { currentLang, ordinal, plural, t } from '../i18n/index.ts';
+import { currentLocale, ordinal, plural, t } from '../i18n/index.ts';
 import { rememberedAvatar } from '../profile/avatar.ts';
 import type { PlayedGame } from '../profile/history.ts';
 
@@ -39,7 +39,7 @@ export function dailyLink(): string {
 
 /** «4 points · 1er sur 4», and how my Tamalou went if I called one. */
 export function resultLine(g: PlayedGame): string {
-  const parts = [plural('dailyPoints', g.total), t('dailyPlace', { place: ordinal(g.place), players: g.players })];
+  const parts = [plural('points', g.total), t('dailyPlace', { place: ordinal(g.place), players: g.players })];
   if (g.called > 0) parts.push(t(g.made > 0 ? 'dailyMade' : 'dailyFailed'));
   return parts.join(' · ');
 }
@@ -71,7 +71,7 @@ export async function shareResult(text: string): Promise<ShareOutcome> {
 export function dayTitle(day: string): string {
   const [y, m, d] = day.split('-').map(Number);
   const date = new Date(y ?? 2026, (m ?? 1) - 1, d ?? 1);
-  return new Intl.DateTimeFormat(currentLang(), { weekday: 'long', day: 'numeric', month: 'long' }).format(date);
+  return new Intl.DateTimeFormat(currentLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(date);
 }
 
 /** How long until the next challenge (the device's midnight), as «7 h 12». */

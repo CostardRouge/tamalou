@@ -13,12 +13,13 @@ import { CardView } from '../cards/CardView.tsx';
 import { DailyTile } from '../challenge/Daily.tsx';
 import { todayChallenge } from '../challenge/daily.ts';
 import { Overlay } from '../game/Overlay.tsx';
-import { type Key, plural, presetText, t } from '../i18n/index.ts';
+import { type Key, plural, presetText, sitePaths, t } from '../i18n/index.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import { refreshProfile, useProfile } from '../profile/avatar.ts';
 import { HistoryScreen } from '../profile/HistoryScreen.tsx';
 import { dailyResult, summarize, useHistory } from '../profile/history.ts';
 import { ProfileEditor } from '../profile/ProfileEditor.tsx';
+import { RankedScreen } from '../ranked/RankedScreen.tsx';
 import { countChanges, RulesEditor } from '../rules/RulesEditor.tsx';
 import { BUILD } from '../version.ts';
 import { fitsTable, MAX_SEATS, MODE_DEFAULTS, type Mode } from './modes.ts';
@@ -132,6 +133,8 @@ const MODE_ICON: Record<Mode, string> = {
   pass: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
   online: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',
 };
+/** «Classé»: a podium. */
+const RANKED_ICON = 'M4 20h16M5 20v-6h5v6M10 20V9h4v11M14 20v-8h5v8M12 3v3M10.5 4.5h3';
 const LEVEL_CHIP: Record<BotLevel, Key> = {
   easy: 'levelChip_easy',
   medium: 'levelChip_medium',
@@ -149,13 +152,15 @@ interface Props {
   linked?: RulesChoice | null;
   /** This page's server hosts rooms (LAN server, online): the online mode is offered. */
   online?: boolean;
+  /** This page's server is the online Worker, which keeps the ranked ladder (ADR-0029): «Classé» is offered. */
+  ranked?: boolean;
   /** Enter a room (made or typed here) under this name. */
   onRoom?: (code: string, name: string, made?: boolean) => void;
   /** Open on this mode's panel rather than on the last game (the icon's shortcuts). */
   mode?: Mode;
 }
 
-export function HomeScreen({ onPlay, onDaily, linked, online = false, onRoom, mode }: Props) {
+export function HomeScreen({ onPlay, onDaily, linked, online = false, ranked = false, onRoom, mode }: Props) {
   const withLink = (c: GameChoice) => (linked ? { ...c, preset: linked.preset, overrides: linked.overrides } : c);
   // The last game, as remembered: what "Rejouer" plays. The panel edits a copy, kept when it is played.
   const [saved, setSaved] = useState<GameChoice>(() => withLink(loadChoice()));
@@ -169,6 +174,7 @@ export function HomeScreen({ onPlay, onDaily, linked, online = false, onRoom, mo
   const [settings, setSettings] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [rankedOpen, setRankedOpen] = useState(false);
   const profile = useProfile();
   const history = useHistory();
   const played = summarize(history);
@@ -273,12 +279,28 @@ export function HomeScreen({ onPlay, onDaily, linked, online = false, onRoom, mo
             </svg>
           </button>
         ))}
+        {ranked ? (
+          <button type="button" className="mode-tile mode-ranked" onClick={() => setRankedOpen(true)}>
+            <span className="mode-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={RANKED_ICON} />
+              </svg>
+            </span>
+            <span className="mode-words">
+              <b>{t('homeModeRanked')}</b>
+              <small>{t('homeModeRankedText')}</small>
+            </span>
+            <svg className="mode-go" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        ) : null}
       </div>
 
       <footer className="home-foot">
         {/* The site's home page (ADR-0017): what the game is, a first round, the rules; in this language. */}
-        <a href={t('siteHref')}>{t('siteLink')}</a>
-        <a href={t('legalHref')}>{t('legalLink')}</a>
+        <a href={sitePaths().home}>{t('siteLink')}</a>
+        <a href={sitePaths().legal}>{t('legalLink')}</a>
         <p className="version mono">{BUILD}</p>
       </footer>
 
@@ -323,6 +345,14 @@ export function HomeScreen({ onPlay, onDaily, linked, online = false, onRoom, mo
         <Overlay labelledBy="history-title" onClose={() => setHistoryOpen(false)}>
           <div className="panel history-panel">
             <HistoryScreen avatar={profile.avatar ?? MY_FALLBACK} onClose={() => setHistoryOpen(false)} />
+          </div>
+        </Overlay>
+      ) : null}
+
+      {rankedOpen ? (
+        <Overlay labelledBy="ranked-title" onClose={() => setRankedOpen(false)}>
+          <div className="panel ranked-panel">
+            <RankedScreen avatar={profile.avatar ?? MY_FALLBACK} onClose={() => setRankedOpen(false)} />
           </div>
         </Overlay>
       ) : null}

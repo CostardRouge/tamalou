@@ -1,6 +1,6 @@
 # The daily challenge and the friend's challenge
 
-Read before touching `packages/shared/src/challenge.ts`, `packages/room/src/challenge.ts`, `apps/web/src/challenge/`, the day's tile on the launch screen or the challenge's end in `RoundOver.tsx`. The decision and the owner's picks are ADR-0029; the canvas is https://claude.ai/artifact/A7zR26WdcxrCrp62YhWBTK (private to him).
+Read before touching `packages/shared/src/challenge.ts`, `packages/room/src/challenge.ts`, `apps/web/src/challenge/`, the day's tile on the launch screen or the challenge's end in `RoundOver.tsx`. The decision and the owner's picks are ADR-0030; the canvas is https://claude.ai/artifact/A7zR26WdcxrCrp62YhWBTK (private to him).
 
 ## What makes two devices deal the same game (2026-11-29)
 
@@ -13,3 +13,8 @@ The device's local date (`localDay`), numbered from `DAILY_EPOCH` 2026-11-29 = n
 ## The strip and the shared text (2026-11-29)
 
 `turnStrip(events, me)` reads only my own `swapped` / `discarded` (+ `powerUsed` turns it into `power`) / `quickDiscard` / `quickDiscardFailed` / `tamalouCalled` (not `empty`); kept on the history line as a word (`stripCode`, `k t p q x c`). The share text is four lines (`dailyShareHead`, `resultLine`, emoji, `dailyLink()` = this page's folder + `#jour`); `#jour` only opens the game's home (dropped from the address), where the tile is first. On screen the call's square is `--b` (the Tamalou badge's colour), never green: a failed call showed green in the first cut. «Partager» uses the share sheet, else the clipboard («Copié !»).
+
+## Traps (2026-11-29)
+
+- The challenge's ADR is **0030**: the ranked mode took 0029 in a parallel session the same week; renumbered at the merge. Check the last ADR number on `main` before writing one.
+- Its texts follow ADR-0028's strict sync: a French key added or changed is translated in every ready language and stamped (`pnpm i18n:stamp en …`) in the same PR; reuse an existing key when the words are the same (`points_one/_other`, not a copy). A Playwright check of a French screen needs `locale: 'fr-FR'` on the context since L0, or the game opens in the browser's English.

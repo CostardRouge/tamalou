@@ -1,6 +1,7 @@
 import type { Messages } from './fr.ts';
 
-// English, kept in step with fr.ts by the type: ready for when the game offers a language switch (docs/SPEC.md §0).
+// English, kept in step with fr.ts by the type (a missing key does not compile) and by lock.json (a key whose French
+// changed since it was translated fails the tests: pnpm i18n:status, ADR-0028).
 
 export const en: Messages = {
   appName: 'Tamalou',
@@ -150,6 +151,7 @@ export const en: Messages = {
   // Captions under the action bar's icon buttons: one short word.
   barTake: 'Discard',
   barCall: 'Tamalou',
+  badgeCaller: 'Tamalou',
   barQuick: 'Quick',
   barSkip: 'Skip',
   barKeep: 'Keep',
@@ -691,6 +693,53 @@ export const en: Messages = {
   historyRestored_one: '{n} game added.',
   historyRestored_other: '{n} games added.',
   historyRestoreBad: 'This file is not a Tamalou backup.',
+  historyRankedRestored: 'Ranked profile found.',
+
+  // «Classé» (ranked/RankedScreen.tsx, ADR-0029)
+  ranked: 'Ranked',
+  homeModeRanked: 'Ranked',
+  homeModeRankedText: 'A level that follows you from game to game.',
+  rankedIntroTitle: 'A level that follows you',
+  rankedIntro:
+    'Play ranked games and climb from Two to Ace. Your level follows you from game to game, and from phone to phone.',
+  rankedPointCode: 'No account, no e-mail: a recovery code is enough.',
+  rankedPointName: 'Strangers see a name drawn at random, never your own.',
+  rankedPointSoon: 'Ranked games against bots are coming soon.',
+  rankedCreate: 'Create my ranked profile',
+  rankedHaveCode: 'I already have a code',
+  rankedKept: 'What Tamalou keeps, and for how long',
+  rankedCodeLabel: 'Your recovery code',
+  rankedRestore: 'Find my profile',
+  rankedBack: 'Back',
+  rankedNameHint: 'The name other players see',
+  rankedRedraw: 'Draw another name',
+  rankedCalibrating: 'Calibrating',
+  rankedCalibratingText_one: '{n} ranked game of {total}',
+  rankedCalibratingText_other: '{n} ranked games of {total}',
+  rankedPlayBots: 'Against bots',
+  rankedSoon: 'soon',
+  rankedFreshTitle: 'Write down your recovery code',
+  rankedFreshText:
+    'It is the only key to your profile: without it, there is no finding it on another phone. Write it down or take a photo of it.',
+  rankedNoted: 'Done',
+  rankedCopy: 'Copy',
+  rankedCopied: 'Copied',
+  rankedShow: 'Show',
+  rankedHide: 'Hide',
+  rankedCodeInFile: 'It is also in the file “Save” writes from My games.',
+  rankedData: 'My data',
+  rankedDelete: 'Delete my profile',
+  rankedDeleteAsk: 'Erase everything? Your name, your level and your ranked games will be lost, on all your devices.',
+  rankedDeleteYes: 'Delete',
+  rankedCancel: 'Cancel',
+  rankedDeleted: 'Ranked profile deleted.',
+  rankedGone: 'Your ranked profile no longer exists: deleted, or 13 months without a ranked game.',
+  rankedErrorOffline: 'The server is not answering. Try again in a moment.',
+  rankedErrorUnknown: 'No ranked profile has this code.',
+  rankedErrorBadCode: 'This code does not have the right shape: 25 letters and digits.',
+  rankedErrorSlow: 'Too many tries: wait a minute.',
+  rankedRetry: 'Try again',
+  rankedLoading: 'Loading…',
   helloGames: 'My games',
   helloNoGames: 'None yet',
   helloGamesCount_one: '{n} game · {won} won',
@@ -700,8 +749,6 @@ export const en: Messages = {
   dailyKickerDone: 'Daily game · No. {n} · played',
   dailyText: 'The same deal for everyone: three bots, Classic, one round.',
   dailyPlay: 'Play the challenge',
-  dailyPoints_one: '{n} point',
-  dailyPoints_other: '{n} points',
   dailyPlace: '{place} of {players}',
   dailyMade: 'Tamalou! made',
   dailyFailed: 'Tamalou! failed',
@@ -747,8 +794,14 @@ export const en: Messages = {
     'Like a rare card: a holographic foil that follows the light (the mouse, or the phone’s tilt on Android), on the court cards and jokers too.',
   settings: 'Settings',
   settingsLang: 'Language',
-  langFr: 'Français',
-  langEn: 'English',
+  reportTranslation: 'Report a translation',
+  reportTranslationHint: 'A wrong word, a clumsy sentence? The e-mail is ready, just write.',
+  reportSubject: 'Tamalou: translation into {lang}',
+  reportBody: 'Language: {lang}\nVersion: {version}\n\nThe text to fix:\n\nWhat it should say:\n',
+  ordinal_one: '{n}st',
+  ordinal_two: '{n}nd',
+  ordinal_few: '{n}rd',
+  ordinal_other: '{n}th',
   settingsSound: 'Sounds',
   settingsHaptics: 'Vibrations',
   settingsCountDevice: 'Recognise this device',
@@ -813,9 +866,7 @@ export const en: Messages = {
   installed: 'Tamalou is installed: find it among your apps.',
   installIos: 'On iPhone and iPad: Share, then “Add to Home Screen”. Solo then works without a network.',
   legalLink: 'Legal notice and privacy',
-  legalHref: '../en/legal/',
   siteLink: 'About the game and its rules',
-  siteHref: '../en/',
   updateReady: 'A new version is ready.',
   updateReload: 'Reload',
   updateLater: 'Later',
@@ -823,3 +874,5 @@ export const en: Messages = {
   splashBy: '{name} calls the end of the round',
   splashByYou: 'You call the end of the round',
 };
+
+export default en;
