@@ -5,6 +5,7 @@ import './styles/tokens.css';
 import './styles/lang.css';
 import './styles/cards.css';
 import './styles/app.css';
+import './styles/path.css';
 import { language } from '@tamalou/shared/languages';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

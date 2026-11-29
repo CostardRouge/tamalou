@@ -36,6 +36,7 @@ Read with `docs/i18n/glossary.md` before translating into German (the `/translat
 - **No ending may depend on `{name}`/`{target}`**: no «{name}s Karte», no «seine/ihre» about them; «die Karte von {name}», «Karte {n} von {name}», «{name} gibt {target} eine Karte» (a bare name takes the dative without an article), «hält sie jetzt auf der Hand» instead of «in seiner Hand». Malo is fixed, so «Malos Karte» is fine on the home page.
 - A sentence with a placeholder twice in French keeps it twice, and once stays once: the test compares the placeholders as multisets, so a German rewording cannot repeat «{name}» to dodge a pronoun.
 - **The challenge (2026-11-29)**: «Son score» is «Das Ergebnis», never «Sein/Ihr Ergebnis» (the rule above: no possessive about a `{name}`); the deal a challenge sends is «die Kartenverteilung» (the cards as dealt; «das Austeilen» is the act); «Jouer le défi» is «Herausforderung annehmen» on the tile, full width, so its length is fine.
+- **The card effects' names** (`effectIris` «Schillernd» is an adjective): in a sentence they are quoted and take no article, «Effekt „Schillernd“» (the path's rewards), «„{effect}“ gewinnst du in Etappe {n} der Reise» (`effectLocked`), never a bare «Schillernd» opening a sentence.
 - «Tamalou» as a noun is neuter («ein verpatztes Tamalou»); counted calls are «Tamalou-Rufe» (the legal notice's «tes Tamalou»).
 
 ## Length

@@ -1,0 +1,167 @@
+// @vitest-environment jsdom
+import { STEPS, stepById } from '@tamalou/path';
+import type { GameEvent } from '@tamalou/shared';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { newStepGame } from '../src/App.tsx';
+import type { GameConnection } from '../src/connection/types.ts';
+import { HomeScreen } from '../src/home/HomeScreen.tsx';
+import { setLang } from '../src/i18n/index.ts';
+import { markLessonDone, resetLessonProgressCache } from '../src/lessons/progress.ts';
+import { PathScreen } from '../src/path/PathScreen.tsx';
+import { StepEnd } from '../src/path/StepEnd.tsx';
+import { pathProgress, recordPathGame, reloadPath, restorePath } from '../src/path/store.ts';
+import { botsLine, goalText, rulePills, stepTitle } from '../src/path/words.ts';
+import { historyFile, reloadHistory } from '../src/profile/history.ts';
+
+afterEach(cleanup);
+beforeEach(() => {
+  localStorage.clear();
+  resetLessonProgressCache();
+  reloadHistory();
+  reloadPath();
+});
+
+const ME = 'you';
+const won = (me = ME): GameEvent[] => [
+  { type: 'powerUsed', player: me, power: 'peekOwn', targets: [] },
+  {
+    type: 'roundEnded',
+    result: {
+      round: 1,
+      caller: null,
+      callerFailed: false,
+      scores: [{ player: me, hand: 6, scored: 6, total: 6 }],
+      eliminated: [],
+    },
+  },
+  { type: 'gameEnded', winners: [me], totals: [{ player: me, total: 6 }] },
+];
+
+/** Just what StepEnd reads of a game. */
+const fakeGame = (events: GameEvent[]) =>
+  ({ events: () => events, view: () => ({ me: ME }) }) as unknown as GameConnection;
+
+const noop = () => {};
+
+describe('the solo path on screen', () => {
+  it('opens on the first step, the others locked', () => {
+    render(<PathScreen onBack={noop} onPlay={noop} onLesson={noop} />);
+    const steps = screen.getAllByRole('button', { name: /Étape \d+/ });
+    expect(steps).toHaveLength(STEPS.length);
+    expect(steps.filter((b) => !(b as HTMLButtonElement).disabled)).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /Chapitre 1 · Étape 1, Regarder/ })).toBeTruthy();
+    expect(screen.getByText('0 étoile sur 45')).toBeTruthy();
+  });
+
+  it('shows a step’s sheet: who, three goals, the rules, the lessons, «Jouer»', () => {
+    let played = '';
+    let lesson = '';
+    render(<PathScreen onBack={noop} onPlay={(s) => (played = s.id)} onLesson={(id) => (lesson = id)} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Jouer l’étape 1' }));
+    const sheet = screen.getByRole('dialog', { name: 'Regarder' });
+    expect(within(sheet).getByText('Ada, bot facile')).toBeTruthy();
+    expect(within(sheet).getByText('Gagne la partie')).toBeTruthy();
+    expect(within(sheet).getByText('Regarde une carte avec un pouvoir')).toBeTruthy();
+    expect(within(sheet).getByText('Passe les 2 leçons de l’étape')).toBeTruthy();
+    expect(within(sheet).getByText('Débutant')).toBeTruthy();
+    fireEvent.click(within(sheet).getByRole('button', { name: /Regarder une de tes cartes/ }));
+    expect(lesson).toBe('peekOwn');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Jouer' }));
+    expect(played).toBe('look');
+  });
+
+  it('counts a game once, keeps its stars and opens the next step', () => {
+    const events = won();
+    const first = recordPathGame('look', events, ME);
+    expect(first?.met).toEqual([true, true, false]);
+    expect(first?.firstWin).toBe(true);
+    expect(recordPathGame('look', events, ME)).toBe(first);
+    markLessonDone('peekOwn');
+    markLessonDone('peekOther');
+    render(<PathScreen onBack={noop} onPlay={noop} onLesson={noop} />);
+    expect(screen.getByText('3 étoiles sur 45')).toBeTruthy();
+    expect((screen.getByRole('button', { name: /Étape 2, Échanger/ }) as HTMLButtonElement).disabled).toBe(false);
+    expect(JSON.parse(localStorage.getItem('tamalou-path') ?? '{}').stars).toEqual({ look: 3 });
+  });
+
+  it('ends a step’s game with its stars, and the effect it gives on a first win', () => {
+    const { unmount } = render(
+      <StepEnd
+        step={stepById('look') ?? (STEPS[0] as never)}
+        conn={fakeGame(won())}
+        onNext={noop}
+        onReplay={noop}
+        onMap={noop}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Étape réussie !' })).toBeTruthy();
+    expect(screen.getByText('Il manque : Passe les 2 leçons de l’étape')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Étape 2' })).toBeTruthy();
+    unmount();
+    const last = stepById('cafeFinal');
+    if (!last) throw new Error('cafeFinal');
+    render(<StepEnd step={last} conn={fakeGame(won())} onNext={noop} onReplay={noop} onMap={noop} />);
+    expect(screen.getByRole('heading', { name: 'Chapitre réussi !' })).toBeTruthy();
+    expect(screen.getByText('l’effet Irisé')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Mettre cet effet' }));
+    expect(JSON.parse(localStorage.getItem('tamalou-settings') ?? '{}').deck?.effect).toBe('iris');
+  });
+
+  it('says «Pas cette fois» on a lost game, and offers it again', () => {
+    let again = false;
+    render(
+      <StepEnd
+        step={stepById('look') ?? (STEPS[0] as never)}
+        conn={fakeGame([{ type: 'gameEnded', winners: ['bot1'], totals: [] }])}
+        onNext={noop}
+        onReplay={() => (again = true)}
+        onMap={noop}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Pas cette fois' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Rejouer l’étape' }));
+    expect(again).toBe(true);
+  });
+
+  it('shows the step to play and the counts on the launch screen', () => {
+    let opened: string | undefined = 'none';
+    render(<HomeScreen onPlay={noop} onPath={(s) => (opened = s)} />);
+    expect(screen.getByRole('heading', { name: 'Regarder' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer' }));
+    expect(opened).toBe('look');
+    expect(screen.getByText('étoile sur 45')).toBeTruthy();
+  });
+
+  it('goes into «Mes parties»’s file and comes back from it', () => {
+    recordPathGame('look', won(), ME);
+    const file = historyFile([], null, { path: pathProgress(), lessons: {} });
+    localStorage.clear();
+    reloadPath();
+    expect(pathProgress().stars).toEqual({});
+    expect(restorePath(file)).toBe(true);
+    expect(pathProgress().stars).toEqual({ look: 3 });
+    expect(restorePath('{"format":"tamalou-history"}')).toBe(false);
+  });
+
+  it('deals a step with its rules and its bots, the player first', () => {
+    const step = stepById('cafeTwo');
+    if (!step) throw new Error('cafeTwo');
+    const conn = newStepGame(step, 'Steeve');
+    const view = conn.view();
+    expect(view.players.map((p) => p.name)).toEqual(['Steeve', 'Basile', 'Cosette']);
+    expect(conn.rules.gameEnd).toMatchObject({ mode: 'rounds', rounds: 1 });
+    conn.dispose();
+  });
+});
+
+describe('the path’s words', () => {
+  it.each(['fr', 'en', 'es', 'it', 'pt', 'de'] as const)('fill every step’s sentence in %s', async (lang) => {
+    await setLang(lang, false);
+    for (const s of STEPS) {
+      const words = [stepTitle(s), botsLine(s), ...rulePills(s), ...s.goals.map((g) => goalText(g, s))];
+      for (const w of words) expect(w, `${lang} ${s.id}`).not.toMatch(/\{|pathStep_|undefined/);
+    }
+    await setLang('fr', false);
+  });
+});

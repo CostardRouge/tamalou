@@ -45,6 +45,8 @@ Pour lire le tableau : **coût** = travail d'agent + temps du propriétaire (tes
 
 **Questions pour toi** : verrouiller des cosmétiques qui sont aujourd'hui libres, ou n'en ajouter que de nouveaux ? combien d'étapes pour un premier parcours (10 ? 20 ?) ?
 
+**Lancée le 2026-11-29** (avec la piste 3) : Irisé et Holo verrouillés comme récompenses, 15 étapes, les leçons des pouvoirs au chapitre 1, une seule série (défi du jour et parcours) avec un joker. La décision est l'ADR-0032, la mémoire `docs/memory/path.md`.
+
 ## 3. Tutoriel des pouvoirs dans le jeu
 
 **L'idée** : la première manche guidée de la page d'accueil (ADR-0017) apprend les bases ; il manque les pouvoirs (regarder, échanger), la défausse rapide et l'appel « Tamalou ! ». Une suite de petites leçons jouées, qui peut devenir les premières étapes du parcours (2).

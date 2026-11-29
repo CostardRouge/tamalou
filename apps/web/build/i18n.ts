@@ -31,6 +31,8 @@ export const LOCK_FILE = resolve(web, 'src/i18n/lock.json');
 const SAME_EVERYWHERE: Record<Catalog, string[]> = {
   game: [
     'appName',
+    // «≈ {n} min»: the sign and the unit read the same in every language written so far.
+    'pathMinutes',
     'barCall',
     'badgeCaller',
     'lessonBot',
@@ -113,6 +115,11 @@ const SAME_IN: Partial<Record<Lang, Partial<Record<Catalog, string[]>>>> = {
   // Checked 2026-11-29 (L2), each with its reason in the translator's notes; see docs/i18n/it.md.
   it: {
     game: [
+      // The path (ADR-0032), checked: «bot facile/difficile» as botSub_*, «la finale», «manche» for a round.
+      'pathBots_easy_one',
+      'pathBots_hard_one',
+      'pathStep_final',
+      'pathRounds_one',
       'levelEasy',
       'levelHard',
       'botName',

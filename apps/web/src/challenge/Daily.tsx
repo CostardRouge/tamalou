@@ -9,6 +9,7 @@ import {
 } from '@tamalou/shared';
 import { useEffect, useState } from 'react';
 import { currentLocale, type Key, plural, t } from '../i18n/index.ts';
+import { usePathProgress } from '../path/store.ts';
 import { useProfile } from '../profile/avatar.ts';
 import { type PlayedGame, useHistory } from '../profile/history.ts';
 import { reportUsage } from '../usage.ts';
@@ -206,11 +207,13 @@ function DailyFriendButton({
 // ---------------------------------------------------------------- the streak (the owner's pick B)
 
 /**
- * The streak from «Mes parties»: the days the day's challenge was played. `playedDay` counts a day played whose game
- * the history may not hold yet (the end of the game draws before it is kept).
+ * The streak: the days the day's challenge was played («Mes parties») and, since the solo path (ADR-0032), the days a
+ * step of it was — one streak for both. `playedDay` counts a day played whose game the history may not hold yet (the
+ * end of the game draws before it is kept).
  */
 function useStreak(playedDay?: string): Streak {
-  const days = useHistory().flatMap((g) => (g.daily ? [g.daily] : []));
+  const path = usePathProgress();
+  const days = [...useHistory().flatMap((g) => (g.daily ? [g.daily] : [])), ...path.days];
   return streakOf(playedDay ? [...days, playedDay] : days, localDay(new Date()));
 }
 

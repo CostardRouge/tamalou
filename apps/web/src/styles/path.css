@@ -1,0 +1,801 @@
+/* The solo path (ADR-0032, src/path/): the map, a step's sheet, the end of a step's game, the launch screen's card and
+   the profile's counts. The owner's picks on the 2026-11-29 canvas (https://claude.ai/artifact/NwszCRWCPC4SEV6YbzZLgu).
+   Stars are gold in both themes, never the only sign of a state: a won star is also said (sr-only) and filled. */
+
+:root {
+  --star: #b87a00;
+  --star-soft: #f6e7c5;
+  --star-ink: #7a5200;
+  --streak-soft: color-mix(in srgb, var(--b) 14%, var(--surface));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --star: #f0b429;
+    --star-soft: #3a2f16;
+    --star-ink: #f6cf72;
+  }
+}
+
+:root[data-theme="dark"] {
+  --star: #f0b429;
+  --star-soft: #3a2f16;
+  --star-ink: #f6cf72;
+}
+
+/* ------------------------------------------------------------ the map */
+
+.path {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+}
+
+.path-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 16px 12px;
+  background: var(--bg);
+  box-shadow: 0 10px 16px -14px rgb(0 0 0 / 0.35);
+}
+
+.path-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.path-bar h1 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.6rem;
+}
+
+.path-bar .icon-btn {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.path-bar .icon-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.path-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--streak-soft);
+  color: var(--b-ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.path-streak svg,
+.hello-stat svg,
+.path-star-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.path-streak svg,
+.stat-days svg {
+  fill: var(--b);
+}
+
+.path-star-icon,
+.stat-stars svg {
+  fill: var(--star);
+}
+
+.path-total {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.path-meter {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+
+.path-meter i {
+  display: block;
+  height: 100%;
+  background: var(--star);
+}
+
+.path-joker {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.path-joker.used {
+  color: var(--muted);
+}
+
+.path-map {
+  position: relative;
+  margin: 8px auto 0;
+}
+
+.path-road {
+  position: absolute;
+  inset: 0;
+}
+
+.path-road line {
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.path-road .walked {
+  stroke: color-mix(in srgb, var(--a) 45%, var(--bg));
+}
+
+.path-road .ahead {
+  stroke: var(--line);
+  stroke-dasharray: 2 16;
+}
+
+.path-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid #2a2f3a;
+  border-radius: 14px;
+  background: #13151b;
+  color: #eceef3;
+}
+
+.path-banner span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.path-banner small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.path-banner b {
+  font-size: 0.95rem;
+}
+
+.path-node {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.path-node button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+
+.path-won button {
+  background: var(--a);
+  color: var(--on-accent);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--a) 70%, var(--ink));
+}
+
+.path-open button {
+  background: var(--surface);
+  color: var(--ink);
+  border: 3px solid var(--a);
+}
+
+.path-next button {
+  border-width: 5px;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--a) 18%, transparent);
+  animation: path-ring 2.4s ease-in-out infinite;
+}
+
+@keyframes path-ring {
+  50% {
+    box-shadow: 0 0 0 13px color-mix(in srgb, var(--a) 10%, transparent);
+  }
+}
+
+.path-locked button {
+  background: var(--surface-2);
+  border: 2px dashed var(--field);
+  color: var(--muted);
+}
+
+.path-locked svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.path-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.path-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--line);
+}
+
+.path-stars svg.on {
+  fill: var(--star);
+}
+
+.path-tag {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  width: 168px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.path-tag small,
+.path-card-kicker,
+.step-label,
+.step-end-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.path-tag span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.path-reward {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 150px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.path-reward .card {
+  --w: 30px;
+  flex: none;
+}
+
+.path-reward span {
+  display: grid;
+}
+
+.path-reward b {
+  color: var(--ink);
+}
+
+.path-go {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  padding: 24px 16px max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--bg) 40%);
+}
+
+.path-go .btn {
+  width: min(488px, 100%);
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-next button {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------ a step's sheet */
+
+.path-overlay .sheet {
+  animation: sheet-up 0.38s cubic-bezier(0.2, 0.9, 0.25, 1.08);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-overlay .sheet {
+    animation: none;
+  }
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.step-head > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.step-head small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sheet .step-head h2 {
+  margin: 0;
+}
+
+.step-faces {
+  display: flex;
+  flex: none;
+}
+
+.step-faces .avatar + .avatar {
+  margin-left: -14px;
+}
+
+.step-faces .avatar {
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.step-body {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 14px;
+}
+
+.step-label {
+  margin: 4px 0 -6px;
+}
+
+.step-goals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-goals li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 8px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.step-goals svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--star);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.step-goals li.won {
+  background: var(--star-soft);
+}
+
+.step-goals li.won svg {
+  fill: var(--star);
+}
+
+.step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-pills li {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-size: 0.85rem;
+}
+
+.step-lessons {
+  display: grid;
+  gap: 8px;
+}
+
+.step-lessons button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+.step-lessons small {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--a) 14%, transparent);
+  color: var(--a);
+  font-weight: 700;
+}
+
+.step-lessons .done small {
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good-ink);
+}
+
+.step-reward {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px dashed var(--field);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.step-reward .card {
+  --w: 36px;
+  flex: none;
+}
+
+/* ------------------------------------------------------------ the end of a step's game */
+
+.step-end {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  justify-items: center;
+  overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background: #0e1015;
+  color: #eceef3;
+  --star: #f0b429;
+}
+
+/* Centred while it fits; taller than the screen, it starts at the top and scrolls (a centred overflow loses its top). */
+.step-end-body {
+  margin-block: auto;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+.step-end-kicker {
+  margin: 0;
+  color: #9298a8;
+}
+
+.step-end h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 2rem;
+}
+
+.step-end-stars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-end-stars li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.step-end-stars svg {
+  width: 54px;
+  height: 54px;
+  fill: none;
+  stroke: #4a5060;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.step-end-stars li:nth-child(2) svg {
+  width: 70px;
+  height: 70px;
+}
+
+.step-end-stars li.on svg {
+  fill: var(--star);
+  stroke: var(--star);
+}
+
+.step-end-stars small {
+  position: absolute;
+  bottom: -14px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--star);
+  color: #0e1015;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.step-end-missing {
+  margin: 8px 0 0;
+  color: #9298a8;
+  font-size: 0.92rem;
+}
+
+.step-end-reward {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.step-end-card {
+  margin-bottom: 10px;
+  filter: drop-shadow(0 18px 40px rgb(122 80 255 / 0.55));
+}
+
+.step-end-card .card {
+  --w: 132px;
+}
+
+.step-end-reward small {
+  color: var(--star);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.step-end-reward b {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+}
+
+.step-end-acts {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.step-end-acts .btn-primary {
+  background: #7089ff;
+  border-color: #7089ff;
+  color: #0e1015;
+}
+
+.step-end-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.step-end-row .btn {
+  flex: 1 1 0;
+  min-width: max-content;
+  border-color: #2a2f3a;
+  background: transparent;
+  color: #eceef3;
+}
+
+.step-end-back {
+  justify-self: center;
+}
+
+/* ------------------------------------------------------------ the launch screen */
+
+.hello-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+
+.hello-stat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.hello-stat b {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+
+.hello-stat small {
+  font-size: 0.78rem;
+}
+
+.stat-days {
+  background: var(--streak-soft);
+  color: var(--b-ink);
+}
+
+.stat-stars {
+  background: var(--star-soft);
+  color: var(--star-ink);
+}
+
+.path-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #2a2f3a;
+  border-radius: 20px;
+  background: #13151b;
+  color: #eceef3;
+  box-shadow: var(--shadow);
+}
+
+.path-card .path-card-kicker {
+  margin: 0;
+  color: #9298a8;
+}
+
+.path-card-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.path-card-step > span:last-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.path-card-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 5px solid #7089ff;
+  border-radius: var(--r-pill);
+  background: #fafbfd;
+  color: #13151b;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  box-sizing: border-box;
+}
+
+.path-card h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+}
+
+.path-card small {
+  color: #9298a8;
+}
+
+.path-card-bar {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-card-bar li {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: #2a2f3a;
+}
+
+.path-card-bar li.won {
+  background: #7089ff;
+}
+
+.path-card-bar li.next {
+  background: color-mix(in srgb, #7089ff 45%, #13151b);
+}
+
+.path-card-go {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: #7089ff;
+  color: #0e1015;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* The effects still to win in «Tes cartes». */
+.segmented label.locked {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.segmented .lock-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  fill: currentColor;
+}
+
+.deck-locked {
+  display: block;
+}
