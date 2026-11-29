@@ -1,4 +1,5 @@
-// The French dictionary: the source of every key. en.ts is typed against it, so a missing key fails typecheck.
+// The French dictionary: the source of every key. Every other language (en.ts, and es.ts… loaded on demand) is typed
+// against it, so a missing key fails typecheck; lock.json records the French each one was translated from.
 // Placeholders are {name}; plurals are two keys, `_one` and `_other` (see plural() in index.ts).
 
 export const fr = {
@@ -157,6 +158,8 @@ export const fr = {
   // Captions under the action bar's icon buttons: one short word.
   barTake: 'Défausse',
   barCall: 'Tamalou',
+  /** The mark beside whoever called the round's end: the word is never translated, its writing may be (ADR-0028). */
+  badgeCaller: 'Tamalou',
   barQuick: 'Rapide',
   barSkip: 'Passer',
   barKeep: 'Garder',
@@ -712,6 +715,53 @@ export const fr = {
   historyRestored_one: '{n} partie ajoutée.',
   historyRestored_other: '{n} parties ajoutées.',
   historyRestoreBad: 'Ce fichier n’est pas une sauvegarde de Tamalou.',
+  historyRankedRestored: 'Profil classé retrouvé.',
+
+  // «Classé» (ranked/RankedScreen.tsx, ADR-0029)
+  ranked: 'Classé',
+  homeModeRanked: 'Classé',
+  homeModeRankedText: 'Un niveau qui te suit d’une partie à l’autre.',
+  rankedIntroTitle: 'Un niveau qui te suit',
+  rankedIntro:
+    'Joue des parties classées et monte du Deux à l’As. Ton niveau te suit d’une partie à l’autre, et d’un téléphone à l’autre.',
+  rankedPointCode: 'Sans compte ni e-mail : un code de récupération suffit.',
+  rankedPointName: 'Les inconnus voient un nom tiré au sort, jamais ton prénom.',
+  rankedPointSoon: 'Les parties classées contre les bots arrivent bientôt.',
+  rankedCreate: 'Créer mon profil classé',
+  rankedHaveCode: 'J’ai déjà un code',
+  rankedKept: 'Ce que Tamalou garde, et pour combien de temps',
+  rankedCodeLabel: 'Ton code de récupération',
+  rankedRestore: 'Retrouver mon profil',
+  rankedBack: 'Retour',
+  rankedNameHint: 'Le nom que voient les autres joueurs',
+  rankedRedraw: 'Tirer un autre nom',
+  rankedCalibrating: 'En calibrage',
+  rankedCalibratingText_one: '{n} partie classée sur {total}',
+  rankedCalibratingText_other: '{n} parties classées sur {total}',
+  rankedPlayBots: 'Contre les bots',
+  rankedSoon: 'bientôt',
+  rankedFreshTitle: 'Note ton code de récupération',
+  rankedFreshText:
+    'C’est la seule clé de ton profil : sans lui, impossible de le retrouver sur un autre téléphone. Note-le ou prends-le en photo.',
+  rankedNoted: 'C’est noté',
+  rankedCopy: 'Copier',
+  rankedCopied: 'Copié',
+  rankedShow: 'Afficher',
+  rankedHide: 'Masquer',
+  rankedCodeInFile: 'Il est aussi dans le fichier « Sauvegarder » de Mes parties.',
+  rankedData: 'Mes données',
+  rankedDelete: 'Supprimer mon profil',
+  rankedDeleteAsk: 'Tout effacer ? Ton nom, ton niveau et tes parties classées seront perdus, sur tous tes appareils.',
+  rankedDeleteYes: 'Supprimer',
+  rankedCancel: 'Annuler',
+  rankedDeleted: 'Profil classé supprimé.',
+  rankedGone: 'Ton profil classé n’existe plus : supprimé, ou 13 mois sans partie classée.',
+  rankedErrorOffline: 'Le serveur ne répond pas. Réessaie dans un instant.',
+  rankedErrorUnknown: 'Aucun profil classé n’a ce code.',
+  rankedErrorBadCode: 'Ce code n’a pas la bonne forme : 25 lettres et chiffres.',
+  rankedErrorSlow: 'Trop d’essais : attends une minute.',
+  rankedRetry: 'Réessayer',
+  rankedLoading: 'Chargement…',
   helloGames: 'Mes parties',
   helloNoGames: 'Aucune encore',
   helloGamesCount_one: '{n} partie · {won} gagnée',
@@ -745,8 +795,14 @@ export const fr = {
     'Comme une carte rare : un film holographique qui suit la lumière (la souris, ou l’inclinaison du téléphone sur Android), aussi sur les figures et les jokers.',
   settings: 'Réglages',
   settingsLang: 'Langue',
-  langFr: 'Français',
-  langEn: 'English',
+  reportTranslation: 'Signaler une traduction',
+  reportTranslationHint: 'Un mot faux, une phrase bancale ? L’e-mail est prêt, il n’y a qu’à écrire.',
+  reportSubject: 'Tamalou : traduction en {lang}',
+  reportBody: 'Langue : {lang}\nVersion : {version}\n\nLe texte à corriger :\n\nCe qu’il devrait dire :\n',
+  ordinal_one: '{n}er',
+  ordinal_two: '{n}e',
+  ordinal_few: '{n}e',
+  ordinal_other: '{n}e',
   settingsSound: 'Sons',
   settingsHaptics: 'Vibrations',
   settingsCountDevice: 'Reconnaître cet appareil',
@@ -811,9 +867,7 @@ export const fr = {
   installed: 'Tamalou est installé : retrouve-le parmi tes applis.',
   installIos: 'Sur iPhone et iPad : Partager, puis « Sur l’écran d’accueil ». Le solo marche ensuite sans réseau.',
   legalLink: 'Mentions légales et confidentialité',
-  legalHref: '../mentions-legales/',
   siteLink: 'Découvrir le jeu et ses règles',
-  siteHref: '../',
   updateReady: 'Une nouvelle version est prête.',
   updateReload: 'Recharger',
   updateLater: 'Plus tard',
@@ -823,3 +877,5 @@ export const fr = {
 };
 
 export type Messages = { [K in keyof typeof fr]: string };
+
+export default fr;
