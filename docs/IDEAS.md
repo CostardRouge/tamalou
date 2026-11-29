@@ -113,7 +113,7 @@ Classées de la plus rentable à la plus coûteuse pour un jeu web gratuit :
 - **Vidéos courtes** (TikTok, Reels, Shorts) : une partie filmée, un « coup de Tamalou » ; une communauté Discord pour les fidèles.
 - **Lancements ponctuels** : Product Hunt, itch.io, Reddit (r/boardgames, r/WebGames), forums de jeux de cartes.
 
-**Question pour toi** : combien de temps par semaine veux-tu y mettre toi-même ? (c'est ici que le temps du propriétaire compte le plus).
+**Lancée le 2026-11-29** : 30 minutes par semaine, TikTok, YouTube et Reddit, aucune publicité, aucune apparition, aucun budget. Le plan, ses mesures et son calendrier sont dans `docs/plans/marketing.md`.
 
 ## 10. Applications des stores (bonus)
 
