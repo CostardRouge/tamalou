@@ -9,6 +9,7 @@ import {
   gameTitle,
   messagePage,
   readSession,
+  SESAME_FAILURES,
   sesameButton,
   sessionFor,
   sign,
@@ -120,6 +121,14 @@ describe('the admin page', () => {
       '.sesame-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid #1b1813; border-radius: 10px; background: #1b1813; color: #f4f0e7; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }',
     );
     expect(sesameButton('x"y')).toContain('href="x&quot;y"');
+  });
+
+  it("says a failed sign-in in the reference's French, with « tu »", () => {
+    // SIGN_IN_MESSAGES_FR in Sésame's reference, « vous » → « tu » and its verb, nothing else.
+    expect(SESAME_FAILURES).toEqual({
+      expired: 'La connexion avec Sésame a pris trop de temps, ou a commencé dans un autre onglet. Réessaie.',
+      failed: 'Sésame n’a pas pu être joint, ou sa réponse n’a pas pu être vérifiée. Réessaie dans un instant.',
+    });
   });
 
   it("shows the game's icon in the tab, from the root of the Worker's assets", () => {

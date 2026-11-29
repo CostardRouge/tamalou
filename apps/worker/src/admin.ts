@@ -7,6 +7,7 @@ import {
   messagePage,
   PERIODS,
   readSession,
+  SESAME_FAILURES,
   SESSION_SECONDS,
   sessionFor,
   sign,
@@ -173,14 +174,7 @@ export async function admin(
         exp?: number;
       } | null;
       if (!saved?.verifier || !saved.state || !saved.nonce || !saved.exp || saved.exp * 1000 <= now) {
-        return html(
-          400,
-          messagePage(
-            'Connexion expirée',
-            'La connexion avec Sésame a pris trop de temps ou a commencé dans un autre onglet. Réessaie.',
-            { sesame: 'login' },
-          ),
-        );
+        return html(400, messagePage('Connexion expirée', SESAME_FAILURES.expired, { sesame: 'login' }));
       }
       const as = await server(cfg.issuer);
       const params = oauth.validateAuthResponse(as, cfg.client, url, saved.state);
@@ -321,13 +315,6 @@ export async function admin(
   } catch (error) {
     // A refused code, a provider that is down, a forged state: nothing is said about which.
     console.error('admin', error);
-    return html(
-      502,
-      messagePage(
-        'La connexion a échoué',
-        'Sésame n’a pas pu être joint, ou sa réponse n’a pas pu être vérifiée. Réessaie dans un instant.',
-        { sesame: 'login' },
-      ),
-    );
+    return html(502, messagePage('La connexion a échoué', SESAME_FAILURES.failed, { sesame: 'login' }));
   }
 }
