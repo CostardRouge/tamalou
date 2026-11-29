@@ -106,6 +106,12 @@ describe('the admin page', () => {
     expect(messagePage('A', 'B')).not.toContain('class="button"');
   });
 
+  it("shows the game's icon in the tab, from the root of the Worker's assets", () => {
+    const html = messagePage('A', 'B');
+    expect(html).toContain('<link rel="icon" href="/icon.svg" type="image/svg+xml">');
+    expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png">');
+  });
+
   it('leads home and to the game, each bar to its day, each game to its page', () => {
     const timed: UsageRow[] = [
       {
