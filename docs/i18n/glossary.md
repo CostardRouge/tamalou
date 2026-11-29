@@ -3,7 +3,7 @@
 Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before every translation, and by whoever reviews one. One row per term of the game; French is the source. A translation uses **these** words and no synonym, so that the rules, the buttons, the journal and the home page speak alike.
 
 - **Never translated**: «Tamalou» (the game's name, a noun) and the call «Tamalou !», which keeps the word and only takes the language's punctuation (`¡Tamalou!` in Spanish, `Tamalou！` in Japanese and Chinese: see the CJK note below). The bots' names are a list per language (`botNames`), never a translation of the French ones. «Malo», the home page's bot, is a name: the same everywhere.
-- **Status**: `es` (L1), `it`, `pt` and `de` (L2, 2026-11-29) are settled, each reviewed by the skill's back-translation. The CJK columns are **proposals** written with the plan's defaults (`docs/plans/languages.md` § 4), to confirm when their step (L2, L3) translates them: a step that changes one changes it here first.
+- **Status**: every column is settled: `es` (L1), `it`, `pt`, `de` (L2), `ja`, `zh-Hans`, `zh-Hant` (L3, 2026-11-29; the Traditional drafted from the Simplified by OpenCC and re-read), each reviewed by the skill's back-translation. A later change goes through `/translate` and is written here first.
 - CJK: the word «Tamalou» stays in Latin letters in Japanese and Chinese (the brand), with the language's full-width punctuation (`Tamalou！`); a katakana transcription (タマルー) may come in support on the home page only, once a native confirms it (plan § 2.6).
 
 ## The table
@@ -12,8 +12,8 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 |---|---|---|---|---|---|---|---|---|
 | Tamalou (le jeu) | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou |
 | Tamalou ! (le cri) | Tamalou! | ¡Tamalou! | Tamalou! | Tamalou! | Tamalou! | Tamalou！ | Tamalou！ | Tamalou！ |
-| annoncer Tamalou | call Tamalou | cantar Tamalou | chiamare Tamalou | pedir Tamalou | Tamalou rufen | Tamalouを宣言する | 宣布 Tamalou | 宣告 Tamalou |
-| Tamalou réussi / raté | Tamalou made / failed | Tamalou acertado / fallido | Tamalou riuscito / fallito | Tamalou certo / errado | Tamalou geschafft / verpatzt | Tamalou成功 / 失敗 | Tamalou 成功 / 失败 | Tamalou 成功 / 失敗 |
+| annoncer Tamalou | call Tamalou | cantar Tamalou | chiamare Tamalou | pedir Tamalou | Tamalou rufen | Tamalouを宣言する | 宣布Tamalou | 宣布Tamalou |
+| Tamalou réussi / raté | Tamalou made / failed | Tamalou acertado / fallido | Tamalou riuscito / fallito | Tamalou certo / errado | Tamalou geschafft / verpatzt | Tamalou成功 / 失敗 | Tamalou成功 / 失败 | Tamalou成功 / 失敗 |
 | la pioche | the draw pile | el mazo | il mazzo | o monte | der Stapel | 山札 | 牌堆 | 牌堆 |
 | piocher | draw | robar | pescare | comprar | ziehen | 引く | 摸牌 | 摸牌 |
 | la défausse | the discard | el descarte | gli scarti | o descarte | der Ablagestapel | 捨て札 | 弃牌堆 | 棄牌堆 |
@@ -28,7 +28,7 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | la main | the hand | la mano | la mano | a mão | die Hand | 手札 | 手牌 | 手牌 |
 | face cachée / visible | face down / up | boca abajo / arriba | coperta / scoperta | virada para baixo / cima | verdeckt / offen | 裏向き / 表向き | 背面朝上 / 正面朝上 | 背面朝上 / 正面朝上 |
 | le paquet (de 52) | the deck | la baraja | il mazzo di carte | o baralho | das Kartenspiel | デッキ | 一副牌 | 一副牌 |
-| le Parcours (le mode solo par étapes) | the Journey | el Recorrido | il Percorso | a Jornada | die Reise | ジャーニー | 旅程 | 旅程 |
+| le Parcours (le mode solo par étapes) | the Journey | el Recorrido | il Percorso | a Jornada | die Reise | ジャーニー | 闯关 | 闖關 |
 | une étape (du Parcours) | a step | una etapa | una tappa | uma etapa | eine Etappe | ステージ | 关卡 | 關卡 |
 | une étoile (à gagner) | a star | una estrella | una stella | uma estrela | ein Stern | 星 | 星星 | 星星 |
 | un chapitre (du Parcours) | a chapter | un capítulo | un capitolo | um capítulo | ein Kapitel | 章 | 章节 | 章節 |
@@ -62,12 +62,12 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | en calibrage | calibrating | en calibración | in calibrazione | em calibração | in Einstufung | 判定中 | 定级中 | 定級中 |
 | le code de récupération | the recovery code | el código de recuperación | il codice di recupero | o código de recuperação | der Wiederherstellungscode | 復元コード | 恢复码 | 復原碼 |
 | Mes parties | My games | Mis partidas | Le mie partite | Minhas partidas | Meine Spiele | 対戦履歴 | 我的对局 | 我的對局 |
-| la Partie du jour | the daily game | la Partida del día | la Partita del giorno | a Partida do dia | das Spiel des Tages | — | — | — |
-| un défi, défier | a challenge, challenge | un reto, retar | una sfida, sfidare | um desafio, desafiar | eine Herausforderung, herausfordern | — | — | — |
-| la donne d'un défi (les cartes telles que distribuées) | the deal | el reparto | la distribuzione | a distribuição | die Kartenverteilung (das Austeilen is the act) | — | — | — |
-| la série, d'affilée | the streak, in a row | la racha, seguidos | la serie, di fila | a sequência, seguidos | die Serie, in Folge | — | — | — |
-| le joker (de la série) | the joker | el comodín | il jolly | o coringa | der Joker | — | — | — |
-| le record | the best | el récord | il record | o recorde | der Rekord | — | — | — |
+| la Partie du jour | the daily game | la Partida del día | la Partita del giorno | a Partida do dia | das Spiel des Tages | デイリーゲーム | 每日对局 | 每日對局 |
+| un défi, défier | a challenge, challenge | un reto, retar | una sfida, sfidare | um desafio, desafiar | eine Herausforderung, herausfordern | チャレンジ、挑戦する | 挑战、挑战好友 | 挑戰、挑戰好友 |
+| la donne d'un défi (les cartes telles que distribuées) | the deal | el reparto | la distribuzione | a distribuição | die Kartenverteilung (das Austeilen is the act) | 配られたカード | 发牌 | 發牌 |
+| la série, d'affilée | the streak, in a row | la racha, seguidos | la serie, di fila | a sequência, seguidos | die Serie, in Folge | 連続記録、{n}日連続 | 连续{n}天 | 連續{n}天 |
+| le joker (de la série) | the joker | el comodín | il jolly | o coringa | der Joker | ジョーカー | 补签卡 | 補簽卡 |
+| le record | the best | el récord | il record | o recorde | der Rekord | 最高記録 | 最高纪录 | 最高紀錄 |
 | Réglages | Settings | Ajustes | Impostazioni | Configurações | Einstellungen | 設定 | 设置 | 設定 |
 | Affichage | Display | Presentación | Visualizzazione | Exibição | Anzeige | 表示 | 显示 | 顯示 |
 | pass-and-play (un seul appareil) | one device | un solo dispositivo | un solo dispositivo | um só aparelho | ein Gerät | 1台で | 一台设备 | 一台裝置 |
@@ -82,7 +82,7 @@ The face letters are those printed on the decks sold in the country (plan § 4):
 | Valet (V) | Jack (J) | Jota (J) | Fante (J) | Valete (J) | Bube (B) | ジャック (J) | J | J |
 | Dame (D) | Queen (Q) | Reina (Q) | Regina (Q) | Dama (Q) | Dame (D) | クイーン (Q) | Q | Q |
 | Roi (R) | King (K) | Rey (K) | Re (K) | Rei (K) | König (K) | キング (K) | K | K |
-| Joker | Joker | Comodín | Jolly | Coringa | Joker | ジョーカー | 王牌 | 鬼牌 |
+| Joker | Joker | Comodín | Jolly | Coringa | Joker | ジョーカー | 鬼牌 | 鬼牌 |
 | pique, cœur, carreau, trèfle | spades, hearts, diamonds, clubs | picas, corazones, diamantes, tréboles | picche, cuori, quadri, fiori | espadas, copas, ouros, paus | Pik, Herz, Karo, Kreuz | スペード、ハート、ダイヤ、クラブ | 黑桃、红心、方块、梅花 | 黑桃、紅心、方塊、梅花 |
 | les têtes / figures | face cards | las figuras | le figure | as figuras | die Bildkarten | 絵札 | 人头牌 | 人頭牌 |
 | le Roi rouge | the red King | el Rey rojo | il Re rosso | o Rei vermelho | der rote König | 赤のキング | 红色K | 紅色K |
@@ -96,3 +96,6 @@ The face letters are those printed on the decks sold in the country (plan § 4):
 - **es «Clasificatoria»** names the ranked mode («partida clasificatoria», «perfil de clasificatoria»), «la clasificación» its leaderboard.
 - **es «preajuste»** for a preset, since «modo» already names the game modes (solo, one device, online).
 - **es «Comodín»**, not «Joker»: the Spanish deck's word.
+- **Same rank, not same points** (the quick discard's match, «même valeur» in the game, «de même rang» on the home page): ja «同じ数字» (J Q K are counted 11 12 13 in Japan), zh «点数相同» / «點數相同»; never a word that would match a Jack with a King, which are both worth 10.
+- **ja**: the bots' level is «強さ», never «ランク» (the ranked level); «タップ» to touch, «ドラッグ» to drag a card; one device is «1台で» in short labels and «1台をみんなで» as the mode's title; decks are counted «{n}組».
+- **zh**: no space between Han characters and Latin letters or digits («宣布Tamalou», «30秒»); the launch button is «开局» / «開局», kept apart from the lessons' «开始» / «開始».

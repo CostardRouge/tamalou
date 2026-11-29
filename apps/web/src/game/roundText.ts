@@ -1,7 +1,7 @@
 import type { PlayerId, PlayerView } from '@tamalou/shared';
 import { en } from '../i18n/en.ts';
 import { fr } from '../i18n/fr.ts';
-import { t } from '../i18n/index.ts';
+import { joinList, t } from '../i18n/index.ts';
 
 // Who the end-of-round panel names, and the line under its title. The player reading it is spoken to ("Tu as réussi
 // ton Tamalou.") and their row shows their name with "(toi)" after it; on a device passed round several players,
@@ -47,7 +47,7 @@ export function roundHeadline(view: PlayerView, s: Seats): string {
       const winner = winners[0] ?? '';
       return spokenTo(winner) ? t('youWin') : t('winner', { name: s.nameOf(winner) });
     }
-    return t('winners', { names: winners.map((id) => inline(seatLabel(id, s))).join(', ') });
+    return t('winners', { names: joinList(winners.map((id) => inline(seatLabel(id, s)))) });
   }
   if (!result.caller) return t('roundNoCaller');
   if (spokenTo(result.caller)) return t(result.callerFailed ? 'roundCallerFailed_you' : 'roundCallerWon_you');

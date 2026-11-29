@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { STEPS, stepById } from '@tamalou/path';
+import { FEATS, STEPS, stepById } from '@tamalou/path';
 import type { GameEvent } from '@tamalou/shared';
+import { READY_LANGS } from '@tamalou/shared/languages';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { newStepGame } from '../src/App.tsx';
@@ -8,7 +9,7 @@ import type { GameConnection } from '../src/connection/types.ts';
 import { HomeScreen } from '../src/home/HomeScreen.tsx';
 import { setLang } from '../src/i18n/index.ts';
 import { markLessonDone, resetLessonProgressCache } from '../src/lessons/progress.ts';
-import { FeatsScreen } from '../src/path/Feats.tsx';
+import { FeatsScreen, featHow, featName } from '../src/path/Feats.tsx';
 import { PathScreen } from '../src/path/PathScreen.tsx';
 import { StepEnd } from '../src/path/StepEnd.tsx';
 import { earnGameFeats, pathProgress, recordPathGame, reloadPath, restorePath, syncFeats } from '../src/path/store.ts';
@@ -157,10 +158,11 @@ describe('the solo path on screen', () => {
 });
 
 describe('the path’s words', () => {
-  it.each(['fr', 'en', 'es', 'it', 'pt', 'de'] as const)('fill every step’s sentence in %s', async (lang) => {
+  it.each(READY_LANGS)('fill every step’s sentence and achievement in %s', async (lang) => {
     await setLang(lang, false);
     for (const s of STEPS) {
       const words = [stepTitle(s), botsLine(s), ...rulePills(s), ...s.goals.map((g) => goalText(g, s))];
+      if (s === STEPS[0]) words.push(...FEATS.flatMap((f) => [featName(f.id), featHow(f.id)]));
       for (const w of words) expect(w, `${lang} ${s.id}`).not.toMatch(/\{|pathStep_|undefined/);
     }
     await setLang('fr', false);

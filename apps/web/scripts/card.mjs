@@ -16,6 +16,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { language } from '@tamalou/shared/languages';
 import sharp from 'sharp';
 import woff2 from 'wawoff2';
 import { CARD_COPY, COLORS, OG_IMAGES } from '../build/site.ts';
@@ -43,9 +44,19 @@ const BODY = await font('@fontsource-variable/figtree', 'figtree-latin-wght-norm
 
 const escaped = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/**
+ * Japanese and Chinese have no glyph in the site's fonts: pango falls back to the system's Noto CJK of the right
+ * variant (one Han character is drawn differently in each), named after the site's font; install `fonts-noto-cjk`
+ * (Debian/Ubuntu) before drawing them. No letter-spacing for these scripts, as on the pages (styles/lang.css).
+ */
+const CJK = { ja: 'Noto Sans CJK JP', 'zh-Hans': 'Noto Sans CJK SC', 'zh-Hant': 'Noto Sans CJK TC' };
+let script = 'latin';
+
 /** A block of text as an RGBA layer: pango markup, one font, wrapped at `width` when given. */
 async function text(s, { font, weight, size, color, width = 0, lineHeight = 1.2, letterSpacing = 0 }) {
-  const markup = `<span font_family="${font.family}" weight="${weight}" size="${size * 1024}" foreground="${color}" line_height="${lineHeight}" letter_spacing="${Math.round(letterSpacing * 1024)}">${escaped(s)}</span>`;
+  const family = script === 'latin' ? font.family : `${font.family}, ${CJK[script]}`;
+  if (script !== 'latin') letterSpacing = 0;
+  const markup = `<span font_family="${family}" weight="${weight}" size="${size * 1024}" foreground="${color}" line_height="${lineHeight}" letter_spacing="${Math.round(letterSpacing * 1024)}">${escaped(s)}</span>`;
   // sharp refuses a width of 0: a block that does not wrap leaves it out.
   const wrap = width ? { width, wrap: 'word' } : {};
   const png = await sharp({ text: { text: markup, fontfile: font.path, rgba: true, dpi: 72, ...wrap } })
@@ -84,6 +95,7 @@ const pill = (width, height, color) =>
   );
 
 async function card(lang) {
+  script = language(lang).script;
   const { width, height, path } = OG_IMAGES[lang];
   const copy = CARD_COPY[lang];
   const left = 72;
@@ -100,24 +112,26 @@ async function card(lang) {
   put(name, left + 60 + 18, 60 + (60 - name.height) / 2);
 
   // Three short lines in the display face, then the sentence in the body face.
+  // CJK fonts set taller lines than the site's: a smaller title keeps the sentence clear of the button.
+  const cjk = script !== 'latin';
   const title = await text(copy.lines.join('\n'), {
     font: DISPLAY,
     weight: 800,
-    size: 72,
+    size: cjk ? 60 : 72,
     color: COLORS.ink,
     lineHeight: 1,
     letterSpacing: -2.5,
   });
-  put(title, left - 4, 158);
+  put(title, left - 4, cjk ? 150 : 158);
   const body = await text(copy.body, {
     font: BODY,
     weight: 500,
-    size: 27,
+    size: cjk ? 24 : 27,
     color: COLORS.muted,
     width: 600,
-    lineHeight: 1.3,
+    lineHeight: cjk ? 1.1 : 1.3,
   });
-  put(body, left, 158 + title.height + 26);
+  put(body, left, (cjk ? 150 : 158) + title.height + (cjk ? 14 : 26));
 
   // The button, as the home page's: ink on the page, the words in the page's own colour, and a note beside it.
   const cta = await text(copy.cta, { font: BODY, weight: 700, size: 26, color: COLORS.bg });

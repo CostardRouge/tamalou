@@ -85,6 +85,8 @@ describe('generated names', () => {
     expect(nameText('10.0.57', 'it')).toBe('Regina Astuta 057');
     expect(nameText('10.1.57', 'pt')).toBe('Dama Esperta 057');
     expect(nameText('10.5.57', 'de')).toBe('Dame Flink 057');
+    // Japanese and Chinese have no gender: the same adjective for every card.
+    for (const lang of ['ja', 'zh-Hans', 'zh-Hant'] as const) expect(nameText('10.0.57', lang)).toMatch(/057$/);
     expect(nameText('11.1.7')).toBe('Roi Malin 007');
     expect(nameText('12.13.999', 'fr')).toBe('As Rêveur 999');
   });

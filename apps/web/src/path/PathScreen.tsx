@@ -20,7 +20,7 @@ import { CardView } from '../cards/CardView.tsx';
 import { DeckStyleContext } from '../cards/classic.tsx';
 import { useSettings } from '../feedback/settings.ts';
 import { Overlay } from '../game/Overlay.tsx';
-import { plural, t } from '../i18n/index.ts';
+import { joinList, plural, t } from '../i18n/index.ts';
 import { useLessonProgress } from '../lessons/progress.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import { rememberedAvatar } from '../profile/avatar.ts';
@@ -232,8 +232,8 @@ function Node({ step, status, bits, next, x, y, onOpen, innerRef }: NodeProps) {
   const size = next ? 76 : 60;
   const label =
     status === 'locked'
-      ? `${t('pathStepN', { n })}, ${t('pathLocked', { n: n - 1 })}`
-      : `${stepKicker(step)}, ${stepTitle(step)}, ${plural('pathStarsOf', countStars(bits))}`;
+      ? joinList([t('pathStepN', { n }), t('pathLocked', { n: n - 1 })])
+      : joinList([stepKicker(step), stepTitle(step), plural('pathStarsOf', countStars(bits))]);
   const left = x < COLUMN / 2;
   return (
     <>

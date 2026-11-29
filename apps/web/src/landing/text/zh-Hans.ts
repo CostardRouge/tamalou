@@ -1,0 +1,157 @@
+import type { LandingText } from './fr.ts';
+
+/** The home page in Simplified Chinese (fr.ts is the source; docs/i18n/zh-Hans.md). */
+const zhHans: LandingText = {
+  title: 'Tamalou — 靠记忆和虚张声势的纸牌游戏，在线就能玩',
+  description:
+    '一分钟，就在这里打完你的第一局Tamalou：四张背面朝上的牌，靠记忆，也靠虚张声势，总分最低的人获胜。单人对战机器人，多人共用一台设备，局域网或在线都能玩。免费，无需账号。',
+  navAria: '目录',
+  navRound: '试玩一局',
+  navValues: '牌的分值',
+  navLessons: '课程',
+  navModes: '玩法',
+  navPlay: '开始',
+  langMenu: '语言：{lang}',
+
+  eyebrow: '边玩边学 · 一分钟',
+  heroTitle: '你的第一局Tamalou，<em>就在这里。</em>',
+  heroLead: '不用读规则：Malo，一个不太聪明的机器人，正在等你。跟着指引走，觉得自己总分最低时，就宣布“Tamalou！”。',
+
+  roundAria: '和机器人试玩一局',
+  bot: 'Malo',
+  you: '你',
+  piles: ['牌堆', '弃牌堆'],
+  splash: 'Tamalou！',
+  where: ['最左边', '中间偏左', '中间偏右', '最右边'],
+  yourSlot: '你{where}的牌',
+  botSlot: 'Malo{where}的牌',
+  points: '{who}：{n}',
+
+  tagTurn: '你的回合 · {n}',
+  tagBot: '轮到Malo',
+  tagLast: '最后一轮',
+  tagEnd: '本局结束',
+  peekTitle: '记住你右边的两张牌',
+  peekText: '点它们来查看。它们会翻回去：记性就是这个游戏的全部。',
+  waitTitle: '记牢了…',
+  waitText: '你看到的牌不会显示太久。',
+  calledTitle: 'Tamalou！',
+  calledText: 'Malo再走最后一轮，然后全部翻开。',
+  turnTitle: '轮到你了',
+  turnFirst: '从牌堆摸一张未知的牌，或者拿走弃牌堆上那张看得见的牌：{card}，值{value}分。',
+  turnNext: '摸牌、拿弃牌（{card}），或者觉得自己总分最低时，宣布“Tamalou！”。',
+  lowTitle: '牌堆快摸完了',
+  lowText: '在这局试玩里，现在正是时候：宣布“Tamalou！”。',
+  takeTitle: '你拿了{card}',
+  takeText: '从弃牌堆拿的牌必须留下：点它要换掉的那张牌。',
+  drawTitle: '你摸到{card}',
+  drawPeekOwn: '马上弃掉它：它的技能让你查看自己的一张牌。或者点一张牌，把它留下。',
+  drawPeekOther: '弃掉它，就能查看Malo的一张牌；或者点你的一张牌，把它留下。',
+  drawLow: '这是一张小牌：留下它。点你左边的一张牌，也就是你不知道的牌。',
+  drawOther: '点它要换掉的那张牌把它留下，或者弃掉它。',
+  powerOwnTitle: '技能：查看你的一张牌',
+  powerOwnText: '点那张你还不知道的牌。',
+  powerOtherTitle: '技能：查看Malo的一张牌',
+  powerOtherText: '点他的一张牌。知道他藏着什么，有助于选好宣布Tamalou的时机。',
+  quickTitle: '快速弃牌！',
+  quickText: 'Malo刚弃了{card}。你有一张点数相同的牌，而且知道它在哪儿：快点它。',
+  botTitle: 'Malo正在出手…',
+  botText: '他摸一张牌，然后留下或弃掉。',
+  winTitle: '赢了，{me}比{bot}！',
+  winText: '你的总分最低：这一局归你。真正的一场会一局接一局，打到100分为止。',
+  loseTitle: '输了：{me}比{bot}',
+  loseText: '总分不是最低却宣布Tamalou，要罚+10分。再来一次？',
+  winLine: '准备好上真正的牌桌了吗？',
+  loseLine: '等你来扳回一局。',
+
+  noteSwapOut: '你的牌进了弃牌堆：那是{card}。',
+  noteQuickHit: '少了一张牌！Malo完全没反应过来。',
+  noteQuickMiss: '这张不对。真打的话要罚一张牌；这次就算了。',
+  noteBotSwap: 'Malo换了一张牌，弃掉{card}。',
+  noteBotDiscard: 'Malo弃掉{card}。',
+
+  actDraw: '摸牌',
+  actTake: '拿弃牌',
+  actCall: 'Tamalou！',
+  actDiscard: '弃牌',
+  actPass: '放过',
+  actReplay: '重玩这一局',
+  play: '打一场真正的对局',
+  roundLessons: '学习技能',
+
+  movesTitle: 'Tamalou的几个动作：',
+  moves: ['查看', '摸牌', '交换', '弃牌', '技能', '快速弃牌', 'Tamalou！'],
+
+  // How a card is named in a sentence.
+  cardAce: '一张A',
+  cardNumber: '一张{n}',
+  cardJack: '一张J',
+  cardQueen: '一张Q',
+  cardKing: '一张{color}K',
+  red: '红色',
+  black: '黑色',
+
+  quizKicker: '小测验',
+  quizTitle: '这手牌值多少分？',
+  quizSub: '人头牌算10分，A算1分，其余按牌面算。那红色K呢？0分。总分最低的人赢下这一局。',
+  quizAria: '你的答案',
+  quizAsk: '算一算，然后选择。',
+  quizRightKing: '答对了！你也没忘记红色K算0分。',
+  quizRight: '答对了！你可以上牌桌了。',
+  quizWrongKing: '答错了：{n}。红色K算0分，不是10分。',
+  quizWrong: '答错了：{n}。人头牌算10分，A算1分。',
+  quizNext: '下一手',
+  quizScore: '{tries}题答对{good}题',
+
+  // The way into the game's lessons (ADR-0030): their titles and lines are the game's own words.
+  lessonsKicker: '那技能呢？',
+  lessonsTitle: '八节小课，在真正的牌桌上',
+  lessonsSub: '查看一张牌、盲换、快速弃牌、宣布的好时机：每节课和Malo一起练一个动作。出错也没关系。',
+  lessonsGo: '开始第一课',
+
+  // The day's challenge (ADR-0031): the band leads to the game's tile (`#jour`).
+  dailyKicker: '每日挑战',
+  dailyTitle: '同一手牌，人人都一样',
+  dailyText:
+    '每天午夜更新一局，对手是三个机器人，所有人都一样。分享你的分数和出牌步骤，绝不会分享你的牌；在同样的发牌上挑战好友，保持你的连续记录。',
+  dailyPlay: '接受挑战',
+
+  modesTitle: '接下来，来真的',
+  modesSub: '一局接一局，打到100分为止，对手可以是机器人或真人，也可以同桌混搭。',
+  modes: [
+    {
+      icon: 'bot',
+      t: '单人对战机器人',
+      p: '三种难度，从什么都记不住的机器人，到会算牌的机器人。',
+    },
+    {
+      icon: 'phone',
+      t: '共用一台设备',
+      p: '大家轮流传设备。换人时，屏幕会遮住你的牌。',
+    },
+    {
+      icon: 'home',
+      t: '在家里的局域网',
+      p: '每人用自己的设备，不需要互联网：一台小服务器加一个二维码。',
+    },
+    { icon: 'globe', t: '在线', p: '一个临时房间，分享一个房间码或链接就行。不用注册账号。' },
+  ],
+
+  bandTitle: '你的规则，你的牌桌',
+  bandText: '你家的J玩法不一样？每条规则都能在开局前设置，还能用一个链接分享。免费，无需账号，离线也能玩。',
+  bandPlay: '现在就玩',
+
+  footBy: 'Tamalou，<a href="{url}">{name}</a>制作的游戏',
+  footAria: '页脚',
+  footSource: '源代码',
+  footLegal: '法律声明',
+
+  notFoundTitle: '页面不存在 — Tamalou',
+  notFoundEyebrow: '404错误',
+  notFoundHeading: '这张牌不在这副牌里。',
+  notFoundText: '这个地址不对应Tamalou的任何页面：可能已经改了，或者混进了一个打错的字母。',
+  notFoundPlay: '开始',
+  notFoundHome: '首页',
+};
+
+export default zhHans;
