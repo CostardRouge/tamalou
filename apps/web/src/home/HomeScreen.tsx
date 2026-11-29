@@ -3,6 +3,8 @@ import { LESSONS } from '@tamalou/lessons';
 import {
   type Avatar as AvatarValue,
   type Card,
+  type DailyChallenge,
+  type FriendChallenge,
   PRESETS,
   type RuleSetInput,
   type RulesChoice,
@@ -10,6 +12,9 @@ import {
 } from '@tamalou/shared';
 import { useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
+import { DailyTile } from '../challenge/Daily.tsx';
+import { todayChallenge } from '../challenge/daily.ts';
+import { FriendInvite } from '../challenge/Friend.tsx';
 import { Overlay } from '../game/Overlay.tsx';
 import { type Key, plural, presetText, sitePaths, t } from '../i18n/index.ts';
 import { LessonsPanel } from '../lessons/LessonsPanel.tsx';
@@ -17,7 +22,7 @@ import { doneCount, markLessonsOffered, nextLesson, useLessonProgress } from '..
 import { Avatar } from '../profile/Avatar.tsx';
 import { refreshProfile, useProfile } from '../profile/avatar.ts';
 import { HistoryScreen } from '../profile/HistoryScreen.tsx';
-import { summarize, useHistory } from '../profile/history.ts';
+import { dailyResult, summarize, useHistory } from '../profile/history.ts';
 import { ProfileEditor } from '../profile/ProfileEditor.tsx';
 import { RankedScreen } from '../ranked/RankedScreen.tsx';
 import { countChanges, RulesEditor } from '../rules/RulesEditor.tsx';
@@ -149,6 +154,12 @@ const KING: Card = { id: -2, rank: 'K', suit: 'H', deck: 0 };
 
 interface Props {
   onPlay: (c: GameChoice) => void;
+  /** Play the day's challenge under this name. */
+  onDaily?: (c: DailyChallenge, name: string) => void;
+  /** A friend's challenge a link brought: shown first, played under this name, or put aside. */
+  friend?: FriendChallenge | null;
+  onFriend?: (c: FriendChallenge, name: string) => void;
+  onFriendClose?: () => void;
   /** Rules opened from a shared link. */
   linked?: RulesChoice | null;
   /** This page's server hosts rooms (LAN server, online): the online mode is offered. */
@@ -169,6 +180,10 @@ interface Props {
 
 export function HomeScreen({
   onPlay,
+  onDaily,
+  friend,
+  onFriend,
+  onFriendClose,
   linked,
   online = false,
   ranked = false,
@@ -194,7 +209,9 @@ export function HomeScreen({
   const [rankedOpen, setRankedOpen] = useState(false);
   const [lessonsOpen, setLessonsOpen] = useState(lessons);
   const profile = useProfile();
-  const played = summarize(useHistory());
+  const history = useHistory();
+  const played = summarize(history);
+  const daily = todayChallenge();
   const learned = useLessonProgress();
   // A new player is offered the lessons once (the owner's yes, 2026-11-29): no game played here, no lesson passed.
   const offer = !!onLesson && !learned.offered && played.games === 0 && doneCount(learned) === 0 && !linked && !mode;
@@ -290,6 +307,14 @@ export function HomeScreen({
             </button>
           </div>
         </section>
+      ) : null}
+
+      {daily && onDaily ? (
+        <DailyTile
+          challenge={daily}
+          result={dailyResult(history, daily.day)}
+          onPlay={() => onDaily(daily, profile.name || t('homeNameDefault'))}
+        />
       ) : null}
 
       {last ? <LastGame c={last} first={first} onPlay={() => start(last)} /> : null}
@@ -399,6 +424,16 @@ export function HomeScreen({
               }}
             />
           </div>
+        </Overlay>
+      ) : null}
+
+      {friend && onFriend ? (
+        <Overlay labelledBy="friend-title" onClose={() => onFriendClose?.()}>
+          <FriendInvite
+            c={friend}
+            onPlay={() => onFriend(friend, profile.name || t('homeNameDefault'))}
+            onClose={() => onFriendClose?.()}
+          />
         </Overlay>
       ) : null}
 

@@ -32,7 +32,25 @@ const NAMES: Record<string, string> = {
   false: 'Non',
   unknown: 'Inconnue',
   classic: 'Classique',
+  daily: 'Partie du jour',
+  friend: 'Défi d’un ami',
+  result: 'Résultat du jour',
+  invite: 'Ami défié',
+  reply: 'Score renvoyé',
 };
+
+/** The challenges (ADR-0031): the games of the day's and of a friends', what was shared, the friends' links opened. */
+function challengeCard(c: UsageSummary['challenges']): string {
+  const games = tallyCard('Défis joués', [
+    { value: 'daily', count: c.daily },
+    { value: 'friend', count: c.friend },
+  ]);
+  const opened =
+    c.opened === 0
+      ? '<p class="empty">Aucun lien de défi ouvert.</p>'
+      : `<p>${c.opened} lien${c.opened > 1 ? 's' : ''} de défi ouvert${c.opened > 1 ? 's' : ''}, dont ${c.openedPlayed} par quelqu’un qui avait déjà joué la donne.</p>`;
+  return `${games}${tallyCard('Défis partagés', c.shared)}<section class="card"><h3>Liens de défi</h3>${opened}</section>`;
+}
 
 /** Every language of the list (packages/shared languages.ts), in French: a new one must be named here to compile. */
 const LANG_NAMES: Record<Lang, string> = {
@@ -264,6 +282,8 @@ ${tallyCard('Niveau des bots', s.levels)}
 ${tallyCard('Règles de départ', s.presets)}
 ${tallyCard('Arrivée dans une salle', s.joins)}
 </div>
+<h2>Les défis</h2>
+<div class="grid">${challengeCard(s.challenges)}</div>
 <h2>Les appareils</h2>
 <p class="note">Compté sur tous les événements de la période : un appareil qui joue souvent pèse davantage.</p>
 <div class="grid">${context}</div>

@@ -190,3 +190,46 @@ describe('usage statistics', () => {
     expect(parseUsageReport({ v: 1, event: solo, ctx, deviceId: 'device001' })?.deviceId).toBe('device001');
   });
 });
+
+describe('the challenges in the statistics', () => {
+  it('reads what a challenge sends, and nothing more', () => {
+    const shared = { v: 1, event: { kind: 'challengeShared', what: 'invite' }, ctx };
+    expect(parseUsageReport(shared)).toEqual(shared);
+    expect(
+      parseUsageReport({ ...shared, event: { kind: 'challengeShared', what: 'invite', name: 'Ada' } })?.event,
+    ).toEqual({ kind: 'challengeShared', what: 'invite' });
+    expect(parseUsageReport({ ...shared, event: { kind: 'challengeShared', what: 'link' } })).toBeNull();
+    expect(parseUsageReport({ ...shared, event: { kind: 'challengeOpened', played: 'yes' } })).toBeNull();
+    expect(parseUsageReport({ ...shared, event: { ...solo, challenge: 'weekly' } })).toBeNull();
+  });
+
+  it('counts the challenges played, shared and opened', () => {
+    const rows: UsageRow[] = [
+      row('2026-11-22', { ...solo, game: 'aaaaaaaaaaaa', challenge: 'daily' }),
+      row('2026-11-22', { ...solo, challenge: 'daily' }),
+      row('2026-11-22', { ...solo, challenge: 'friend' }),
+      row('2026-11-22', solo),
+      row('2026-11-22', { kind: 'challengeShared', what: 'result' }),
+      row('2026-11-22', { kind: 'challengeShared', what: 'invite' }),
+      row('2026-11-22', { kind: 'challengeShared', what: 'invite' }),
+      row('2026-11-22', { kind: 'challengeOpened', played: false }),
+      row('2026-11-22', { kind: 'challengeOpened', played: true }),
+      row('2026-11-22', { kind: 'roomJoined', via: 'code' }),
+    ];
+    const s = summarizeUsage(rows, '2026-11-22', 7);
+    expect(s.challenges).toEqual({
+      daily: 2,
+      friend: 1,
+      shared: [
+        { value: 'invite', count: 2 },
+        { value: 'result', count: 1 },
+      ],
+      opened: 2,
+      openedPlayed: 1,
+    });
+    // A challenge's event is no way into a room.
+    expect(s.joins).toEqual([{ value: 'code', count: 1 }]);
+    expect(usageGames(rows).find((g) => g.id === 'aaaaaaaaaaaa')?.challenge).toBe('daily');
+    expect(usageGames([row('2026-11-22', solo)])[0]?.challenge).toBeNull();
+  });
+});

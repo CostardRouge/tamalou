@@ -21,6 +21,7 @@ import {
 } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { DeckPicker } from '../cards/DeckPicker.tsx';
+import type { GameChallenge } from '../challenge/daily.ts';
 import type { GameConnection } from '../connection/types.ts';
 import { getSettings, updateSettings, useSettings } from '../feedback/settings.ts';
 import { useFeedback } from '../feedback/useFeedback.ts';
@@ -76,9 +77,11 @@ interface Props {
   replayLabel?: string;
   /** Shown in the end-of-game panel (a ranked game's level). */
   ending?: ReactNode;
+  /** The table this game was dealt from, when a friend can be sent it (challenge/daily.ts). */
+  challenge?: GameChallenge;
 }
 
-export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending }: Props) {
+export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending, challenge }: Props) {
   const view = useConnection(conn);
   const rules = conn.rules;
   const events = conn.events();
@@ -944,6 +947,7 @@ export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending
           onReplay={onReplay}
           replayLabel={replayLabel}
           ending={ending}
+          challenge={challenge}
         />
       ) : null}
     </div>

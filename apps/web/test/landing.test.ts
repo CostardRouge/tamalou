@@ -131,3 +131,22 @@ describe('the way into the lessons (ADR-0030)', () => {
     expect(lessonWords('fr', 'quickMiss').sub).toBe('Ce que coûte une erreur');
   });
 });
+
+describe('the band of the day’s challenge (ADR-0031)', () => {
+  const links = {
+    play: 'play/',
+    home: './',
+    versions: [],
+    source: 'https://example.org',
+    author: { name: 'A', url: 'https://example.org' },
+  };
+
+  it('leads to the game’s tile of the day, in each language', () => {
+    for (const lang of ['fr', 'en'] as const) {
+      const html = homeBody(lang, links);
+      expect(html).toContain('id="defi"');
+      expect(html).toContain(`<a class="btn btn-a" href="play/#jour">${LANDING[lang].dailyPlay}</a>`);
+      expect(html).toContain(LANDING[lang].dailyTitle);
+    }
+  });
+});

@@ -60,6 +60,8 @@ export const UsageEventSchema = z.discriminatedUnion('kind', [
     level: z.enum(['easy', 'medium', 'hard']).nullable(),
     preset: word,
     rulesChanged: z.boolean(),
+    /** The day's challenge, or a friend's from a link (ADR-0031); absent for any other game. */
+    challenge: z.enum(['daily', 'friend']).optional(),
   }),
   z.object({
     kind: z.literal('gameEnded'),
@@ -74,6 +76,10 @@ export const UsageEventSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('roomCreated') }),
   /** A seat taken in a room, and the way in: its QR code, a shared link, the code typed, or the room just made. */
   z.object({ kind: z.literal('roomJoined'), via: z.enum(['qr', 'link', 'code', 'created']) }),
+  /** A challenge's text sent (ADR-0031): the day's result, a friend challenged, or my result sent back to them. */
+  z.object({ kind: z.literal('challengeShared'), what: z.enum(['result', 'invite', 'reply']) }),
+  /** A friend's challenge link opened, and whether this device had already played that table (the two results shown). */
+  z.object({ kind: z.literal('challengeOpened'), played: z.boolean() }),
 ]);
 export type UsageEvent = z.infer<typeof UsageEventSchema>;
 
@@ -163,6 +169,8 @@ export interface UsageGame {
   level: Extract<UsageEvent, { kind: 'gameStarted' }>['level'];
   preset: string;
   rulesChanged: boolean;
+  /** The day's challenge or a friend's, null for any other game. */
+  challenge: 'daily' | 'friend' | null;
   /** Null while no end was told (abandoned, or still going). */
   end: { day: string; time: string | null; rounds: number; minutes: number; won: boolean | null } | null;
   ctx: UsageContext;
@@ -193,6 +201,7 @@ export function usageGames(rows: readonly UsageRow[]): UsageGame[] {
       level: e.level,
       preset: e.preset,
       rulesChanged: e.rulesChanged,
+      challenge: e.challenge ?? null,
       end:
         ended && endRow
           ? {
@@ -231,6 +240,8 @@ export interface UsageSummary {
   rulesChanged: number;
   /** Ways into a room. */
   joins: Tally;
+  /** The challenges (ADR-0031): games of the day's and of a friend's, texts shared, friends' links opened. */
+  challenges: { daily: number; friend: number; shared: Tally; opened: number; openedPlayed: number };
   /** Over ended games: rounds and minutes on average, and how often the player won a solo game. */
   rounds: number;
   minutes: number;
@@ -270,6 +281,9 @@ export function summarizeUsage(rows: readonly UsageRow[], today: string, days = 
   const started: Extract<UsageEvent, { kind: 'gameStarted' }>[] = [];
   const ended: Extract<UsageEvent, { kind: 'gameEnded' }>[] = [];
   const joins: string[] = [];
+  const shared: string[] = [];
+  let opened = 0;
+  let openedPlayed = 0;
   const hours = Array.from({ length: 24 }, () => 0);
   const weekdays = Array.from({ length: 7 }, () => 0);
   for (const row of kept) {
@@ -296,9 +310,14 @@ export function summarizeUsage(rows: readonly UsageRow[], today: string, days = 
       if (d) d.ended++;
     } else if (e.kind === 'roomCreated') {
       if (d) d.rooms++;
-    } else {
+    } else if (e.kind === 'roomJoined') {
       joins.push(e.via);
       if (d) d.joins++;
+    } else if (e.kind === 'challengeShared') {
+      shared.push(e.what);
+    } else {
+      opened++;
+      if (e.played) openedPlayed++;
     }
   }
   const decided = ended.filter((e) => e.won !== null);
@@ -325,6 +344,13 @@ export function summarizeUsage(rows: readonly UsageRow[], today: string, days = 
     presets: tally(started.map((e) => e.preset)),
     rulesChanged: started.length === 0 ? 0 : started.filter((e) => e.rulesChanged).length / started.length,
     joins: tally(joins),
+    challenges: {
+      daily: started.filter((e) => e.challenge === 'daily').length,
+      friend: started.filter((e) => e.challenge === 'friend').length,
+      shared: tally(shared),
+      opened,
+      openedPlayed,
+    },
     rounds: mean(ended.map((e) => e.rounds)),
     minutes: mean(ended.map((e) => e.minutes)),
     winRate: decided.length === 0 ? null : decided.filter((e) => e.won).length / decided.length,

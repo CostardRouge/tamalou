@@ -176,6 +176,7 @@ Stack retenue :
   - **Difficile** : il a une bonne mémoire, estime les cartes inconnues par probabilité, utilise les pouvoirs de façon stratégique et choisit le bon moment pour annoncer Tamalou.
 - Un bot ne voit **que sa propre vue** (`viewFor`), exactement comme un humain.
 - Ses actions sont temporisées pour qu'on puisse suivre la partie, et ses défausses rapides ont un délai réaliste.
+- **[ADR-0031]** La **Partie du jour** : chaque jour une donne, la même pour tout le monde (graine tirée de la date du téléphone, trois bots moyens, Classique en une manche) ; on partage son score et la frise de ses coups, jamais ses cartes. Puis « Défie un ami » par un lien `#defi=`.
 
 ### 5.2 Écran partagé / pass-and-play
 - Les joueurs sont sur un seul appareil (téléphone, tablette ou ordinateur).
