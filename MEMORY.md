@@ -62,6 +62,7 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 - The journal (2026-11-24): the game master's rule `assist.log` — the whole game, the last lap of the table (default) or none; Débutant gives it all; a panel pushing the table aside on a computer, a sheet over the hand on a phone; and `assist.discardStory`, the discard laid out from an icon beside it (off, on in Débutant) — ADR-0026, `web.md`, "The journal".
 - The table's top bar (2026-11-24, the owner's pick A on a canvas): the way out, the round, the journal and «⋯» holding pause, sound, vibrations, display, rules and leaving — `web.md`, "The top bar".
 - Nine languages (2026-11-27, the owner): fr, en, es, it, pt (Brazil), de, ja, zh-Hans, zh-Hant; French the source; the game opens in the phone's language; strict sync (a French change updates every language in the same PR, a lock fails `pnpm check` on a stale key); no native reviewer, so the `/translate` skill's back-translation review and a «Signaler une traduction» link — ADR-0028, `docs/plans/languages.md` (steps L0–L4).
+- The «Partie du jour» (2026-11-29, the owner's picks on a canvas: one round, one challenge, three medium bots, local midnight; tile C, strip B, friend A, streak B): a seed from the date, the same deal on every device, the score and the strip of moves shared, never a card; «Défie un ami» (`#defi=`) and the streak with a joker come next — ADR-0029, `challenge.md`.
 - Readability: a spotlight on whose turn it is, always; confirming each move is the game master's choice (`assist.confirmMoves`, off by default) — ADR-0016, `web.md`.
 - The table's look, chosen by the owner on the 2026-10-17 canvas: one-line action bar (A), rules as cards to leaf through (B), cards flying on soft springs for every move with the others' moves told in bubbles, drag and drop with soft physics (D) and quick discard by dragging onto the discard (C) — `web.md`.
 - The launch screen (2026-10-22, the owner's pick on a canvas): the last game and "Rejouer" first, one tile per mode opening a panel with the table to set, the device's settings behind a button; the cards are dealt on the game's own table at every round, and a wide screen seats the others round an oval (2026-10-24) — `web.md`, "The launch screen".
@@ -107,6 +108,7 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 - 2026-11-24 — Owner to judge the top bar on his phone: «⋯» and its items (the sound and the vibrations switched in place), the journal beside it, the way out.
 - 2026-11-24 — Owner to judge the new rules screen on his phone and his computer: the tiles, a tile opening in place, card points and powers set on the cards, the cards seen at the start.
 - 2026-10-17 — Owner to try the home page's first round and quiz on his phone (the round must be winnable by a first-timer; the table is zoomed to 66 % there).
+- 2026-11-29 — Owner to judge the «Partie du jour» on his phone: the tile first on the launch screen, a game, the result with the strip, «Partager» into a conversation (the text, the link opening the game), the tile once played; then the next steps: «Défie un ami», the streak with its joker and the home page's band (ADR-0029).
 - 2026-11-27 — **Languages, next step L0** (`docs/plans/languages.md` § 6): the foundations, shipped with French and English only, in its own session; then L1 (the skill + Spanish), L2 (it, pt, de), L3 (ja, both Chinese).
 - 2026-10-17 — The backfilled releases v0.1.0 to v0.6.0 wait on `second-brain`'s "Backfill releases" workflow, run once by the owner with his token for every repository; v0.7.0–v0.9.0 are published — ADR-0019, `architecture.md`.
 
@@ -120,4 +122,5 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 | `docs/memory/design.md` | touching the UI's look, tokens, fonts, the card theme |
 | `docs/memory/bots.md` | touching a bot level, bot memory, the match driver, `pnpm bots` |
 | `docs/memory/site.md` | touching the home page, the site's pages and addresses, SEO, the service worker's scope |
+| `docs/memory/challenge.md` | touching the daily challenge, the friend's challenge, the seed of a day, the strip of moves, sharing a result |
 | `docs/memory/web.md` | touching `apps/web`: screens, connection, interaction, dictionaries, build |

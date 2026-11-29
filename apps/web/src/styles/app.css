@@ -166,6 +166,183 @@ button {
   stroke-linejoin: round;
 }
 
+/* The day's challenge (challenge/Daily.tsx, the owner's pick C on the 2026-11-27 canvas): a tile above the last game,
+   outlined in the accent while it waits, in green once played; the strip of moves (pick B) as coloured squares. */
+.daily-tile {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--a);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.daily-tile.done {
+  border-color: var(--good);
+}
+
+.daily-kicker {
+  margin: 0;
+  color: var(--a);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.daily-tile.done .daily-kicker {
+  color: var(--good-ink);
+}
+
+.daily-tile h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+
+.daily-tile h2::first-letter {
+  text-transform: uppercase;
+}
+
+.daily-text,
+.daily-next {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.daily-next {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.daily-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--a);
+  color: var(--on-accent);
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.daily-play svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.daily-score {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.daily-tile .daily-score {
+  font-size: 1.45rem;
+}
+
+.strip-block {
+  display: grid;
+  gap: 8px;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip li,
+.strip-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.strip-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.strip-kept {
+  background: var(--a);
+}
+.strip-thrown {
+  background: var(--field);
+}
+.strip-power {
+  background: var(--seat-3);
+}
+.strip-quick {
+  background: var(--seat-4);
+}
+.strip-penalty {
+  background: var(--bad);
+}
+.strip-call {
+  /* The Tamalou badge's colour: a call, made or not (the result line says which), never green for a failure. */
+  background: var(--b);
+}
+
+.strip-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.strip-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.daily-result {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.daily-preview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.daily-note {
+  margin: -4px 0 0;
+  font-size: 0.8rem;
+}
+
 /* The last game: one big card, ready to play again in one touch. */
 .last-game {
   position: relative;

@@ -10,6 +10,11 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Added
 
+- The «Partie du jour»: every day one deal, the same for everyone — the same cards and the same three medium bots, one
+  round of Classique. Its tile sits first on the launch screen; once played it shows your points and place, the
+  strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a short text
+  with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
+  midnight, and «Mes parties» keeps each one with its day.
 - «Reconnaître cet appareil» in the settings: the game statistics may carry a number your device drew at random,
   so the publisher sees how many devices come back to play. It says nothing about you, is renewed every 13 months,
   and switching it off erases it. The legal notice says so.

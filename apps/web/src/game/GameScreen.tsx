@@ -3,6 +3,7 @@ import {
   type Avatar as AvatarValue,
   avatarsFor,
   type Card,
+  type DailyChallenge,
   type PlayerId,
   type PlayerSeatView,
   type PlayerView,
@@ -72,9 +73,11 @@ interface Props {
   onReplay?: () => void;
   /** Online: shown above the table (a lost connection, a refused move). */
   banner?: ReactNode;
+  /** The day's challenge this game is (challenge/daily.ts). */
+  daily?: DailyChallenge;
 }
 
-export function GameScreen({ conn, onQuit, onReplay, banner }: Props) {
+export function GameScreen({ conn, onQuit, onReplay, banner, daily }: Props) {
   const view = useConnection(conn);
   const rules = conn.rules;
   const events = conn.events();
@@ -931,7 +934,15 @@ export function GameScreen({ conn, onQuit, onReplay, banner }: Props) {
       ) : null}
 
       {view.phase === 'roundOver' || view.phase === 'gameOver' ? (
-        <RoundOver view={view} conn={conn} nameOf={nameOf} onQuit={onQuit} onLeave={quit} onReplay={onReplay} />
+        <RoundOver
+          view={view}
+          conn={conn}
+          nameOf={nameOf}
+          onQuit={onQuit}
+          onLeave={quit}
+          onReplay={onReplay}
+          daily={daily}
+        />
       ) : null}
     </div>
   );

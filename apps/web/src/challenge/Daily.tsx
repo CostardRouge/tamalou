@@ -1,0 +1,137 @@
+import { type DailyChallenge, readStripCode, type StripMark } from '@tamalou/shared';
+import { useEffect, useState } from 'react';
+import { type Key, t } from '../i18n/index.ts';
+import type { PlayedGame } from '../profile/history.ts';
+import { dayTitle, resultLine, type ShareOutcome, shareResult, shareText, untilTomorrow } from './daily.ts';
+
+// What the launch screen and the end of the game show of the «Partie du jour» (the owner's picks on the 2026-11-27
+// canvas: the tile on the launch screen, C; the strip of moves, B).
+
+const MARK_KEY: Record<StripMark, Key> = {
+  kept: 'strip_kept',
+  thrown: 'strip_thrown',
+  power: 'strip_power',
+  quick: 'strip_quick',
+  penalty: 'strip_penalty',
+  call: 'strip_call',
+};
+const LEGEND: StripMark[] = ['kept', 'thrown', 'power', 'quick', 'penalty', 'call'];
+
+/** My moves as coloured squares, in order, each named for a screen reader; the legend lists the kinds it shows. */
+export function Strip({ code, legend = false }: { code: string | undefined; legend?: boolean }) {
+  const marks = readStripCode(code) ?? [];
+  if (!marks.length) return null;
+  const seen = LEGEND.filter((m) => marks.includes(m));
+  return (
+    <div className="strip-block">
+      <ol className="strip" aria-label={t('dailyStrip')}>
+        {marks.map((m, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: a move's place in the strip is what it is
+          <li key={i} className={`strip-${m}`}>
+            <span className="sr-only">{t(MARK_KEY[m])}</span>
+          </li>
+        ))}
+      </ol>
+      {legend ? (
+        <ul className="strip-legend">
+          {seen.map((m) => (
+            <li key={m}>
+              <span className={`strip-dot strip-${m}`} aria-hidden="true" />
+              {t(MARK_KEY[m])}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+/** «Partager», then for a moment «Copié !» when the text went to the clipboard. */
+export function ShareButton({ text, className }: { text: string; className: string }) {
+  const [said, setSaid] = useState<ShareOutcome>('none');
+  useEffect(() => {
+    if (said !== 'copied') return;
+    const id = setTimeout(() => setSaid('none'), 2000);
+    return () => clearTimeout(id);
+  }, [said]);
+  return (
+    <button type="button" className={className} onClick={async () => setSaid(await shareResult(text))}>
+      {said === 'copied' ? t('dailyCopied') : t('dailyShare')}
+    </button>
+  );
+}
+
+/** The time left until tomorrow's challenge, kept current. */
+function useUntilTomorrow(): string {
+  const [text, setText] = useState(() => untilTomorrow());
+  useEffect(() => {
+    const id = setInterval(() => setText(untilTomorrow()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return text;
+}
+
+/** The launch screen's tile: today's challenge to play, or how it went and the way to share it. */
+export function DailyTile({
+  challenge,
+  result,
+  onPlay,
+}: {
+  challenge: DailyChallenge;
+  result: PlayedGame | null;
+  onPlay: () => void;
+}) {
+  return (
+    <section className={`daily-tile${result ? ' done' : ''}`} aria-labelledby="daily-title">
+      <p className="daily-kicker">{t(result ? 'dailyKickerDone' : 'dailyKicker', { n: challenge.number })}</p>
+      {result ? (
+        <DailyDone challenge={challenge} result={result} />
+      ) : (
+        <DailyToPlay challenge={challenge} onPlay={onPlay} />
+      )}
+    </section>
+  );
+}
+
+function DailyToPlay({ challenge, onPlay }: { challenge: DailyChallenge; onPlay: () => void }) {
+  return (
+    <>
+      <h2 id="daily-title">{dayTitle(challenge.day)}</h2>
+      <p className="daily-text">{t('dailyText')}</p>
+      <button type="button" className="daily-play" onClick={onPlay}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4.5v15l12-7.5z" />
+        </svg>
+        {t('dailyPlay')}
+      </button>
+    </>
+  );
+}
+
+function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: PlayedGame }) {
+  const until = useUntilTomorrow();
+  return (
+    <>
+      <h2 id="daily-title" className="daily-score">
+        {resultLine(result)}
+      </h2>
+      <Strip code={result.strip} />
+      <ShareButton text={shareText(result, challenge.number)} className="daily-play" />
+      <p className="daily-next">{t('dailyNext', { time: until })}</p>
+    </>
+  );
+}
+
+/** The end of the day's game: my result, my moves with their legend, and what «Partager» sends. */
+export function DailyResult({ challenge, result }: { challenge: DailyChallenge; result: PlayedGame }) {
+  const text = shareText(result, challenge.number);
+  return (
+    <section className="daily-result" aria-label={t('dailyKicker', { n: challenge.number })}>
+      <p className="daily-score">{resultLine(result)}</p>
+      <Strip code={result.strip} legend />
+      <pre className="daily-preview mono">{text}</pre>
+      <p className="muted daily-note">{t('dailyShareNote')}</p>
+      <ShareButton text={text} className="btn btn-primary" />
+    </section>
+  );
+}

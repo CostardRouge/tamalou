@@ -1,9 +1,10 @@
-import { decodeRulesChoice, normalizeRoomCode, type RulesChoice, rulesOf } from '@tamalou/shared';
+import { type DailyChallenge, decodeRulesChoice, normalizeRoomCode, type RulesChoice, rulesOf } from '@tamalou/shared';
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { trackEvent, trackView } from './audience.ts';
 import { DeckStyleContext } from './cards/classic.tsx';
 import { useHoloTilt } from './cards/tilt.ts';
+import { newDailyGame } from './challenge/daily.ts';
 import { LocalConnection } from './connection/local.ts';
 import { serverMode } from './connection/remote.ts';
 import type { GameConnection } from './connection/types.ts';
@@ -39,6 +40,13 @@ interface Game {
   id: number;
   conn: GameConnection;
   choice: GameChoice;
+  /** The day's challenge this game is: not replayed from its end, and kept with its day. */
+  daily?: DailyChallenge;
+}
+
+/** `#jour` (the link a shared result carries) opens the game on its home screen, where the day's tile is first. */
+function dropDailyLink(): void {
+  if (globalThis.location?.hash === '#jour') history.replaceState(null, '', location.pathname + location.search);
 }
 
 /** Rules carried by a shared link (`#rules=…`), read once; the fragment is then dropped from the address. */
@@ -68,6 +76,7 @@ function setRoomLink(code: string | null) {
 export function App() {
   const [game, setGame] = useState<Game | null>(null);
   const [linked] = useState(rulesFromLink);
+  useState(dropDailyLink);
   // The icon's shortcut that opened the game, if any (ADR-0020): "Partie solo" deals at once with the remembered
   // setup, "À plusieurs" opens the home screen on pass-and-play.
   const [shortcut] = useState(readShortcut);
@@ -132,6 +141,31 @@ export function App() {
     },
     [replace],
   );
+  const playDaily = useCallback(
+    (daily: DailyChallenge, name: string) => {
+      replace({ id: Date.now(), conn: newDailyGame(daily, name), choice: choiceFor('solo'), daily });
+      startGame(
+        {
+          mode: 'solo',
+          players: 1 + daily.bots,
+          humans: 1,
+          bots: daily.bots,
+          level: daily.level,
+          preset: daily.rules.preset,
+          rulesChanged: true,
+        },
+        true,
+      );
+      trackEvent('game-started', {
+        mode: 'solo',
+        bots: daily.bots,
+        level: daily.level,
+        preset: daily.rules.preset,
+        custom: true,
+      });
+    },
+    [replace],
+  );
   // One view per screen, never a room's code (ADR-0018): the game's home, a local game, a room.
   const screen = room ? 'room' : game ? 'game' : '';
   useEffect(() => trackView(`/play/${screen}`), [screen]);
@@ -168,10 +202,16 @@ export function App() {
             onExit={exitRoom}
           />
         ) : game ? (
-          <GameScreen key={game.id} conn={game.conn} onQuit={() => replace(null)} onReplay={() => play(game.choice)} />
+          <GameScreen
+            key={game.id}
+            conn={game.conn}
+            onQuit={() => replace(null)}
+            {...(game.daily ? { daily: game.daily } : { onReplay: () => play(game.choice) })}
+          />
         ) : (
           <HomeScreen
             onPlay={play}
+            onDaily={playDaily}
             linked={linked}
             online={online}
             onRoom={enterRoom}

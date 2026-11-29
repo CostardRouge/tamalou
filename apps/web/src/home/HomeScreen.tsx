@@ -2,6 +2,7 @@ import { BOT_LEVELS, type BotLevel } from '@tamalou/bots';
 import {
   type Avatar as AvatarValue,
   type Card,
+  type DailyChallenge,
   PRESETS,
   type RuleSetInput,
   type RulesChoice,
@@ -9,12 +10,14 @@ import {
 } from '@tamalou/shared';
 import { useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
+import { DailyTile } from '../challenge/Daily.tsx';
+import { todayChallenge } from '../challenge/daily.ts';
 import { Overlay } from '../game/Overlay.tsx';
 import { type Key, plural, presetText, t } from '../i18n/index.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import { refreshProfile, useProfile } from '../profile/avatar.ts';
 import { HistoryScreen } from '../profile/HistoryScreen.tsx';
-import { summarize, useHistory } from '../profile/history.ts';
+import { dailyResult, summarize, useHistory } from '../profile/history.ts';
 import { ProfileEditor } from '../profile/ProfileEditor.tsx';
 import { countChanges, RulesEditor } from '../rules/RulesEditor.tsx';
 import { BUILD } from '../version.ts';
@@ -140,6 +143,8 @@ const KING: Card = { id: -2, rank: 'K', suit: 'H', deck: 0 };
 
 interface Props {
   onPlay: (c: GameChoice) => void;
+  /** Play the day's challenge under this name. */
+  onDaily?: (c: DailyChallenge, name: string) => void;
   /** Rules opened from a shared link. */
   linked?: RulesChoice | null;
   /** This page's server hosts rooms (LAN server, online): the online mode is offered. */
@@ -150,7 +155,7 @@ interface Props {
   mode?: Mode;
 }
 
-export function HomeScreen({ onPlay, linked, online = false, onRoom, mode }: Props) {
+export function HomeScreen({ onPlay, onDaily, linked, online = false, onRoom, mode }: Props) {
   const withLink = (c: GameChoice) => (linked ? { ...c, preset: linked.preset, overrides: linked.overrides } : c);
   // The last game, as remembered: what "Rejouer" plays. The panel edits a copy, kept when it is played.
   const [saved, setSaved] = useState<GameChoice>(() => withLink(loadChoice()));
@@ -165,7 +170,9 @@ export function HomeScreen({ onPlay, linked, online = false, onRoom, mode }: Pro
   const [profileOpen, setProfileOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const profile = useProfile();
-  const played = summarize(useHistory());
+  const history = useHistory();
+  const played = summarize(history);
+  const daily = todayChallenge();
   const set = (patch: Partial<GameChoice>) => setC((prev) => fit({ ...prev, ...patch }));
   const start = (choice: GameChoice) => {
     // A table the rules cannot deal opens its panel, which says why, instead of a game that cannot start.
@@ -229,6 +236,14 @@ export function HomeScreen({ onPlay, linked, online = false, onRoom, mode }: Pro
           </svg>
         </button>
       </section>
+
+      {daily && onDaily ? (
+        <DailyTile
+          challenge={daily}
+          result={dailyResult(history, daily.day)}
+          onPlay={() => onDaily(daily, profile.name || t('homeNameDefault'))}
+        />
+      ) : null}
 
       {last ? <LastGame c={last} first={first} onPlay={() => start(last)} /> : null}
 

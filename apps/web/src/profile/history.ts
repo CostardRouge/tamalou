@@ -1,4 +1,4 @@
-import type { GameEvent, PlayerId, PlayerView } from '@tamalou/shared';
+import { dayNumber, type GameEvent, type PlayerId, type PlayerView, readStripCode } from '@tamalou/shared';
 import { useSyncExternalStore } from 'react';
 
 // The games played on this device (the owner's pick HistoA on the 2026-11-24 canvas, ADR-0025): one line per game
@@ -28,6 +28,9 @@ export interface PlayedGame {
   /** Tamalou called, and called without failing. */
   called: number;
   made: number;
+  /** The «Partie du jour» this game was (its device's date, YYYY-MM-DD), and my moves (challenge.ts `stripCode`). */
+  daily?: string;
+  strip?: string;
 }
 
 const MODES: readonly PlayedMode[] = ['solo', 'pass', 'online'];
@@ -43,6 +46,8 @@ function readGame(raw: unknown): PlayedGame | null {
   if (!int(g.total, -10_000, 100_000) || !int(g.called, 0, 10_000) || !int(g.made, 0, 10_000)) return null;
   if (typeof g.won !== 'boolean' || !Array.isArray(g.others)) return null;
   const others = g.others.filter((n): n is string => typeof n === 'string').map((n) => n.slice(0, 20));
+  const daily = typeof g.daily === 'string' && dayNumber(g.daily) !== null ? g.daily : undefined;
+  const strip = readStripCode(g.strip) ? (g.strip as string) : undefined;
   return {
     at: g.at,
     mode: g.mode as PlayedMode,
@@ -54,6 +59,8 @@ function readGame(raw: unknown): PlayedGame | null {
     won: g.won,
     called: g.called,
     made: Math.min(g.made, g.called),
+    ...(daily ? { daily } : {}),
+    ...(strip !== undefined ? { strip } : {}),
   };
 }
 
@@ -164,6 +171,11 @@ export function recordGame(line: PlayedGame | null, events: readonly GameEvent[]
   if (!line || !end || kept.has(end)) return;
   kept.add(end);
   store([line, ...playedGames()]);
+}
+
+/** The day's challenge as this device first finished it, if it did: later games of the same deal do not count. */
+export function dailyResult(list: readonly PlayedGame[], day: string): PlayedGame | null {
+  return list.filter((g) => g.daily === day).at(-1) ?? null;
 }
 
 export interface HistorySummary {
