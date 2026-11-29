@@ -19,6 +19,23 @@ describe('setup', () => {
     expect(peeks[0]?.cards.map((c) => c.slot)).toEqual([2, 3]);
   });
 
+  it('deals a fixed stack in dealing order, then shuffles the next rounds from the seed', () => {
+    const r = parseRules({ gameEnd: { mode: 'rounds', rounds: 3 } });
+    // The last card is dealt first: a, b, a, b… then the discard; the pile's top is the card under the discard.
+    const stack = Array.from({ length: 52 }, (_, i) => 51 - i);
+    const players = [
+      { id: 'a', name: 'A' },
+      { id: 'b', name: 'B' },
+    ];
+    const { state } = createGame({ seed: 7, players, rules: r, stack });
+    expect(state.hands.a).toEqual([0, 2, 4, 6]);
+    expect(state.hands.b).toEqual([1, 3, 5, 7]);
+    expect(state.discard).toEqual([8]);
+    expect(state.deck.at(-1)).toBe(9);
+    expect(() => createGame({ seed: 7, players, rules: r, stack: stack.slice(1) })).toThrow();
+    expect(() => createGame({ seed: 7, players, rules: r, stack: [...stack.slice(1), 1] })).toThrow();
+  });
+
   it('starts play once every player is ready, and only shows the peeked cards until then', () => {
     const r = parseRules();
     const { state } = newGame(r, 2);

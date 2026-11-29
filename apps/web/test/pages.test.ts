@@ -170,12 +170,15 @@ describe('pages', () => {
       'app-installed',
       'game-over',
       'game-started',
+      'lesson-finished',
       'quiz-answered',
       'room-created',
       'rules-shared',
       'tutorial-finished',
     ]);
     expect(LEGAL.fr.count2).toContain('une installation');
+    expect(LEGAL.fr.count2).toContain('une leçon réussie');
+    expect(LEGAL.en.count2).toContain('a lesson passed');
     expect(LEGAL.en.count3).toContain('a room’s code');
   });
 });

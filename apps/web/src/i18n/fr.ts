@@ -874,6 +874,128 @@ export const fr = {
   splashTamalou: 'Tamalou !',
   splashBy: '{name} annonce la fin de la manche',
   splashByYou: 'Tu annonces la fin de la manche',
+
+  // The lessons (packages/lessons, the owner's picks of 2026-11-29): the list, the guide, the end card. A step's
+  // sentence is `lesson_<id>_<say>`, or the shared `lesson_<say>`; {ready}, {end}, {call}, {keep} are the buttons' own
+  // words, {malo} the bot's name, and every card, number and rank comes from the lesson and the rules.
+  lessonsTitle: 'Apprendre',
+  lessonsTileText: 'Les pouvoirs, la défausse rapide, Tamalou · {done}/{total}',
+  lessonsTileDone: 'Toutes les leçons réussies : rejoue celle que tu veux',
+  lessonsIntro:
+    'Huit petites leçons sur la vraie table, contre Malo. Chacune montre un geste, et une erreur est pardonnée.',
+  lessonsStart: 'Commencer : {title}',
+  lessonsContinue: 'Continuer : {title}',
+  lessonsAllDone: 'Tu as réussi toutes les leçons. Rejoue celle que tu veux.',
+  lessonsOfferTitle: 'Nouveau à Tamalou ?',
+  lessonsOfferText: 'Apprends les pouvoirs et la défausse rapide en huit petites leçons, sur la vraie table.',
+  lessonsOfferGo: 'Commencer',
+  lessonsOfferLater: 'Plus tard',
+  lessonPassed: 'Réussie',
+  lessonNumber: 'Leçon {n}',
+  lessonGuide: 'Le guide de la leçon',
+  lessonBot: 'Malo',
+  lessonSubPower: 'Pouvoir : {ranks}',
+  lessonWrong: 'Pas ce geste-là pour cette leçon : suis ce qui s’allume.',
+  lessonWait: 'Attends, c’est à {malo} de jouer.',
+  lessonDoneTitle: 'Leçon réussie',
+  lessonNext: 'Leçon suivante : {title}',
+  lessonAgain: 'Rejouer la leçon',
+  lessonAll: 'Toutes les leçons',
+  lessonPlay: 'Jouer une partie',
+  lessonLastDone: 'Tu connais maintenant tout le jeu. À toi de jouer !',
+  lessonCards_one: '{n} carte de pénalité',
+  lessonCards_other: '{n} cartes de pénalité',
+  lesson_peek: 'Voici tes deux cartes connues : {a} ({pa}) et {b} ({pb}). Retiens-les, puis touche « {ready} ».',
+  lesson_draw: 'À toi de jouer : pioche une carte.',
+  lesson_malo: '{malo} joue…',
+  lesson_pick: 'Touche une de tes cartes que tu n’as jamais vue.',
+  lesson_pickWrong: 'Celle-là, tu la connais déjà : regarde plutôt une carte que tu n’as jamais vue.',
+  lesson_look: 'C’est un {card}. Retiens-le, puis touche « {end} ».',
+  lessonTitle_peekOwn: 'Regarder une de tes cartes',
+  lesson_peekOwn_throw:
+    'Un {card} ! Défaussé juste après la pioche, un {ranks} te laisse regarder une de tes cartes. Défausse-le.',
+  lessonRule_peekOwn: 'Un {ranks} pioché puis défaussé : tu regardes une de tes cartes.',
+  lessonTip_peekOwn:
+    'Regarde d’abord tes cartes inconnues : chaque carte connue t’aide à savoir quand annoncer Tamalou.',
+  lessonTitle_peekOther: 'Regarder la carte d’un autre',
+  lesson_peekOther_throw:
+    'Un {card} ! Défaussé juste après la pioche, un {ranks} te laisse regarder une carte de {malo}. Défausse-le.',
+  lesson_peekOther_pick: 'Touche une carte de {malo} pour la regarder.',
+  lesson_peekOther_look: '{malo} a un {card}. Retiens où il est, puis touche « {end} ».',
+  lessonRule_peekOther: 'Un {ranks} pioché puis défaussé : tu regardes une carte d’un adversaire.',
+  lessonTip_peekOther:
+    'Savoir ce que les autres ont te dit qui est près de gagner, et prépare une défausse rapide sur leur carte.',
+  lessonTitle_blindSwap: 'Échanger à l’aveugle',
+  lesson_blindSwap_throw:
+    'Un {card} ! Défaussé juste après la pioche, un {ranks} échange une de tes cartes avec une carte de {malo}, sans les regarder. Défausse-le.',
+  lesson_blindSwap_give: 'Donne-lui ton {card}, qui vaut {points} : touche-le, puis touche une carte de {malo}.',
+  lesson_blindSwap_giveWrong: 'Garde tes petites cartes : c’est ta carte la plus chère, le {card}, qu’il faut donner.',
+  lessonRule_blindSwap:
+    'Un {ranks} pioché puis défaussé : tu échanges une de tes cartes avec celle d’un adversaire, sans les regarder.',
+  lessonTip_blindSwap:
+    'Donne une carte chère que tu connais : ce que tu reçois est une surprise, mais elle vaut souvent moins.',
+  lessonTitle_peekSwap: 'Regarder, puis échanger',
+  lesson_peekSwap_throw:
+    'Une {card} ! Défaussée juste après la pioche, une {ranks} te laisse regarder une carte, puis l’échanger si tu veux. Défausse-la.',
+  lesson_peekSwap_pick: 'Regarde la carte de {malo} qui s’allume : touche-la.',
+  lesson_peekSwap_pickWrong: 'Pour cette leçon, regarde la carte de {malo} qui s’allume.',
+  lesson_peekSwap_decide:
+    'Un {seen}, qui vaut {seenPoints} ! Prends-le contre ton {mine} ({minePoints}) : touche ton {mine}.',
+  lesson_peekSwap_decideWrong:
+    'Tout garder, c’est possible, mais ici l’échange te fait gagner des points : touche ton {mine}.',
+  lessonRule_peekSwap:
+    'Une {ranks} piochée puis défaussée : tu regardes une carte, à toi ou à un autre, puis tu peux l’échanger avec une carte de l’autre côté.',
+  lessonTip_peekSwap: 'Regarde chez un adversaire : s’il a une petite carte, prends-la contre ta plus chère.',
+  lessonTitle_quickOwn: 'La défausse rapide',
+  lessonSub_quickOwn: 'Sur une de tes cartes',
+  lesson_quickOwn_throw: 'Un {card}, sans pouvoir : défausse-le.',
+  lesson_quickOwn_quick: '{malo} défausse un {card}, et tu as un {mine} ! Vite, glisse ton {mine} sur la défausse.',
+  lesson_quickOwn_quickWrong: 'Glisse la carte qui s’allume jusqu’à la défausse : la même carte que celle du dessus.',
+  lessonRule_quickOwn:
+    'Dès qu’une carte tombe sur la défausse, chacun peut y jeter la même carte, de n’importe quelle couleur, même hors de son tour : une carte de moins !',
+  lessonTip_quickOwn:
+    'Il faut être rapide : c’est possible jusqu’à ce que le joueur suivant pioche. Retiens bien tes cartes pour être prêt.',
+  lessonTitle_quickOther: 'Défausser chez un adversaire',
+  lessonSub_quickOther: 'Puis lui donner une de tes cartes',
+  lesson_quickOther_throw:
+    'Un {card} ! Défaussé juste après la pioche, un {ranks} te laisse regarder une carte de {malo}. Défausse-le.',
+  lesson_quickOther_pick: 'Regarde la carte de {malo} qui s’allume : touche-la.',
+  lesson_quickOther_look: '{malo} a un {card}. Retiens bien où il est, puis touche « {end} ».',
+  lesson_quickOther_quick:
+    '{malo} défausse un {card}, et tu sais qu’il en a un autre ! Glisse sa carte sur la défausse.',
+  lesson_quickOther_quickWrong: 'Glisse la carte de {malo} qui s’allume jusqu’à la défausse.',
+  lesson_quickOther_give: 'Réussi ! En échange, tu lui donnes une de tes cartes : touche ton {card} ({points}).',
+  lesson_quickOther_giveWrong: 'Donne plutôt ta carte la plus chère : ton {card}.',
+  lessonRule_quickOther:
+    'Tu peux aussi jeter la carte d’un adversaire si tu sais qu’elle est pareille. Tu lui donnes ensuite une de tes cartes.',
+  lessonTip_quickOther: 'Tu choisis la carte à donner une fois la défausse réussie : donne ta plus chère.',
+  lessonTitle_quickMiss: 'La défausse ratée',
+  lessonSub_quickMiss: 'Ce que coûte une erreur',
+  lesson_quickMiss_throw: 'Un {card}, sans pouvoir : défausse-le.',
+  lesson_quickMiss_risk:
+    '{malo} défausse un {card}. La carte qui s’allume, tu ne l’as jamais vue… Tente ta chance pour voir : glisse-la sur la défausse.',
+  lesson_quickMiss_riskWrong: 'Pour voir ce que coûte une erreur, glisse la carte qui s’allume sur la défausse.',
+  lessonRule_quickMiss:
+    'Si la carte jetée n’est pas la même, elle revient dans ta main et tu prends {penalty} en plus, face cachée.',
+  lessonTip_quickMiss: 'Ne tente une défausse rapide que sur une carte dont tu es sûr.',
+  lessonTitle_call: 'Le bon moment pour Tamalou',
+  lessonSub_call: 'Compter, puis annoncer',
+  lesson_call_throw: 'Un {card} : défausse-le pour regarder une de tes cartes.',
+  lesson_call_look: 'Les cartes que tu connais font {known}. Touche « {end} ».',
+  lesson_call_draw2: 'Encore un tour : pioche une carte.',
+  lesson_call_throw2: 'Un {card} : défausse-le pour regarder ta dernière carte inconnue.',
+  lesson_call_pick2: 'Touche ta dernière carte inconnue.',
+  lesson_call_look2: 'Tu connais toute ta main : {known} en tout, c’est très peu ! Touche « {end} ».',
+  lesson_call_call:
+    'Tu as {known}, et {malo} garde ses grosses cartes. Annonce « {call} » au début de ton tour, à la place de piocher.',
+  lesson_call_callWrong:
+    'Ta main ne vaut que {known} : c’est le moment d’annoncer Tamalou, avec le bouton qui s’allume.',
+  lesson_call_last: '{malo} joue son dernier tour…',
+  lesson_call_count: 'On retourne les cartes et on compte…',
+  lessonRule_call:
+    'Annonce Tamalou au début de ton tour quand tu crois avoir le moins de points : les autres jouent un dernier tour, puis on compte. Si quelqu’un a moins que toi, tu prends {penalty} de plus.',
+  lessonTip_call:
+    'Annonce quand tu connais toutes tes cartes et que ton total est bas. Un Roi rouge vaut {points} : une carte à garder.',
 };
 
 export type Messages = { [K in keyof typeof fr]: string };

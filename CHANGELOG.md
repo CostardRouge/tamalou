@@ -10,6 +10,12 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Added
 
+- «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
+  one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
+  discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right
+  time to call Tamalou. A light shows what to touch, a wrong move is forgiven with the real rule, and each lesson
+  ends on a card to keep in mind. «Continuer» picks up where you stopped; a new player is offered them once. The
+  lessons passed are kept on the device; the legal notice says so.
 - «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
   name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
   back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and

@@ -224,6 +224,9 @@ importers:
       '@tamalou/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@tamalou/lessons':
+        specifier: workspace:*
+        version: link:../../packages/lessons
       '@tamalou/ranking':
         specifier: workspace:*
         version: link:../../packages/ranking
@@ -307,6 +310,15 @@ importers:
 
   packages/engine:
     dependencies:
+      '@tamalou/shared':
+        specifier: workspace:*
+        version: link:../shared
+
+  packages/lessons:
+    dependencies:
+      '@tamalou/engine':
+        specifier: workspace:*
+        version: link:../engine
       '@tamalou/shared':
         specifier: workspace:*
         version: link:../shared

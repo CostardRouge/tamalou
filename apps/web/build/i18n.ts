@@ -33,6 +33,7 @@ const SAME_EVERYWHERE: Record<Catalog, string[]> = {
     'appName',
     'barCall',
     'badgeCaller',
+    'lessonBot',
     'rank_JOKER',
     'rank_2',
     'rank_3',

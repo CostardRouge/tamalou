@@ -1,4 +1,5 @@
 import { BOT_LEVELS, type BotLevel } from '@tamalou/bots';
+import { LESSONS } from '@tamalou/lessons';
 import {
   type Avatar as AvatarValue,
   type Card,
@@ -11,6 +12,8 @@ import { useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { Overlay } from '../game/Overlay.tsx';
 import { type Key, plural, presetText, sitePaths, t } from '../i18n/index.ts';
+import { LessonsPanel } from '../lessons/LessonsPanel.tsx';
+import { doneCount, markLessonsOffered, nextLesson, useLessonProgress } from '../lessons/progress.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import { refreshProfile, useProfile } from '../profile/avatar.ts';
 import { HistoryScreen } from '../profile/HistoryScreen.tsx';
@@ -130,6 +133,8 @@ const MODE_ICON: Record<Mode, string> = {
   pass: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
   online: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',
 };
+/** «Apprendre»: an open book. */
+const LEARN_ICON = 'M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5M12 6.5c2-1.5 5-2 8-1.5v13c-3-.5-6 0-8 1.5M12 6.5v13';
 /** «Classé»: a podium. */
 const RANKED_ICON = 'M4 20h16M5 20v-6h5v6M10 20V9h4v11M14 20v-8h5v8M12 3v3M10.5 4.5h3';
 const LEVEL_CHIP: Record<BotLevel, Key> = {
@@ -139,6 +144,7 @@ const LEVEL_CHIP: Record<BotLevel, Key> = {
 };
 /** Before the player picks: the avatar a table would give the first seat. */
 const MY_FALLBACK: AvatarValue = { color: 'blue', icon: 'star' };
+const LESSON_COUNT = LESSONS.length;
 const KING: Card = { id: -2, rank: 'K', suit: 'H', deck: 0 };
 
 interface Props {
@@ -153,9 +159,22 @@ interface Props {
   onRoom?: (code: string, name: string, made?: boolean) => void;
   /** Open on this mode's panel rather than on the last game (the icon's shortcuts). */
   mode?: Mode;
+  /** Play a lesson (packages/lessons) on the game's table. */
+  onLesson?: (id: string) => void;
+  /** Open with the lessons' list (back from a lesson's end card). */
+  lessons?: boolean;
 }
 
-export function HomeScreen({ onPlay, linked, online = false, ranked = false, onRoom, mode }: Props) {
+export function HomeScreen({
+  onPlay,
+  linked,
+  online = false,
+  ranked = false,
+  onRoom,
+  mode,
+  onLesson,
+  lessons = false,
+}: Props) {
   const withLink = (c: GameChoice) => (linked ? { ...c, preset: linked.preset, overrides: linked.overrides } : c);
   // The last game, as remembered: what "Rejouer" plays. The panel edits a copy, kept when it is played.
   const [saved, setSaved] = useState<GameChoice>(() => withLink(loadChoice()));
@@ -170,8 +189,16 @@ export function HomeScreen({ onPlay, linked, online = false, ranked = false, onR
   const [profileOpen, setProfileOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [rankedOpen, setRankedOpen] = useState(false);
+  const [lessonsOpen, setLessonsOpen] = useState(lessons);
   const profile = useProfile();
   const played = summarize(useHistory());
+  const learned = useLessonProgress();
+  // A new player is offered the lessons once (the owner's yes, 2026-11-29): no game played here, no lesson passed.
+  const offer = !!onLesson && !learned.offered && played.games === 0 && doneCount(learned) === 0 && !linked && !mode;
+  const openLesson = (id: string) => {
+    markLessonsOffered();
+    onLesson?.(id);
+  };
   const set = (patch: Partial<GameChoice>) => setC((prev) => fit({ ...prev, ...patch }));
   const start = (choice: GameChoice) => {
     // A table the rules cannot deal opens its panel, which says why, instead of a game that cannot start.
@@ -236,6 +263,32 @@ export function HomeScreen({ onPlay, linked, online = false, ranked = false, onR
         </button>
       </section>
 
+      {offer ? (
+        <section className="lessons-offer" aria-labelledby="lessons-offer-title">
+          <span className="mode-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={LEARN_ICON} />
+            </svg>
+          </span>
+          <div className="lessons-offer-words">
+            <h2 id="lessons-offer-title">{t('lessonsOfferTitle')}</h2>
+            <p>{t('lessonsOfferText')}</p>
+          </div>
+          <div className="lessons-offer-acts">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => openLesson(nextLesson(learned) ?? 'peekOwn')}
+            >
+              {t('lessonsOfferGo')}
+            </button>
+            <button type="button" className="ghost" onClick={markLessonsOffered}>
+              {t('lessonsOfferLater')}
+            </button>
+          </div>
+        </section>
+      ) : null}
+
       {last ? <LastGame c={last} first={first} onPlay={() => start(last)} /> : null}
 
       <h2 className="home-more">{t(last ? 'homeOther' : 'homeChoose')}</h2>
@@ -264,6 +317,26 @@ export function HomeScreen({ onPlay, linked, online = false, ranked = false, onR
             </svg>
           </button>
         ))}
+        {onLesson ? (
+          <button type="button" className="mode-tile mode-learn" onClick={() => setLessonsOpen(true)}>
+            <span className="mode-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={LEARN_ICON} />
+              </svg>
+            </span>
+            <span className="mode-words">
+              <b>{t('lessonsTitle')}</b>
+              <small>
+                {nextLesson(learned)
+                  ? t('lessonsTileText', { done: doneCount(learned), total: LESSON_COUNT })
+                  : t('lessonsTileDone')}
+              </small>
+            </span>
+            <svg className="mode-go" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        ) : null}
         {ranked ? (
           <button type="button" className="mode-tile mode-ranked" onClick={() => setRankedOpen(true)}>
             <span className="mode-icon">
@@ -338,6 +411,14 @@ export function HomeScreen({ onPlay, linked, online = false, ranked = false, onR
         <Overlay labelledBy="ranked-title" onClose={() => setRankedOpen(false)}>
           <div className="panel ranked-panel">
             <RankedScreen avatar={profile.avatar ?? MY_FALLBACK} onClose={() => setRankedOpen(false)} />
+          </div>
+        </Overlay>
+      ) : null}
+
+      {lessonsOpen && onLesson ? (
+        <Overlay labelledBy="lessons-title" onClose={() => setLessonsOpen(false)}>
+          <div className="panel lessons-panel">
+            <LessonsPanel onLesson={openLesson} onClose={() => setLessonsOpen(false)} />
           </div>
         </Overlay>
       ) : null}
