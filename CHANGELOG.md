@@ -48,6 +48,9 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Fixed
 
+- A game with a turn timer could stop for good when a player's time ran out at a moment their stand-in would have
+  claimed a quick discard: the stand-in now plays the turn.
+
 - On a phone, the other players' seats no longer change size or jump to another row as they play: each keeps its
   place, and a long name gives way instead.
 - The glow around the player whose turn it is is no longer cut off at the edges of the other players' area.
