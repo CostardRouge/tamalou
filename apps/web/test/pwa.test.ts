@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { language, READY_LANGS } from '@tamalou/shared/languages';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   cacheVersion,
@@ -13,7 +14,16 @@ import {
   VERSION_MARK,
 } from '../build/pwa.ts';
 import { headersFile } from '../build/security.ts';
-import { PAGES, PLAY_PATH, SCREEN_SIZES, SCREENSHOTS, SHORTCUT_SIZES, SHORTCUTS } from '../build/site.ts';
+import {
+  MANIFEST_TEXT,
+  manifestFile,
+  PAGES,
+  PLAY_PATH,
+  SCREEN_SIZES,
+  SCREENSHOTS,
+  SHORTCUT_SIZES,
+  SHORTCUTS,
+} from '../build/site.ts';
 import { SHORTCUT_KEYS } from '../src/pwa.ts';
 
 // The installable, offline game (ADR-0015, ADR-0020): what the build writes (the precache list, the version, the
@@ -28,12 +38,7 @@ function png(file: string) {
 }
 
 const BUILD = [
-  'index.html',
-  'en/index.html',
-  'play/index.html',
-  'mentions-legales/index.html',
-  'en/legal/index.html',
-  'jouer/index.html',
+  ...PAGES.map((p) => p.file),
   'assets/play-CTI4rcfz.js',
   'assets/play-PkBAmglx.css',
   'assets/CardView-CvF7jkP3.js',
@@ -44,6 +49,7 @@ const BUILD = [
   'assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2',
   'assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff',
   'manifest.webmanifest',
+  'manifest-es.webmanifest',
   'icon.svg',
   'icon-192.png',
   'apple-touch-icon.png',
@@ -65,6 +71,7 @@ describe('precacheList', () => {
     // French needs œ, which lives in latin-ext.
     expect(list).toContain('assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2');
     expect(list).toContain('manifest.webmanifest');
+    expect(list).toContain('manifest-es.webmanifest');
     expect(list).toContain('icon.svg');
   });
 
@@ -141,7 +148,11 @@ describe('manifest', () => {
       const entry = m.screenshots.find((s) => s.src === shot.file);
       const size = SCREEN_SIZES[shot.form];
       const [w, h] = [size.width * size.scale, size.height * size.scale];
-      expect(entry).toMatchObject({ sizes: `${w}x${h}`, form_factor: shot.form, label: shot.label });
+      expect(entry).toMatchObject({
+        sizes: `${w}x${h}`,
+        form_factor: shot.form,
+        label: MANIFEST_TEXT.fr.screens[shot.view],
+      });
       expect(existsSync(pub(shot.file)), shot.file).toBe(true);
       expect(png(pub(shot.file)), shot.file).toEqual({ width: w, height: h });
       expect(Math.min(w, h)).toBeGreaterThanOrEqual(320);
@@ -157,7 +168,7 @@ describe('manifest', () => {
   it('offers shortcuts the game answers, with icons that exist', () => {
     expect(SHORTCUTS.map((s) => s.key).sort()).toEqual([...SHORTCUT_KEYS].sort());
     for (const s of SHORTCUTS) {
-      const entry = m.shortcuts.find((x) => x.name === s.name);
+      const entry = m.shortcuts.find((x) => x.name === MANIFEST_TEXT.fr.shortcuts[s.key].name);
       expect(entry?.url).toBe(shortcutUrl(s.key));
       expect(entry?.url).toBe(`./${PLAY_PATH}?shortcut=${s.key}`);
       for (const size of SHORTCUT_SIZES) {
@@ -166,6 +177,29 @@ describe('manifest', () => {
         expect(png(pub(file)), file).toEqual({ width: size, height: size });
       }
     }
+  });
+});
+
+describe('a manifest per language', () => {
+  it('is the same app in every language, in its own words', () => {
+    const base = manifest('fr') as Record<string, unknown>;
+    for (const lang of READY_LANGS) {
+      const m = manifest(lang) as Record<string, unknown> & { shortcuts: { name: string }[]; lang: string };
+      expect(m.id).toBe(base.id);
+      expect(m.start_url).toBe(base.start_url);
+      expect(m.lang).toBe(language(lang).html);
+      expect(m.description).toBe(MANIFEST_TEXT[lang].description);
+      expect(m.shortcuts.map((s) => s.name)).toEqual(SHORTCUTS.map((s) => MANIFEST_TEXT[lang].shortcuts[s.key].name));
+    }
+    expect(manifestFile('fr')).toBe('manifest.webmanifest');
+    expect(manifestFile('es')).toBe('manifest-es.webmanifest');
+  });
+
+  it('is stored for offline play and served with its type', () => {
+    const names = READY_LANGS.map(manifestFile);
+    expect(precacheList(names)).toEqual([...names].sort());
+    const h = headersFile();
+    for (const name of names) expect(h).toContain(`/${name}\n  Content-Type: application/manifest+json`);
   });
 });
 

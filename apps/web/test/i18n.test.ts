@@ -139,7 +139,14 @@ describe('the forms of each language', () => {
   });
 
   it('offers the ready languages, each named in itself', () => {
-    expect(languageChoices().map((l) => l.name)).toEqual(['Français', 'English']);
+    expect(languageChoices().map((l) => l.name)).toEqual([
+      'Français',
+      'English',
+      'Español',
+      'Italiano',
+      'Português',
+      'Deutsch',
+    ]);
   });
 });
 
@@ -148,8 +155,11 @@ describe('the language the game opens in', () => {
     expect(pickLang(['en-GB', 'fr'])).toBe('en');
     expect(pickLang(['ko-KR', 'fr-CA'])).toBe('fr');
     expect(pickLang(['ko'])).toBe('fr');
-    // A language not ready yet is not offered: Spanish opens in the next one the browser knows.
-    expect(pickLang(['es-ES', 'en'])).toBe('en');
+    expect(pickLang(['es-MX', 'en'])).toBe('es');
+    expect(pickLang(['pt-PT', 'en'])).toBe('pt');
+    expect(pickLang(['de-AT'])).toBe('de');
+    // A language not ready yet is not offered: Japanese opens in the next one the browser knows.
+    expect(pickLang(['ja-JP', 'en'])).toBe('en');
     expect(pickLang([])).toBe('fr');
   });
 
@@ -166,23 +176,23 @@ describe('the language the game opens in', () => {
   it('changes at once for a bundled language, after its file for another, and never to one without a dictionary', async () => {
     await setLang('en', false);
     expect(t('homePlay')).toBe('Play');
-    await setLang('de', false);
+    await setLang('ja', false);
     expect(currentLang()).toBe('en');
-    DICTIONARY_FILES['./de.ts'] = async () => ({ ...fr, homePlay: 'Spielen' });
+    DICTIONARY_FILES['./ja.ts'] = async () => ({ ...fr, homePlay: 'プレイ' });
     const seen: string[] = [];
-    const late = setLang('de', false);
+    const late = setLang('ja', false);
     expect(currentLang()).toBe('en');
     await late;
     seen.push(currentLang(), t('homePlay'), document.documentElement.lang);
-    expect(seen).toEqual(['de', 'Spielen', 'de']);
+    expect(seen).toEqual(['ja', 'プレイ', 'ja']);
     // A slow file that arrives after a later choice does not win.
-    DICTIONARY_FILES['./it.ts'] = () => new Promise((ok) => setTimeout(() => ok({ ...fr, homePlay: 'Gioca' }), 20));
-    const slow = setLang('it', false);
+    DICTIONARY_FILES['./zh-Hant.ts'] = () => new Promise((ok) => setTimeout(() => ok({ ...fr, homePlay: '開始' }), 20));
+    const slow = setLang('zh-Hant', false);
     await setLang('fr', false);
     await slow;
     expect(currentLang()).toBe('fr');
-    delete DICTIONARY_FILES['./de.ts'];
-    delete DICTIONARY_FILES['./it.ts'];
+    delete DICTIONARY_FILES['./ja.ts'];
+    delete DICTIONARY_FILES['./zh-Hant.ts'];
   });
 
   it('links the site’s pages of its language, French’s for one that has none', async () => {
@@ -190,6 +200,24 @@ describe('the language the game opens in', () => {
     expect(sitePaths()).toEqual({ home: '../en/', legal: '../en/legal/' });
     await setLang('fr', false);
     expect(sitePaths()).toEqual({ home: '../', legal: '../mentions-legales/' });
+  });
+
+  it('loads Spanish from its own file, and points the installed app’s manifest at it', async () => {
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.setAttribute('href', '../manifest.webmanifest');
+    document.head.append(link);
+    await setLang('es', false);
+    expect(t('homePlay')).toBe('Jugar');
+    expect(plural('heroPlayers', 1)).toBe('1 jugador');
+    expect(ordinal(2)).toBe('2.º');
+    expect(cardName({ rank: 'Q', suit: 'H' })).toBe('Reina de corazones');
+    expect(rankShort({ rank: 'K' })).toBe('K');
+    expect(sitePaths()).toEqual({ home: '../es/', legal: '../es/legal/' });
+    expect(link.getAttribute('href')).toBe('../manifest-es.webmanifest');
+    await setLang('fr', false);
+    expect(link.getAttribute('href')).toBe('../manifest.webmanifest');
+    link.remove();
   });
 });
 

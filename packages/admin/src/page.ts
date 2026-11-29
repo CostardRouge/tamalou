@@ -389,6 +389,18 @@ ${row(
 const ARCH =
   '<svg class="sesame-arch" viewBox="14 14 36 36" width="22" height="22" aria-hidden="true"><path d="M22 46V30a10 10 0 0 1 20 0v16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="38" r="4" fill="#d9442a"/></svg>';
 
+/**
+ * What the admin says when the round trip to Sésame comes back badly: the house's sentences, copied from Sésame's
+ * reference (SIGN_IN_MESSAGES_FR in its src/lib/signin-button.ts), never reworded — only the pronoun and its verb
+ * changed, as the reference allows, because these pages say « tu ». Its `refused` has no use here: Sésame's own
+ * refusal comes back as an error the callback cannot tell from `failed`, and a member without the `admin` role is
+ * this page's own case, said in its own words.
+ */
+export const SESAME_FAILURES = {
+  expired: 'La connexion avec Sésame a pris trop de temps, ou a commencé dans un autre onglet. Réessaie.',
+  failed: 'Sésame n’a pas pu être joint, ou sa réponse n’a pas pu être vérifiée. Réessaie dans un instant.',
+} as const;
+
 /** The house's Sésame button, large and full width, to `href` (the admin's own route to Sésame). */
 export function sesameButton(href: string): string {
   return `<a class="sesame-button lg wide" href="${esc(href)}">${ARCH}<span>Se connecter avec Sésame</span></a>`;

@@ -1,6 +1,10 @@
 import type { ReadyLang } from '@tamalou/shared';
+import de from './de.ts';
 import en from './en.ts';
+import es from './es.ts';
 import fr, { type LandingText } from './fr.ts';
+import it from './it.ts';
+import pt from './pt.ts';
 
 export type { LandingText } from './fr.ts';
 
@@ -9,4 +13,4 @@ export type { LandingText } from './fr.ts';
  * the browser never imports this file but its own language's (src/landing/main.tsx). A language made ready without
  * its texts fails the typecheck here.
  */
-export const LANDING: Record<ReadyLang, LandingText> = { fr, en };
+export const LANDING: Record<ReadyLang, LandingText> = { fr, en, es, it, pt, de };

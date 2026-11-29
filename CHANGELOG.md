@@ -25,6 +25,14 @@ code, though the game speaks French first. Codenames are French card words, in a
 - The home page has a «Défi du jour» band that leads straight to the day's challenge in the game.
 - The anonymous game statistics also count the challenges: whether a game is the day's or a friend's, a result,
   a challenge or a score shared, and a challenge link opened. The legal notice says so.
+- Tamalou in Italian, Brazilian Portuguese and German: the whole game, the rules and the lessons, the home page
+  with its guided round and quiz (`/it/`, `/pt/`, `/de/`), the legal notice, the link previews and the installed app's
+  shortcuts. A phone set to one of them opens the game in it, and the French home page offers it. The bots have
+  local names (Amilcare, Agenor, Detlef…), and ranked players' names read in each language.
+- Tamalou in Spanish: the whole game, its rules, the home page with its guided first round and quiz (`/es/`), the
+  legal notice, the link preview and the installed app's shortcuts. A phone set to Spanish opens the game in
+  Spanish, and the French home page offers «También en español». The bots have Spanish names (Anacleto,
+  Filomena…), and the names drawn for ranked players read in Spanish too.
 - «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
   one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
   discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right
@@ -50,8 +58,8 @@ code, though the game speaks French first. Codenames are French card words, in a
   before. It is in «Tamalou» when you customise the rules.
 - A rule for a player left with no card: by default they now call Tamalou and the others play their last turn; the
   round can also end at once, or nothing happen, as before.
-- The game opens in your phone's or computer's language the first time, English or French for now (French when it
-  speaks neither); a language you pick by hand is always kept first.
+- The game opens in your phone's or computer's language the first time, French, English, Spanish, Italian, Portuguese or
+  German for now (French when it speaks none of them); a language you pick by hand is always kept first.
 - «Report a translation» in the settings, outside French: an e-mail to the publisher, ready to fill.
 
 ### Changed

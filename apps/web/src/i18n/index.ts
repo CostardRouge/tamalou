@@ -7,6 +7,7 @@ import {
   type Lang,
   language,
   legalDir,
+  manifestFile,
   READY_LANGS,
 } from '@tamalou/shared/languages';
 import { en } from './en.ts';
@@ -78,11 +79,26 @@ async function load(l: Lang): Promise<Messages> {
   return dict;
 }
 
+/**
+ * Points the page's manifest at the language on screen, so installing the game names its shortcuts in it
+ * (docs/plans/languages.md § 2.8); every manifest is the same app. French's for a language without pages yet.
+ */
+export function swapManifest(l: Lang): void {
+  const link = globalThis.document?.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+  const href = link?.getAttribute('href');
+  if (!link || !href) return;
+  link.setAttribute(
+    'href',
+    href.replace(/manifest(?:-[A-Za-z-]+)?\.webmanifest$/, manifestFile(isReadyLang(l) ? l : 'fr')),
+  );
+}
+
 function apply(l: Lang, remember: boolean): void {
   lang = l;
   pseudo = null;
   if (remember) rememberLang(l);
   if (globalThis.document) document.documentElement.lang = language(l).html;
+  swapManifest(l);
   for (const fn of listeners) fn(l);
 }
 
@@ -115,12 +131,14 @@ export const ready: Promise<void> = (async () => {
     pseudo = pseudoMessages(fr);
     return;
   }
-  if (DICTS[lang]) return;
-  try {
-    await load(lang);
-  } catch {
-    lang = 'fr';
+  if (!DICTS[lang]) {
+    try {
+      await load(lang);
+    } catch {
+      lang = 'fr';
+    }
   }
+  swapManifest(lang);
 })();
 
 export const currentLang = () => lang;

@@ -12,6 +12,7 @@ import {
   AUTHOR,
   CONTACT,
   LICENSE_URL,
+  manifestFile,
   OG_IMAGES,
   PAGES,
   type Page,
@@ -133,7 +134,8 @@ export function pageHead(page: Page, site: string, analytics: AnalyticsConfig | 
     `<link rel="icon" href="${root}favicon-32.png" sizes="32x32" type="image/png" />`,
     `<link rel="icon" href="${root}favicon-16.png" sizes="16x16" type="image/png" />`,
     `<link rel="apple-touch-icon" href="${root}apple-touch-icon.png" />`,
-    `<link rel="manifest" href="${root}manifest.webmanifest" />`,
+    // The installed app's words in the page's language; the game swaps it for the language on screen (src/pwa.ts).
+    `<link rel="manifest" href="${root}${manifestFile(page.lang)}" />`,
   );
   if (page.kind === 'home') lines.push(`<script>${redirectScript(link(page, PLAY_PATH))}</script>`);
   if (analytics) lines.push(analyticsTag(analytics, page.path));

@@ -37,7 +37,7 @@ export const LANGUAGES = [
     locale: 'es',
     script: 'latin',
     offer: 'También en español',
-    ready: false,
+    ready: true,
   },
   {
     code: 'it',
@@ -49,7 +49,7 @@ export const LANGUAGES = [
     locale: 'it-IT',
     script: 'latin',
     offer: 'Anche in italiano',
-    ready: false,
+    ready: true,
   },
   {
     code: 'pt',
@@ -61,7 +61,7 @@ export const LANGUAGES = [
     locale: 'pt-BR',
     script: 'latin',
     offer: 'Também em português',
-    ready: false,
+    ready: true,
   },
   {
     code: 'de',
@@ -73,7 +73,7 @@ export const LANGUAGES = [
     locale: 'de-DE',
     script: 'latin',
     offer: 'Auch auf Deutsch',
-    ready: false,
+    ready: true,
   },
   {
     code: 'ja',
@@ -176,3 +176,7 @@ export function detectLang(tags: readonly string[], among: readonly Lang[] = REA
 
 /** A language's legal notice from the site's root: French's kept its old address, the others are `<dir>legal/`. */
 export const legalDir = (code: Lang): string => (code === 'fr' ? 'mentions-legales/' : `${language(code).dir}legal/`);
+
+/** A language's web app manifest at the site's root (docs/plans/languages.md § 2.8): French's kept its old name. */
+export const manifestFile = (code: Lang): string =>
+  code === 'fr' ? 'manifest.webmanifest' : `manifest-${code}.webmanifest`;

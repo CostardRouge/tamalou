@@ -3,11 +3,18 @@
 //   pnpm i18n:status [code…]   what each language lacks: missing, stale (French changed since), unstamped, same as French
 //   pnpm i18n:stamp <code>     records that the language's keys are translated from today's French (lock.json)
 //   pnpm i18n:shots <code>     screenshots of the game's screens in that language (scripts/shots.ts)
+//   pnpm i18n:review <code> <dir> [--all | key…]
+//                              the texts to back-translate (the /translate skill's review): <dir>/<code>.json holds the
+//                              language's texts only, <dir>/fr.json the French of the same keys, kept apart so the
+//                              reviewer translates back before it sees the source. By default the keys not stamped
+//                              yet or stale (what was just translated); `--all` for every key; keys as catalog.key.
 //
 // `status` exits 1 when a language with files is behind, as the tests do.
 
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { isLang, LANGUAGES, type Lang } from '@tamalou/shared/languages';
-import { CATALOGS, type Catalog, type CatalogStatus, stamp, status } from '../build/i18n.ts';
+import { CATALOGS, type Catalog, type CatalogStatus, readCatalog, stamp, status } from '../build/i18n.ts';
 
 const [command, ...args] = process.argv.slice(2);
 
@@ -52,7 +59,33 @@ if (command === 'status') {
   }
   const count = await stamp(code, keys.length ? keys : undefined);
   console.log(`${code}: ${count} keys stamped in apps/web/src/i18n/lock.json`);
+} else if (command === 'review') {
+  const [code, dir, ...rest] = args;
+  if (!isLang(code) || code === 'fr' || !dir) {
+    console.error('usage: pnpm i18n:review <code> <dir> [--all | catalog.key…]');
+    process.exit(2);
+  }
+  const s = await status(code);
+  const own: Record<string, string> = {};
+  const french: Record<string, string> = {};
+  for (const catalog of Object.keys(CATALOGS) as Catalog[]) {
+    const source = (await readCatalog(catalog, 'fr')) ?? {};
+    const texts = (await readCatalog(catalog, code)) ?? {};
+    const fresh = new Set([...s[catalog].unstamped, ...s[catalog].stale]);
+    for (const [key, text] of Object.entries(texts)) {
+      const id = `${catalog}.${key}`;
+      const wanted = rest.includes('--all') || (rest.length ? rest.includes(id) : fresh.has(key));
+      if (!wanted || text === '') continue;
+      own[id] = text;
+      french[id] = source[key] ?? '';
+    }
+  }
+  const out = resolve(process.cwd(), dir);
+  mkdirSync(out, { recursive: true });
+  writeFileSync(resolve(out, `${code}.json`), `${JSON.stringify(own, null, 2)}\n`);
+  writeFileSync(resolve(out, 'fr.json'), `${JSON.stringify(french, null, 2)}\n`);
+  console.log(`${code}: ${Object.keys(own).length} texts to review in ${out}/${code}.json (French in fr.json)`);
 } else {
-  console.error('usage: node apps/web/scripts/i18n.ts status [code…] | stamp <code> [key…]');
+  console.error('usage: node apps/web/scripts/i18n.ts status [code…] | stamp <code> [key…] | review <code> <dir> […]');
   process.exit(2);
 }

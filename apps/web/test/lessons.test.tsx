@@ -30,31 +30,34 @@ beforeEach(() => {
 const who = { you: 'Moi', malo: 'Malo', avatar: null };
 
 describe('the lessons’ words', () => {
-  it.each(['fr', 'en'] as const)('fill every sentence of every lesson in %s, with no value left out', async (lang) => {
-    await setLang(lang, false);
-    for (const lesson of LESSONS) {
-      let { run } = startLesson(lesson, who);
-      const said: string[] = [lessonTitle(lesson.id), lessonSub(lesson)];
-      const fiche = lessonFiche(lesson);
-      said.push(fiche.rule, fiche.tip);
-      while (!isDone(run)) {
-        const g = guideOf(run);
-        if (g) said.push(lessonSay(lesson.id, g.say, g.params));
-        const step = stepOf(run);
-        if (step && step.who === 'you') {
-          said.push(lessonSay(lesson.id, step.wrong ?? 'wrong', g?.params ?? {}));
-          // Every key a step names exists in both languages (French is the source; English is typed against it).
-          expect(sayKey(lesson.id, step.say) in en).toBe(true);
+  it.each(['fr', 'en', 'es', 'it', 'pt', 'de'] as const)(
+    'fill every sentence of every lesson in %s, with no value left out',
+    async (lang) => {
+      await setLang(lang, false);
+      for (const lesson of LESSONS) {
+        let { run } = startLesson(lesson, who);
+        const said: string[] = [lessonTitle(lesson.id), lessonSub(lesson)];
+        const fiche = lessonFiche(lesson);
+        said.push(fiche.rule, fiche.tip);
+        while (!isDone(run)) {
+          const g = guideOf(run);
+          if (g) said.push(lessonSay(lesson.id, g.say, g.params));
+          const step = stepOf(run);
+          if (step && step.who === 'you') {
+            said.push(lessonSay(lesson.id, step.wrong ?? 'wrong', g?.params ?? {}));
+            // Every key a step names exists in both languages (French is the source; English is typed against it).
+            expect(sayKey(lesson.id, step.say) in en).toBe(true);
+          }
+          const a = solution(run);
+          const r = a ? submit(run, a) : playAuto(run);
+          if (!r.ok) throw new Error(`${lesson.id}: refused`);
+          run = r.run;
         }
-        const a = solution(run);
-        const r = a ? submit(run, a) : playAuto(run);
-        if (!r.ok) throw new Error(`${lesson.id}: refused`);
-        run = r.run;
+        for (const s of said) expect(s, `${lesson.id}: ${s}`).not.toMatch(/\{\w+\}/);
       }
-      for (const s of said) expect(s, `${lesson.id}: ${s}`).not.toMatch(/\{\w+\}/);
-    }
-    await setLang('fr', false);
-  });
+      await setLang('fr', false);
+    },
+  );
 
   it('name the powers and the points from the rules', () => {
     const peekOwn = LESSONS[0];

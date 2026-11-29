@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { pageHead } from '../build/pages.ts';
-import { MANIFEST_FILE, manifest, precacheList } from '../build/pwa.ts';
-import { COLORS, OG_IMAGES, PAGES, SITE_URL, toRoot } from '../build/site.ts';
+import { manifest, precacheList } from '../build/pwa.ts';
+import { COLORS, manifestFile, OG_IMAGES, PAGES, SITE_URL, toRoot } from '../build/site.ts';
 
 // COMMON-PROJECT-SPEC C11, whose failure is silent (every desktop tab looks right while an iPhone shows a screenshot):
 // the touch icon exists, is 180×180 and has no alpha channel; every icon the page and the manifest name exists; the
@@ -33,7 +33,7 @@ describe('icon set', () => {
         expect(href?.startsWith(toRoot(page)), href).toBe(true);
         const file = (href as string).slice(toRoot(page).length);
         // The manifest is written by the build (build/pwa.ts); the icons sit in public/.
-        expect(file === MANIFEST_FILE || existsSync(pub(file)), href).toBe(true);
+        expect(file === manifestFile(page.lang) || existsSync(pub(file)), href).toBe(true);
       }
     }
     const m = manifest() as { start_url: string; icons: { src: string; sizes: string }[] };
