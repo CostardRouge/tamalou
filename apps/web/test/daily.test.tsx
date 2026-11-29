@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { dailyChallenge, type GameEvent, localDay, type PlayerView } from '@tamalou/shared';
+import { addDays, dailyChallenge, type GameEvent, localDay, type PlayerView } from '@tamalou/shared';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { newDailyGame, resultLine, shareText, todayChallenge, untilTomorrow } from '../src/challenge/daily.ts';
@@ -143,5 +143,41 @@ describe('the day’s game', () => {
     // No «Rejouer»: the day's deal counts once.
     expect(screen.queryByRole('button', { name: 'Rejouer' })).toBeNull();
     expect(playedGames()[0]).toMatchObject({ daily: '2026-12-01', strip: 'kc', total: 3 });
+  });
+});
+
+describe('the streak', () => {
+  // Thursday 10 December 2026: well after the first challenge.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 10, 12));
+  });
+  afterEach(() => vi.useRealTimers());
+  const day = (n: number) => addDays('2026-12-10', n);
+  const keep = (...offsets: number[]) => {
+    localStorage.setItem(
+      'tamalou-history',
+      JSON.stringify(offsets.map((o, i) => played({ at: 100 - i, daily: day(o) }))),
+    );
+    reloadHistory();
+  };
+
+  it('shows nothing before a first day’s challenge', () => {
+    render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
+    expect(screen.queryByText(/d’affilée/)).toBeNull();
+  });
+
+  it('shows the days in a row, the record, this week and the joker on the tile', () => {
+    keep(-1, -2, -3);
+    render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
+    expect(screen.getByText('3 jours d’affilée')).toBeTruthy();
+    expect(screen.getByText('record : 3')).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Cette semaine' }).children).toHaveLength(7);
+    expect(screen.getByText('aujourd’hui, à jouer')).toBeTruthy();
+  });
+
+  it('adds the streak to the shared text from two days on', () => {
+    expect(shareText(played(), 3, 'L', 1)).not.toContain('🔥');
+    expect(shareText(played(), 3, 'L', 5).split('\n')[3]).toBe('🔥 5 jours d’affilée');
   });
 });

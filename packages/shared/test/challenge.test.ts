@@ -15,11 +15,13 @@ import {
   readStripCode,
   rulesOf,
   STRIP_MAX,
+  streakOf,
   stripCode,
   stripEmoji,
   tableId,
   toBase64Url,
   turnStrip,
+  weekOf,
 } from '../src/index.ts';
 
 describe('the day', () => {
@@ -177,5 +179,50 @@ describe('a friend’s challenge', () => {
     expect(compareScores(4, 6)).toBe('win');
     expect(compareScores(9, 6)).toBe('lose');
     expect(compareScores(6, 6)).toBe('draw');
+  });
+});
+
+describe('the streak', () => {
+  // 2026-12-07 is a Monday.
+  const days = (...ds: string[]) => ds.map((d) => `2026-12-${d}`);
+
+  it('counts the days played in a row, today still open', () => {
+    const s = streakOf(days('07', '08', '09'), '2026-12-10');
+    expect(s).toMatchObject({ current: 3, best: 3, playedToday: false, jokerLeft: true, jokers: [] });
+    expect(s.week.map((w) => w.state)).toEqual(['played', 'played', 'played', 'open', 'future', 'future', 'future']);
+    expect(streakOf(days('07', '08', '09', '10'), '2026-12-10')).toMatchObject({ current: 4, playedToday: true });
+  });
+
+  it('lets one missed day a week go by on the joker, never counting it', () => {
+    const s = streakOf(days('07', '08', '10', '11'), '2026-12-11');
+    expect(s).toMatchObject({ current: 4, best: 4, jokers: ['2026-12-09'], jokerLeft: false });
+    expect(s.week[2]).toEqual({ day: '2026-12-09', state: 'joker' });
+    // A second miss the same week breaks it.
+    expect(streakOf(days('07', '09', '11'), '2026-12-12')).toMatchObject({ current: 1, best: 2 });
+  });
+
+  it('gives the joker back on Monday', () => {
+    // Missed Wednesday 9 and Wednesday 16: one joker each week.
+    const s = streakOf(days('07', '08', '10', '11', '12', '13', '14', '15', '17'), '2026-12-17');
+    expect(s).toMatchObject({ current: 9, jokers: ['2026-12-09', '2026-12-16'], jokerLeft: false });
+  });
+
+  it('keeps the streak alive across a covered yesterday, and breaks on two missed days', () => {
+    expect(streakOf(days('07', '08'), '2026-12-10')).toMatchObject({ current: 2, jokers: ['2026-12-09'] });
+    const broken = streakOf(days('07', '08'), '2026-12-11');
+    expect(broken).toMatchObject({ current: 0, best: 2, jokers: [], jokerLeft: true });
+    expect(broken.week.map((w) => w.state).slice(0, 4)).toEqual(['played', 'played', 'missed', 'missed']);
+  });
+
+  it('spends no joker before a streak starts, and ignores what is not a day of the challenge', () => {
+    expect(streakOf(days('09', '10'), '2026-12-10')).toMatchObject({ current: 2, jokers: [], jokerLeft: true });
+    expect(streakOf(['hier', '2026-11-01', '2027-01-01'], '2026-12-10')).toMatchObject({ current: 0, best: 0 });
+    expect(streakOf([], '2026-12-10').week).toHaveLength(7);
+  });
+
+  it('puts a day in its Monday-to-Sunday week', () => {
+    expect(weekOf('2026-12-07')).toBe('2026-12-07');
+    expect(weekOf('2026-12-13')).toBe('2026-12-07');
+    expect(weekOf('2027-01-01')).toBe('2026-12-28');
   });
 });

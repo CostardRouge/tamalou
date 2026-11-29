@@ -280,3 +280,76 @@ export function decodeFriendChallenge(code: string): FriendChallenge | null {
 export function compareScores(mine: number, theirs: number): 'win' | 'lose' | 'draw' {
   return mine < theirs ? 'win' : mine > theirs ? 'lose' : 'draw';
 }
+
+// ---------------------------------------------------------------- the streak
+
+/** Monday of a day's week (weeks run Monday to Sunday, as in France). */
+export function weekOf(day: string): string {
+  const weekday = (new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7;
+  return addDays(day, -weekday);
+}
+
+export type StreakState = 'played' | 'joker' | 'missed' | 'open' | 'future';
+
+export interface Streak {
+  /** Days of the day's challenge played in a row up to today (or yesterday, today still to play); jokers do not count. */
+  current: number;
+  best: number;
+  /** The missed days a joker covered, within a streak that went on after them. */
+  jokers: string[];
+  /** This week's joker is still there. */
+  jokerLeft: boolean;
+  playedToday: boolean;
+  /** Today's week, Monday first. */
+  week: { day: string; state: StreakState }[];
+}
+
+/**
+ * The streak of the day's challenge (the owner's pick B: a count and one joker a week). A missed day breaks the
+ * streak unless that week's joker is still unused, in which case the joker covers it on its own; the joker comes back
+ * on Monday. A joker only counts inside a streak — never before its first day, and given back when the streak breaks
+ * right after it. Today, not yet played, breaks nothing. `days` are the days played (YYYY-MM-DD, any order).
+ */
+export function streakOf(days: readonly string[], today: string): Streak {
+  const played = new Set(days.filter((d) => dayNumber(d) !== null && d <= today));
+  const used = new Map<string, string>();
+  const covered: string[] = [];
+  let run = 0;
+  let best = 0;
+  let pending: string | null = null;
+  const sorted = [...played].sort();
+  for (let d = sorted[0]; d !== undefined && d <= today; d = addDays(d, 1)) {
+    if (played.has(d)) {
+      run++;
+      best = Math.max(best, run);
+      if (pending) covered.push(pending);
+      pending = null;
+    } else if (d === today) {
+      // Still to play today.
+    } else if (run > 0 && !pending && !used.has(weekOf(d))) {
+      used.set(weekOf(d), d);
+      pending = d;
+    } else {
+      // The streak breaks: a joker spent just before it saved nothing and comes back.
+      if (pending) used.delete(weekOf(pending));
+      pending = null;
+      run = 0;
+    }
+  }
+  const jokers = pending ? [...covered, pending] : covered;
+  const monday = weekOf(today);
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const day = addDays(monday, i);
+    const state: StreakState = played.has(day)
+      ? 'played'
+      : jokers.includes(day)
+        ? 'joker'
+        : day === today
+          ? 'open'
+          : day > today
+            ? 'future'
+            : 'missed';
+    return { day, state };
+  });
+  return { current: run, best, jokers, jokerLeft: !used.has(monday), playedToday: played.has(today), week };
+}

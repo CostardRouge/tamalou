@@ -61,10 +61,11 @@ export function resultLine(g: PlayedGame): string {
   return parts.join(' · ');
 }
 
-/** What «Partager» sends: the day's number, my result, my moves as squares and the link. */
-export function shareText(g: PlayedGame, number: number, link = dailyLink()): string {
+/** What «Partager» sends: the day's number, my result, my moves as squares, my streak from two days on, the link. */
+export function shareText(g: PlayedGame, number: number, link = dailyLink(), streak = 0): string {
   const strip = stripEmoji(readStripCode(g.strip) ?? []);
-  return [t('dailyShareHead', { n: number }), resultLine(g), strip, link].filter(Boolean).join('\n');
+  const days = streak >= 2 ? `🔥 ${plural('streakDays', streak)}` : '';
+  return [t('dailyShareHead', { n: number }), resultLine(g), strip, days, link].filter(Boolean).join('\n');
 }
 
 export type ShareOutcome = 'shared' | 'copied' | 'none';

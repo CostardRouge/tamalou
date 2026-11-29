@@ -19,6 +19,9 @@ code, though the game speaks French first. Codenames are French card words, in a
   with your name, your avatar and your score. The link opens on who challenges you and their score; once you have
   played, both results sit side by side («Tu gagnes de 2 points») and «Renvoyer» sends yours back. No account and no
   server: the link carries everything.
+- The streak of the «Partie du jour»: the days played in a row and your record on the day's tile, this week's seven
+  days, and one joker a week that covers a missed day on its own (it comes back on Monday). From two days on, the
+  shared text adds «🔥 5 jours d'affilée». It is read from «Mes parties», so a saved file brings it back.
 - «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
   one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
   discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right

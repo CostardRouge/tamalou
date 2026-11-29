@@ -1,8 +1,16 @@
-import { type DailyChallenge, readStripCode, type StripMark } from '@tamalou/shared';
+import {
+  type DailyChallenge,
+  localDay,
+  readStripCode,
+  type Streak,
+  type StreakState,
+  type StripMark,
+  streakOf,
+} from '@tamalou/shared';
 import { useEffect, useState } from 'react';
-import { type Key, t } from '../i18n/index.ts';
+import { currentLocale, type Key, plural, t } from '../i18n/index.ts';
 import { useProfile } from '../profile/avatar.ts';
-import type { PlayedGame } from '../profile/history.ts';
+import { type PlayedGame, useHistory } from '../profile/history.ts';
 import {
   challengeOf,
   dayTitle,
@@ -109,6 +117,7 @@ export function DailyTile({
       ) : (
         <DailyToPlay challenge={challenge} onPlay={onPlay} />
       )}
+      <StreakRow day={challenge.day} />
     </section>
   );
 }
@@ -130,6 +139,7 @@ function DailyToPlay({ challenge, onPlay }: { challenge: DailyChallenge; onPlay:
 
 function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: PlayedGame }) {
   const until = useUntilTomorrow();
+  const streak = useStreak(challenge.day);
   return (
     <>
       <h2 id="daily-title" className="daily-score">
@@ -137,7 +147,7 @@ function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: P
       </h2>
       <Strip code={result.strip} />
       <div className="daily-buttons">
-        <ShareButton text={shareText(result, challenge.number)} className="daily-play" />
+        <ShareButton text={shareText(result, challenge.number, undefined, streak.current)} className="daily-play" />
         <DailyFriendButton challenge={challenge} result={result} className="daily-play daily-secondary" />
       </div>
       <p className="daily-next">{t('dailyNext', { time: until })}</p>
@@ -147,11 +157,13 @@ function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: P
 
 /** The end of the day's game: my result, my moves with their legend, and what «Partager» sends. */
 export function DailyResult({ challenge, result }: { challenge: DailyChallenge; result: PlayedGame }) {
-  const text = shareText(result, challenge.number);
+  const streak = useStreak(challenge.day);
+  const text = shareText(result, challenge.number, undefined, streak.current);
   return (
     <section className="daily-result" aria-label={t('dailyKicker', { n: challenge.number })}>
       <p className="daily-score">{resultLine(result)}</p>
       <Strip code={result.strip} legend />
+      <StreakRow day={challenge.day} played />
       <pre className="daily-preview mono">{text}</pre>
       <p className="muted daily-note">{t('dailyShareNote')}</p>
       <ShareButton text={text} className="btn btn-primary" />
@@ -173,4 +185,55 @@ function DailyFriendButton({
   const me = useProfile();
   const c = challengeOf(result, challenge, { name: me.name || null, avatar: me.avatar }, challenge.day);
   return <ShareButton text={inviteText(c, result)} className={className} label="friendChallenge" />;
+}
+
+// ---------------------------------------------------------------- the streak (the owner's pick B)
+
+/**
+ * The streak from «Mes parties»: the days the day's challenge was played. `playedDay` counts a day played whose game
+ * the history may not hold yet (the end of the game draws before it is kept).
+ */
+function useStreak(playedDay?: string): Streak {
+  const days = useHistory().flatMap((g) => (g.daily ? [g.daily] : []));
+  return streakOf(playedDay ? [...days, playedDay] : days, localDay(new Date()));
+}
+
+const STATE_KEY: Record<StreakState, Key> = {
+  played: 'streak_played',
+  joker: 'streak_joker',
+  missed: 'streak_missed',
+  open: 'streak_open',
+  future: 'streak_future',
+};
+
+const FLAME = 'M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-6 6-6 9-1-1-2-2-2-4-2 2-3 4-3 7 0 4 4 7 9 7z';
+
+/** Days in a row, the record, this week's days and the joker; nothing before a first day's challenge is played. */
+export function StreakRow({ day, played = false }: { day: string; played?: boolean }) {
+  const s = useStreak(played ? day : undefined);
+  if (s.best === 0) return null;
+  const weekday = new Intl.DateTimeFormat(currentLocale(), { weekday: 'narrow', timeZone: 'UTC' });
+  return (
+    <div className="streak">
+      <p className="streak-count">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={FLAME} />
+        </svg>
+        <b>{plural('streakDays', s.current)}</b>
+        <span className="muted">{t('streakBest', { n: s.best })}</span>
+      </p>
+      <ol className="streak-week" aria-label={t('streakWeek')}>
+        {s.week.map((w) => (
+          <li key={w.day} className={`streak-${w.state}`}>
+            <span aria-hidden="true">{weekday.format(new Date(`${w.day}T12:00:00Z`))}</span>
+            <i aria-hidden="true">{w.state === 'joker' ? 'J' : ''}</i>
+            <span className="sr-only">{t(STATE_KEY[w.state])}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={`streak-jokerline${s.jokerLeft ? '' : ' used'}`}>
+        <b>{t(s.jokerLeft ? 'streakJoker' : 'streakJokerUsed')}</b> {t('streakJokerHelp')}
+      </p>
+    </div>
+  );
 }
