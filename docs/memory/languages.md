@@ -26,6 +26,12 @@ Read before touching a dictionary, `packages/shared/src/languages.ts`, the langu
 - TypeScript infers a type predicate from `READY_LANGS.filter((l) => l !== 'fr' && l !== 'en')`, which is `never[]` while only those two are ready: annotate the callback `(l): boolean`.
 - `@tamalou/shared` from `apps/web/build/` and `scripts/` runs under Node's type stripping: the symlink resolves outside `node_modules`, so it works; keep imports there erasable (`import type`).
 
-## Next: L1 (the `/translate` skill, the glossary and style guides, Spanish complete)
+## The `/translate` skill (L1, 2026-11-29)
+
+- `.claude/skills/translate/SKILL.md` runs the plan's six steps; `docs/i18n/glossary.md` (the game's words, nine columns: `es` settled, the others proposals to confirm at their step) and `docs/i18n/<code>.md` (one style guide per language) are what it reads first. `CLAUDE.md` holds the rule: a pull request that changes a French text runs `/translate` before its commit.
+- **The review needs the texts without the French**: `pnpm i18n:review <code> <dir> [--all | catalog.key…]` writes `<code>.json` and `fr.json` apart; the reviewer back-translates first, then compares. By default it takes the unstamped and stale keys, i.e. what was just translated — **but a re-translation of an already stamped key is neither** (the stamp fingerprints the French, not the translation): name the changed keys for the next round. A thousand keys split into three reviewers in parallel (~2 min each).
+- **What the reviewers caught that the translator missed** (Spanish, 22 gaps in round 1, 1 in round 2, none in round 3): Spain-only words (sitio, ordenador, apuntar, hacer una foto), a feminine «una rival» read as a person, «contar» read as "count" before a number, labels longer than French. **How to apply**: the guide's "Neutral words" list grows with each language's findings; a reviewer's suggestion that overflows (shots) loses to a short form recorded in the guide.
+
+## Next: Spanish complete (the rest of L1)
 
 A language made ready needs, besides its three files and `ready: true`: its two page shells, `OG_IMAGES` + `CARD_COPY` (and a card drawn by `scripts/card.mjs`), its `SAME_IN` list reviewed, `pnpm i18n:stamp`, `pnpm i18n:shots <code>` looked at. The manifest per language, bots' names per country and the face letters are still to do (plan § 2.8, § 4).
