@@ -5373,6 +5373,42 @@ html:has(.overlay) body {
   font-size: 0.82rem;
 }
 
+.ranked-play-hint {
+  margin: -6px 0 0;
+  font-size: 0.82rem;
+}
+
+/* A ranked game's end, in the end-of-game panel (ranked/RankedResult.tsx). */
+.ranked-result {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 4px;
+  text-align: left;
+}
+
+.ranked-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.ranked-result-head b {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+
+.ranked-result-head .up {
+  color: var(--good-ink);
+  font-weight: 700;
+}
+
+.ranked-result-head .down {
+  color: var(--bad);
+  font-weight: 700;
+}
+
 /* «Tes cartes» (cards/DeckPicker.tsx): the cards drawn as the player picks, then colour, pattern, mark and effect. */
 .deck-picker {
   gap: 10px;

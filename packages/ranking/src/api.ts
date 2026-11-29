@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { hashSecret, newPlayerId, normalizeCode } from './identity.ts';
 import { type Ladder, type LadderPlayer, publicPlayer } from './ladder.ts';
 import { drawName, NAME_LANGS, nameText } from './names.ts';
+import { LADDER_OPS, type LadderOp } from './ops.ts';
 
 // The ranked profile's API (ADR-0029, step R0), answered inside the `LadderObject`; the Worker only routes, limits and
 // reads the body. Every call is a POST whose JSON body carries the secret: it never travels in an address, so it never
@@ -13,12 +14,11 @@ import { drawName, NAME_LANGS, nameText } from './names.ts';
 //   POST /api/ladder/rename   { secret }          → 200 { player }   (a new generated name)
 //   POST /api/ladder/data     { secret }          → 200 the player's data, as a file to download
 //   POST /api/ladder/delete   { secret }          → 204
+//   POST /api/ladder/play     { secret }          → 200 { game: { id, bots } }   (R1: a ranked game against bots; the
+//                                                    Worker then makes its room and answers with the room's code)
 
-export const LADDER_OPS = ['create', 'me', 'rename', 'data', 'delete'] as const;
-export type LadderOp = (typeof LADDER_OPS)[number];
-
-/** The longest body worth reading: a secret and an avatar. */
-export const MAX_LADDER_BODY = 512;
+/** The longest body worth reading: a secret, an avatar, a name and the bots' names. */
+export const MAX_LADDER_BODY = 1024;
 
 const BodySchema = z.object({
   secret: z.string().max(64),
@@ -35,6 +35,9 @@ export const PLAYER_FILE_FORMAT = 'tamalou-ranked-player';
 const fail = (status: number, error: string): LadderReply => ({ status, body: { error } });
 const ok = (player: LadderPlayer, status = 200): LadderReply => ({ status, body: { player } });
 
+/** A new game id: 12 random bytes in base64url, like a player's. */
+const newGameId = () => newPlayerId();
+
 /** Answers one call; `random` draws names (tests fix it). */
 export async function ladderRequest(
   ladder: Ladder,
@@ -49,6 +52,7 @@ export async function ladderRequest(
   const secret = normalizeCode(parsed.data.secret);
   if (!secret) return fail(400, 'badCode');
   ladder.pruneDaily(now);
+  ladder.settleStale(now);
   const hash = await hashSecret(secret);
   const at = now.toISOString();
 
@@ -69,14 +73,14 @@ export async function ladderRequest(
   switch (op as Exclude<LadderOp, 'create'>) {
     case 'me': {
       ladder.touch(found.id, parsed.data.avatar, at);
-      return ok(publicPlayer(ladder.byId(found.id) ?? found));
+      return ok(publicPlayer(ladder.byId(found.id) ?? found, ladder.lastDone(found.id)));
     }
     case 'rename': {
       let name = drawName(random);
       // A new name, not the same one drawn again.
       for (let i = 0; i < 5 && name === found.name; i++) name = drawName(random);
       ladder.rename(found.id, name);
-      return ok(publicPlayer(ladder.byId(found.id) ?? found));
+      return ok(publicPlayer(ladder.byId(found.id) ?? found, ladder.lastDone(found.id)));
     }
     case 'data': {
       const { hash: _hash, ...mine } = found;
@@ -88,12 +92,17 @@ export async function ladderRequest(
           exported: at,
           // Everything kept but the secret's hash, and the name as each language writes it.
           player: { ...mine, names: Object.fromEntries(NAME_LANGS.map((l) => [l, nameText(found.name, l)])) },
+          games: ladder.gamesOf(found.id).map(({ player: _player, ...g }) => g),
         },
       };
     }
     case 'delete': {
       ladder.remove(found.id);
       return { status: 204 };
+    }
+    case 'play': {
+      const game = ladder.openGame(found.id, newGameId(), now);
+      return game ? { status: 200, body: { game: { id: game.id, bots: game.bots } } } : fail(404, 'unknown');
     }
   }
 }

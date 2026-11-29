@@ -1,4 +1,4 @@
-import type { LadderOp } from '@tamalou/ranking';
+import type { LadderOp, Level } from '@tamalou/ranking';
 import { type Avatar, parseAvatar } from '@tamalou/shared';
 import { apiUrl } from '../connection/remote.ts';
 
@@ -13,6 +13,9 @@ export interface RankedPlayer {
   games: number;
   created: string;
   lastGame: string | null;
+  level: Level;
+  /** Their last finished ranked game: their place and their level before and after. */
+  last: { id: string; place: number; seats: number; ended: string; before: Level; after: Level } | null;
 }
 
 export type RankedError = 'unknown' | 'exists' | 'badCode' | 'slowDown' | 'offline';
@@ -42,6 +45,28 @@ function failure(r: { status: number; body: unknown } | null): { ok: false; erro
   return { ok: false, error: 'offline' };
 }
 
+const readLevel = (raw: unknown): Level => {
+  const l = (raw ?? {}) as Partial<Level>;
+  return {
+    tier: typeof l.tier === 'number' ? l.tier : 0,
+    progress: typeof l.progress === 'number' ? l.progress : 0,
+    calibrating: l.calibrating !== false,
+  };
+};
+
+function readLast(raw: unknown): RankedPlayer['last'] {
+  const g = raw as Record<string, unknown> | null;
+  if (!g || typeof g.id !== 'string' || typeof g.place !== 'number' || typeof g.seats !== 'number') return null;
+  return {
+    id: g.id,
+    place: g.place,
+    seats: g.seats,
+    ended: typeof g.ended === 'string' ? g.ended : '',
+    before: readLevel(g.before),
+    after: readLevel(g.after),
+  };
+}
+
 /** A player as the server sent it; null when it is not one. */
 export function readPlayer(raw: unknown): RankedPlayer | null {
   const p = (raw as { player?: Record<string, unknown> } | null)?.player;
@@ -53,6 +78,8 @@ export function readPlayer(raw: unknown): RankedPlayer | null {
     games: p.games,
     created: typeof p.created === 'string' ? p.created : '',
     lastGame: typeof p.lastGame === 'string' ? p.lastGame : null,
+    level: readLevel(p.level),
+    last: readLast(p.last),
   };
 }
 
@@ -77,4 +104,16 @@ export async function profileData(secret: string): Promise<Answer<string>> {
 export async function deleteProfile(secret: string): Promise<Answer<true>> {
   const r = await call('delete', { secret });
   return r?.status === 204 ? { ok: true, value: true } : failure(r);
+}
+
+/** A ranked game against bots: the room the server made for it, and the token that takes its seat. */
+export async function playRanked(
+  secret: string,
+  table: { name: string; avatar: Avatar | null; botNames: string[] },
+): Promise<Answer<{ code: string; token: string; gameId: string }>> {
+  const r = await call('play', { secret, ...table });
+  const b = r?.body as { code?: unknown; token?: unknown; game?: { id?: unknown } } | null;
+  if (r?.status === 201 && typeof b?.code === 'string' && typeof b.token === 'string' && typeof b.game?.id === 'string')
+    return { ok: true, value: { code: b.code, token: b.token, gameId: b.game.id } };
+  return failure(r);
 }

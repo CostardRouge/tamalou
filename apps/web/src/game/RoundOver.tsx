@@ -1,6 +1,6 @@
 import type { PlayerId, PlayerView } from '@tamalou/shared';
 import { motion } from 'motion/react';
-import { useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { trackEvent } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
 import type { GameConnection } from '../connection/types.ts';
@@ -23,9 +23,13 @@ interface Props {
    * (a lost connection, a room whose players left). */
   onLeave?: (() => void) | undefined;
   onReplay?: (() => void) | undefined;
+  /** What the replay button says, when not «Rejouer». */
+  replayLabel?: string | undefined;
+  /** Shown at the end of the game, above the buttons (a ranked game's level). */
+  ending?: ReactNode;
 }
 
-export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay }: Props) {
+export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, replayLabel, ending }: Props) {
   const result = view.lastResult;
   const over = view.phase === 'gameOver';
   const rounds = result?.round ?? 0;
@@ -121,14 +125,15 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay }: Pro
             })}
           </tbody>
         </table>
+        {over && ending ? ending : null}
         <div className="buttons">
           {over ? (
             <>
               {onReplay ? (
                 <button type="button" className="btn btn-primary" onClick={onReplay}>
-                  {t('actReplay')}
+                  {replayLabel ?? t('actReplay')}
                 </button>
-              ) : (
+              ) : ending ? null : (
                 <p className="muted">{t('waitingGameMaster')}</p>
               )}
               <button type="button" className="btn btn-secondary" onClick={onQuit}>

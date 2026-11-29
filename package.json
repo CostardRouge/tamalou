@@ -23,6 +23,7 @@
     "i18n:status": "node apps/web/scripts/i18n.ts status",
     "i18n:stamp": "node apps/web/scripts/i18n.ts stamp",
     "i18n:shots": "node apps/web/scripts/shots.ts",
+    "anchors": "node packages/ranking/src/cli/anchors.ts",
     "dev": "pnpm --filter @tamalou/web dev",
     "build": "pnpm --filter @tamalou/web build",
     "serve:lan": "pnpm build && node apps/server/src/main.ts",

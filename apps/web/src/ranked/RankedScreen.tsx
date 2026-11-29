@@ -3,7 +3,7 @@ import type { Avatar as AvatarValue } from '@tamalou/shared';
 import { useEffect, useRef, useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { focusOnMount } from '../game/Overlay.tsx';
-import { currentLang, type Key, plural, sitePaths, t } from '../i18n/index.ts';
+import { currentLang, type Key, sitePaths, t } from '../i18n/index.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import {
   createProfile,
@@ -14,15 +14,15 @@ import {
   type RankedPlayer,
   renameProfile,
 } from './api.ts';
+import { LevelCard } from './LevelCard.tsx';
+import { startRanked } from './play.ts';
 import { forgetRanked, saveRankedSecret, useRankedSecret } from './store.ts';
 
-// The «Classé» screen (the owner's pick C on the 2026-11-27 canvas, ADR-0029), step R0: the ranked profile alone.
-// Without one: what it is, «Créer mon profil classé» or «J'ai déjà un code». With one: the name strangers see (drawn,
-// never typed) and a new draw, the level still «en calibrage», the recovery code to note, the player's data to download
-// and the profile to delete. Ranked games against bots come with R1.
-
-/** Ranked games a level waits for (ADR-0029): before, it says «en calibrage». */
-export const CALIBRATION_GAMES = 10;
+// The «Classé» screen (the owner's pick C on the 2026-11-27 canvas, ADR-0029). Without a profile: what it is,
+// «Créer mon profil classé» or «J'ai déjà un code». With one: the name strangers see (drawn, never typed) and a new
+// draw, the level (a card, or «en calibrage» for the first ten games), «Contre les bots» (R1: a ranked game on the
+// server, bots at the player's level), the recovery code to note, the player's data to download and the profile to
+// delete.
 
 const ERROR_KEY: Record<RankedError, Key> = {
   unknown: 'rankedErrorUnknown',
@@ -48,7 +48,16 @@ function download(text: string, name: string) {
 
 type View = 'loading' | 'intro' | 'restore' | 'ready' | 'down';
 
-export function RankedScreen({ avatar, onClose }: { avatar: AvatarValue; onClose: () => void }) {
+export function RankedScreen({
+  avatar,
+  onClose,
+  onPlay,
+}: {
+  avatar: AvatarValue;
+  onClose: () => void;
+  /** A ranked game was opened: its room's code, and the game's id. */
+  onPlay?: (code: string, gameId: string) => void;
+}) {
   const secret = useRankedSecret();
   const [player, setPlayer] = useState<RankedPlayer | null>(null);
   const [view, setView] = useState<View>(secret ? 'loading' : 'intro');
@@ -151,6 +160,15 @@ export function RankedScreen({ avatar, onClose }: { avatar: AvatarValue; onClose
     setFresh(false);
     forgetRanked();
     setNotice(t('rankedDeleted'));
+  };
+
+  const play = async () => {
+    setBusy(true);
+    setNotice(null);
+    const r = await startRanked();
+    setBusy(false);
+    if (!r.ok) return fail(r.error);
+    onPlay?.(r.value.code, r.value.gameId);
   };
 
   const copy = async () => {
@@ -291,19 +309,12 @@ export function RankedScreen({ avatar, onClose }: { avatar: AvatarValue; onClose
         </span>
       </div>
 
-      <div className="ranked-level">
-        <CardView card={null} label="" size="md" />
-        <span className="ranked-words">
-          <b>{t('rankedCalibrating')}</b>
-          <small className="muted">{plural('rankedCalibratingText', player.games, { total: CALIBRATION_GAMES })}</small>
-          <span className="ranked-bar" aria-hidden="true">
-            <i style={{ width: `${(Math.min(player.games, CALIBRATION_GAMES) / CALIBRATION_GAMES) * 100}%` }} />
-          </span>
-        </span>
-      </div>
-      <button type="button" className="btn btn-primary" disabled>
-        {t('rankedPlayBots')} · {t('rankedSoon')}
+      <LevelCard level={player.level} games={player.games} />
+      <button type="button" className="btn btn-primary btn-big" onClick={() => void play()} disabled={busy}>
+        {t('rankedPlayBots')}
       </button>
+      <p className="ranked-play-hint muted">{t('rankedPlayHint')}</p>
+      {note}
 
       <section className={`ranked-code${fresh ? ' fresh' : ''}`} aria-labelledby="ranked-code-title">
         <h3 id="ranked-code-title">{t(fresh ? 'rankedFreshTitle' : 'rankedCodeLabel')}</h3>
@@ -350,7 +361,6 @@ export function RankedScreen({ avatar, onClose }: { avatar: AvatarValue; onClose
           </div>
         </div>
       ) : null}
-      {note}
       <p className="ranked-legal muted">
         <a href={`${sitePaths().legal}#classement`}>{t('rankedKept')}</a>
       </p>
