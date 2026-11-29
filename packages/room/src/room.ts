@@ -1,5 +1,7 @@
+import type { BotLevel } from '@tamalou/bots';
 import { MAX_PLAYERS, MIN_PLAYERS } from '@tamalou/engine';
 import {
+  type Avatar,
   type ClientMessage,
   type CloseReason,
   checkRulesChoice,
@@ -24,6 +26,11 @@ import { type Scheduler, Table } from './table.ts';
 //   plays for them until they come back, and the game master's role passes to someone still here.
 // - Anyone arriving during a game watches it as a spectator (public information only).
 // - The room closes after `idleMs` without a message from anyone, or once a finished game has nobody left watching.
+//
+// A ranked room (ADR-0029, `ranked`) is made by the server for one player against bots: their seat is set before
+// anyone arrives and taken with the token the server handed them, the rules are fixed, nobody is game master, and the
+// game is dealt as soon as the player comes in. Anyone else only watches. The room reports the deal and the end, with
+// whether the player was away (left) when it ended: that counts as last place.
 
 export type ConnId = string;
 
@@ -43,6 +50,24 @@ export interface RoomOptions {
   idleMs?: number;
   /** Disconnection before a bot plays for the player (default 30 s). */
   awayMs?: number;
+  /** A ranked game against bots. */
+  ranked?: RankedSetup;
+}
+
+export interface RankedSetup {
+  /** The one human seat, taken with this token. */
+  player: { token: string; name: string; avatar?: Avatar };
+  bots: { name: string; level: BotLevel }[];
+  rules: RulesChoice;
+  /** The game was dealt. */
+  onStart?(): void;
+  /** The game ended: every seat, the player's first then the bots' in the order given. */
+  onEnd?(result: RankedEnd): void;
+}
+
+export interface RankedEnd {
+  seats: { id: PlayerId; kind: 'human' | 'bot'; total: number; away: boolean }[];
+  winners: PlayerId[];
 }
 
 export const DEFAULT_IDLE_MS = 2 * 60 * 60 * 1000;
@@ -92,6 +117,35 @@ export class Room {
     this.code = opts.code;
     this.opts = opts;
     this.scheduler = opts.scheduler;
+    const ranked = opts.ranked;
+    if (ranked) {
+      this.rules = ranked.rules;
+      const { token, name, avatar } = ranked.player;
+      this.seats.push({
+        id: this.nextSeatId(),
+        name,
+        kind: 'human',
+        ...(avatar ? { avatar } : {}),
+        token,
+        ready: true,
+        conn: null,
+        away: false,
+        awayTimer: null,
+      });
+      for (const b of ranked.bots) {
+        this.seats.push({
+          id: this.nextSeatId(),
+          name: b.name,
+          kind: 'bot',
+          level: b.level,
+          token: null,
+          ready: true,
+          conn: null,
+          away: false,
+          awayTimer: null,
+        });
+      }
+    }
     this.touch();
   }
 
@@ -117,6 +171,7 @@ export class Room {
       })),
       rules: this.rules,
       spectators: [...this.conns.values()].filter((c) => c.welcomed && c.seat === null).length,
+      ...(this.opts.ranked ? { ranked: true } : {}),
     };
   }
 
@@ -244,9 +299,11 @@ export class Room {
       back.awayTimer = null;
       this.setAway(back, false);
       this.welcome(c, back);
+      // A ranked game is dealt as soon as its player comes in.
+      if (this.opts.ranked && this.phase === 'lobby') this.deal();
       return;
     }
-    const canSit = this.phase === 'lobby' && !msg.spectate;
+    const canSit = this.phase === 'lobby' && !msg.spectate && !this.opts.ranked;
     if (canSit && this.seats.length >= MAX_PLAYERS) {
       this.end(c, 'full');
       return;
@@ -405,6 +462,12 @@ export class Room {
       this.refuse(c, 'start', 'notReady');
       return;
     }
+    // Rules that cannot deal this table (too many cards per hand for the deck): the game master changes them.
+    if (!this.deal()) this.refuse(c, 'start', 'rules');
+  }
+
+  /** Deals the game at these seats under these rules; false when the rules cannot deal it. */
+  private deal(): boolean {
     let table: Table;
     try {
       table = new Table({
@@ -419,9 +482,7 @@ export class Room {
         })),
       });
     } catch {
-      // Rules that cannot deal this table (too many cards per hand for the deck): the game master changes them.
-      this.refuse(c, 'start', 'rules');
-      return;
+      return false;
     }
     this.table = table;
     this.phase = 'playing';
@@ -430,6 +491,8 @@ export class Room {
     this.unsubscribe = table.subscribe(() => this.onTableChange());
     this.broadcastLobby();
     for (const conn of this.conns.values()) if (conn.welcomed) this.sendGame(conn);
+    this.opts.ranked?.onStart?.();
+    return true;
   }
 
   private leave(c: Conn): void {
@@ -488,8 +551,27 @@ export class Room {
     if (this.phase === 'playing' && this.table.view(SPECTATOR).phase === 'gameOver') {
       this.phase = 'over';
       this.broadcastLobby();
+      this.reportRanked();
     }
     for (const conn of this.conns.values()) if (conn.welcomed) this.sendGame(conn);
+  }
+
+  /** A ranked game's end, told to the server: each seat's total, and whether its human had left. */
+  private reportRanked(): void {
+    const ranked = this.opts.ranked;
+    const table = this.table;
+    if (!ranked?.onEnd || !table) return;
+    const view = table.view(SPECTATOR);
+    const total = (id: PlayerId) => view.players.find((p) => p.id === id)?.total ?? 0;
+    ranked.onEnd({
+      seats: this.seats.map((s) => ({
+        id: s.id,
+        kind: s.kind,
+        total: total(s.id),
+        away: s.kind === 'human' && s.away,
+      })),
+      winners: [...(view.winners ?? [])],
+    });
   }
 
   private sendGame(c: Conn): void {

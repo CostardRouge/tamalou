@@ -20,6 +20,7 @@ import { LessonLayer } from './lessons/LessonLayer.tsx';
 import { OnlineScreen } from './online/OnlineScreen.tsx';
 import { rememberedAvatar } from './profile/avatar.ts';
 import { applyUpdate, dismissUpdate, readShortcut, usePwa } from './pwa.ts';
+import { startRanked } from './ranked/play.ts';
 import { reportUsage, setUsageAvailable, startGame } from './usage.ts';
 
 export function newGame(c: GameChoice): GameConnection {
@@ -110,7 +111,9 @@ export function App() {
   // The icon's shortcut that opened the game, if any (ADR-0020): "Partie solo" deals at once with the remembered
   // setup, "À plusieurs" opens the home screen on pass-and-play.
   const [shortcut] = useState(readShortcut);
-  const [room, setRoom] = useState<{ code: string; name?: string; via?: 'qr' | 'link' } | null>(roomFromLink);
+  const [room, setRoom] = useState<{ code: string; name?: string; via?: 'qr' | 'link'; gameId?: string } | null>(
+    roomFromLink,
+  );
   const [server, setServer] = useState<'online' | 'lan' | null>(null);
   // A language change draws everything again; games and rooms keep going.
   const [, setLang] = useState('');
@@ -136,6 +139,14 @@ export function App() {
     setRoomLink(null);
     setRoom(null);
   }, []);
+  // A ranked game against bots (ADR-0029): its own room, the seat already ours by token.
+  const enterRanked = useCallback((code: string, gameId: string) => {
+    setRoomLink(code);
+    setRoom({ code, gameId });
+  }, []);
+  const rankedAgain = useCallback(() => {
+    void startRanked().then((r) => (r.ok ? enterRanked(r.value.code, r.value.gameId) : exitRoom()));
+  }, [enterRanked, exitRoom]);
 
   // The previous table is stopped when it is replaced, not in an effect: StrictMode runs effects twice in development,
   // and a cleanup there would stop the game that is still on screen.
@@ -204,6 +215,7 @@ export function App() {
             code={room.code}
             {...(room.name ? { name: room.name } : {})}
             {...(room.via ? { via: room.via } : {})}
+            ranked={{ gameId: room.gameId, onAgain: rankedAgain }}
             onExit={exitRoom}
           />
         ) : game ? (
@@ -225,6 +237,7 @@ export function App() {
             linked={linked}
             online={server !== null}
             ranked={server === 'online'}
+            onRanked={enterRanked}
             onRoom={enterRoom}
             onLesson={(id) => openLesson(id)}
             lessons={backToLessons}

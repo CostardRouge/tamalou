@@ -505,7 +505,8 @@ export class Table {
       return;
     }
     for (let guard = 0; guard < 10 && this.state.current === seat && this.state.phase === 'play'; guard++) {
-      const action = bot.decide(this.view(seat));
+      // The turn, not a claim: a stand-in that chose a quick discard here would leave the turn unplayed for good.
+      const action = bot.decide(this.view(seat), { claims: false });
       if (!action || action.type === 'quickDiscard') break;
       if (this.play(action) !== null) break;
     }

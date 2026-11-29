@@ -7,7 +7,7 @@ import {
   type ServerMessage,
 } from '@tamalou/shared';
 import { describe, expect, it } from 'vitest';
-import { Room, type RoomOptions } from '../src/index.ts';
+import { type RankedEnd, Room, type RoomOptions } from '../src/index.ts';
 import { FakeClock } from './clock.ts';
 
 /** A room with fake connections: every message it sends is kept per connection. */
@@ -373,6 +373,97 @@ describe('room game', () => {
     back.disconnect();
     expect(s.room().closed).toBe(true);
     expect(s.closes).toEqual(['expired']);
+  });
+});
+
+describe('ranked room', () => {
+  /** A ranked room: Alice against two bots, one round, her token handed by the server. */
+  function ranked() {
+    const events: string[] = [];
+    const ends: RankedEnd[] = [];
+    const s = setup({
+      ranked: {
+        player: { token: 'secret-seat', name: 'Alice', avatar: { color: 'teal', icon: 'moon' } },
+        bots: [
+          { name: 'Ada', level: 'medium' },
+          { name: 'Basile', level: 'hard' },
+        ],
+        rules: {
+          preset: 'classic',
+          overrides: { gameEnd: { mode: 'rounds', rounds: 1 }, pace: { turnTimerSeconds: 30 } },
+        },
+        onStart: () => events.push('start'),
+        onEnd: (r) => ends.push(r),
+      },
+    });
+    return { ...s, events, ends };
+  }
+
+  it('sets the seats before anyone comes, and deals as soon as the player takes theirs with the token', () => {
+    const s = ranked();
+    expect(s.room().lobby()).toMatchObject({ phase: 'lobby', gm: null, ranked: true });
+    expect(
+      s
+        .room()
+        .lobby()
+        .seats.map((x) => [x.name, x.kind, x.level ?? null]),
+    ).toEqual([
+      ['Alice', 'human', null],
+      ['Ada', 'bot', 'medium'],
+      ['Basile', 'bot', 'hard'],
+    ]);
+    const alice = s.client('a');
+    alice.hello(undefined, { token: 'secret-seat' });
+    expect(alice.seat()).toBe('s1');
+    expect(alice.lobby().phase).toBe('playing');
+    expect(alice.game().view.players).toHaveLength(3);
+    expect(s.events).toEqual(['start']);
+  });
+
+  it('lets nobody else sit, change the rules, add a bot, pause or replay', () => {
+    const s = ranked();
+    const eve = s.client('e');
+    eve.hello('Eve');
+    expect(eve.seat()).toBeNull();
+    expect(eve.lobby().seats).toHaveLength(3);
+    const alice = s.client('a');
+    alice.hello(undefined, { token: 'secret-seat' });
+    for (const msg of [
+      { t: 'setRules', choice: { preset: 'classic', overrides: {} } },
+      { t: 'addBot', level: 'easy' },
+      { t: 'pause', on: true },
+      { t: 'replay' },
+    ] as ClientMessage[]) {
+      alice.send(msg);
+      expect(alice.last('refused')).toMatchObject({ about: msg.t, error: 'notGameMaster' });
+    }
+  });
+
+  it('reports the end with every total, and the player as away when they left', () => {
+    const s = ranked();
+    const alice = s.client('a');
+    alice.hello(undefined, { token: 'secret-seat' });
+    alice.send({ t: 'leave' });
+    for (let i = 0; i < 900 && s.ends.length === 0; i++) s.clock.advance(1000);
+    expect(s.ends).toHaveLength(1);
+    const end = s.ends[0] as RankedEnd;
+    expect(end.seats.map((x) => [x.id, x.kind, x.away])).toEqual([
+      ['s1', 'human', true],
+      ['s2', 'bot', false],
+      ['s3', 'bot', false],
+    ]);
+    expect(end.winners.length).toBeGreaterThan(0);
+    expect(end.seats.every((x) => Number.isInteger(x.total))).toBe(true);
+  });
+
+  it('counts a player who stayed as present, their turns played by the timer when they do nothing', () => {
+    const s = ranked();
+    const alice = s.client('a');
+    alice.hello(undefined, { token: 'secret-seat' });
+    alice.send({ t: 'action', action: { type: 'ready' } });
+    for (let i = 0; i < 900 && s.ends.length === 0; i++) s.clock.advance(1000);
+    expect(s.ends[0]?.seats[0]).toMatchObject({ kind: 'human', away: false });
+    expect(alice.lobby().phase).toBe('over');
   });
 });
 

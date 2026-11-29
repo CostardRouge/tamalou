@@ -5373,6 +5373,104 @@ html:has(.overlay) body {
   font-size: 0.82rem;
 }
 
+.ranked-play-hint {
+  margin: -6px 0 0;
+  font-size: 0.82rem;
+}
+
+/* The leaderboard (ranked/Leaderboard.tsx, the owner's pick B): my place, then my neighbours. */
+.board {
+  display: grid;
+  gap: 8px;
+}
+
+.board h3,
+.board-where {
+  margin: 0;
+}
+
+.board h3 {
+  font-size: 0.95rem;
+}
+
+.board-rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-rows li {
+  display: grid;
+  grid-template-columns: 2.2em auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
+
+.board-rows li.me {
+  background: color-mix(in srgb, var(--b) 16%, var(--surface));
+  font-weight: 700;
+}
+
+.board-pos {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.board-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-name small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.board-level {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* A ranked game's end, in the end-of-game panel (ranked/RankedResult.tsx). */
+.ranked-result {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 4px;
+  text-align: left;
+}
+
+.ranked-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.ranked-result-head b {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+
+.ranked-result-head .up {
+  color: var(--good-ink);
+  font-weight: 700;
+}
+
+.ranked-result-head .down {
+  color: var(--bad);
+  font-weight: 700;
+}
+
 /* «Tes cartes» (cards/DeckPicker.tsx): the cards drawn as the player picks, then colour, pattern, mark and effect. */
 .deck-picker {
   gap: 10px;
