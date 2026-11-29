@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
-import { formatCode, Ladder, ladderRequest, nameText } from '@tamalou/ranking';
+import { formatCode, nameText } from '@tamalou/ranking';
+import { Ladder, ladderRequest } from '@tamalou/ranking/server';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { savedToken } from '../src/connection/remote.ts';
 import { HomeScreen } from '../src/home/HomeScreen.tsx';
 import { refreshProfile } from '../src/profile/avatar.ts';
 import { historyFile, reloadHistory } from '../src/profile/history.ts';
+import { LevelCard } from '../src/ranked/LevelCard.tsx';
+import { RankedResult } from '../src/ranked/RankedResult.tsx';
 import { RankedScreen } from '../src/ranked/RankedScreen.tsx';
 import { rankedFromFile, rankedSecret, reloadRanked, saveRankedSecret } from '../src/ranked/store.ts';
 
@@ -13,6 +17,7 @@ import { rankedFromFile, rankedSecret, reloadRanked, saveRankedSecret } from '..
 
 let ladder: Ladder;
 let up = true;
+let plays: unknown[] = [];
 
 function serve() {
   // Read at run time: the browser-like test environment refuses to bundle a Node built-in.
@@ -24,7 +29,14 @@ function serve() {
     vi.fn(async (url: string, init?: RequestInit) => {
       if (!up) throw new TypeError('offline');
       const op = /\/api\/ladder\/([a-z]+)$/.exec(url)?.[1] ?? '';
-      const reply = await ladderRequest(ladder, op, JSON.parse(String(init?.body ?? 'null')), new Date());
+      const body = JSON.parse(String(init?.body ?? 'null'));
+      plays.push(op === 'play' ? body : null);
+      const reply = await ladderRequest(ladder, op, body, new Date());
+      // The Worker answers a game opened by the ladder with the room it made for it.
+      if (op === 'play' && reply.status === 200)
+        return new Response(JSON.stringify({ code: 'RANKD', token: 'seat-token', ...(reply.body as object) }), {
+          status: 201,
+        });
       return new Response(reply.body === undefined ? null : JSON.stringify(reply.body), { status: reply.status });
     }),
   );
@@ -40,6 +52,7 @@ beforeEach(() => {
   reloadHistory();
   refreshProfile();
   up = true;
+  plays = [];
   serve();
 });
 
@@ -139,5 +152,98 @@ describe('the ranked profile', () => {
     expect(rankedFromFile(historyFile([], '0123456789ABCDEFGHJKMNPQR'))).toBe('0123456789ABCDEFGHJKMNPQR');
     expect(rankedFromFile(historyFile([]))).toBeNull();
     expect(rankedFromFile('not json')).toBeNull();
+  });
+});
+
+describe('ranked games against bots', () => {
+  const SECRET = '0123456789ABCDEFGHJKMNPQR';
+
+  it('opens a game and its room, the seat kept by its token, the bots named in the device’s language', async () => {
+    saveRankedSecret(SECRET);
+    await ladderRequest(ladder, 'create', { secret: SECRET }, new Date(), () => 0);
+    const onPlay = vi.fn();
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} onPlay={onPlay} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Contre les bots' }));
+    await waitFor(() => expect(onPlay).toHaveBeenCalledWith('RANKD', expect.stringMatching(/^[\w-]{16}$/)));
+    expect(savedToken('RANKD')).toBe('seat-token');
+    expect(plays.find(Boolean)).toMatchObject({
+      secret: SECRET,
+      botNames: expect.arrayContaining([expect.any(String)]),
+    });
+  });
+
+  it('shows the place and the level after the game, once the ladder has it', async () => {
+    saveRankedSecret(SECRET);
+    await ladderRequest(ladder, 'create', { secret: SECRET }, new Date(), () => 0);
+    const p = ladder.exportFile(new Date()).players[0];
+    ladder.openGame(p?.id ?? '', 'gggggggggggggggg', new Date());
+    ladder.startGame('gggggggggggggggg');
+    render(<RankedResult gameId="gggggggggggggggg" />);
+    expect(screen.getByText('Calcul de ton niveau…')).toBeTruthy();
+    ladder.endGame('gggggggggggggggg', 1, [2, 3, 4], new Date());
+    await screen.findByText('1er sur 4', {}, { timeout: 3000 });
+    expect(screen.getByText('1 partie classée sur 10')).toBeTruthy();
+  });
+
+  it('draws the level as its card once calibrated, with the next one to reach', () => {
+    render(<LevelCard level={{ tier: 10, progress: 0.4, calibrating: false }} games={30} />);
+    expect(screen.getByText('Niveau Dame')).toBeTruthy();
+    expect(screen.getByText('Prochain niveau : Roi')).toBeTruthy();
+    cleanup();
+    render(<LevelCard level={{ tier: 12, progress: 1, calibrating: false }} games={90} />);
+    expect(screen.getByText('Le plus haut niveau')).toBeTruthy();
+  });
+});
+
+describe('the leaderboard', () => {
+  const SECRET = '0123456789ABCDEFGHJKMNPQR';
+
+  /** `n` other players who played one game each, then this device's player with a profile. */
+  async function seed(n: number, mePlays: boolean) {
+    for (let i = 0; i < n; i++) {
+      const secret = `${'0123456789ABCDEFGHJKMNPQ'}${'STVWXYZ'[i] ?? 'Z'}`;
+      await ladderRequest(ladder, 'create', { secret }, new Date(), () => (i + 1) / (n + 2));
+      const play = await ladderRequest(ladder, 'play', { secret }, new Date());
+      const id = (play.body as { game: { id: string } }).game.id;
+      ladder.startGame(id);
+      ladder.endGame(id, i === 0 ? 1 : 4, [2, 3, 4], new Date());
+    }
+    saveRankedSecret(SECRET);
+    await ladderRequest(ladder, 'create', { secret: SECRET }, new Date(), () => 0);
+    if (mePlays) {
+      const play = await ladderRequest(ladder, 'play', { secret: SECRET }, new Date());
+      const id = (play.body as { game: { id: string } }).game.id;
+      ladder.startGame(id);
+      ladder.endGame(id, 2, [1, 3, 4], new Date());
+    }
+  }
+
+  it('shows my place and my neighbours on the «Classé» screen, then the whole window', async () => {
+    await seed(5, true);
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} />);
+    await screen.findByText(/^Tu es \d+e sur 6\.$/);
+    // My name, on my profile and on my line of the board.
+    expect(screen.getAllByText('Deux Rusé 000')).toHaveLength(2);
+    expect(screen.getAllByRole('listitem').filter((li) => li.getAttribute('aria-current') === 'true')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Voir autour de moi' }));
+    await screen.findByText('Autour de toi');
+    expect(screen.getAllByRole('listitem')).toHaveLength(6);
+    expect(screen.getAllByText('calibrage').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Retour' }));
+    await screen.findByText('Contre les bots');
+  });
+
+  it('shows the top to a player who has not played yet, and says when nobody is ranked', async () => {
+    await seed(2, false);
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} />);
+    await screen.findByText('Joue une partie classée pour y prendre ta place.');
+    cleanup();
+    localStorage.clear();
+    reloadRanked();
+    serve();
+    saveRankedSecret(SECRET);
+    await ladderRequest(ladder, 'create', { secret: SECRET }, new Date(), () => 0);
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} />);
+    await screen.findByText('Personne n’est encore classé : joue la première partie classée.');
   });
 });

@@ -1,6 +1,6 @@
 import { type PlayerId, type PlayerView, stripCode, tableId, turnStrip } from '@tamalou/shared';
 import { motion } from 'motion/react';
-import { useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { trackEvent } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
 import { DailyResult, ShareButton } from '../challenge/Daily.tsx';
@@ -27,6 +27,10 @@ interface Props {
    * (a lost connection, a room whose players left). */
   onLeave?: (() => void) | undefined;
   onReplay?: (() => void) | undefined;
+  /** What the replay button says, when not «Rejouer». */
+  replayLabel?: string | undefined;
+  /** Shown at the end of the game, above the buttons (a ranked game's level). */
+  ending?: ReactNode;
   /**
    * The table this game was dealt from, when a friend can be sent it: the day's challenge (its end shows the result to
    * share), a friend's (the two results side by side), or a solo game («Défier un ami» beside «Rejouer»).
@@ -48,7 +52,7 @@ function lineOf(view: PlayerView, conn: GameConnection, me: PlayerId, mode: Play
   } satisfies PlayedGame;
 }
 
-export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, challenge }: Props) {
+export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, replayLabel, ending, challenge }: Props) {
   const daily = challenge?.daily;
   const friend = challenge?.friend;
   const result = view.lastResult;
@@ -156,6 +160,7 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, chall
             })}
           </tbody>
         </table>
+        {over && ending ? ending : null}
         <div className="buttons">
           {over && (daily || friend) ? (
             <button type="button" className="btn btn-secondary" onClick={onQuit}>
@@ -165,9 +170,9 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, chall
             <>
               {onReplay ? (
                 <button type="button" className="btn btn-primary" onClick={onReplay}>
-                  {t('actReplay')}
+                  {replayLabel ?? t('actReplay')}
                 </button>
-              ) : (
+              ) : ending ? null : (
                 <p className="muted">{t('waitingGameMaster')}</p>
               )}
               {challenge ? <SoloFriendButton view={view} conn={conn} challenge={challenge} /> : null}

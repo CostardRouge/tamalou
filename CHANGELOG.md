@@ -19,6 +19,20 @@ code, though the game speaks French first. Codenames are French card words, in a
   with your name, your avatar and your score. The link opens on who challenges you and their score; once you have
   played, both results sit side by side («Tu gagnes de 2 points») and «Renvoyer» sends yours back. No account and no
   server: the link carries everything.
+- «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
+  one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
+  discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right
+  time to call Tamalou. A light shows what to touch, a wrong move is forgiven with the real rule, and each lesson
+  ends on a card to keep in mind. «Continuer» picks up where you stopped; a new player is offered them once. The
+  lessons passed are kept on the device; the legal notice says so.
+- The home page leads to the lessons: «Les leçons», after the hand quiz, opens any of them straight on the game's
+  table, and the first round ends with «Apprendre les pouvoirs».
+- A leaderboard on the «Classé» screen: your place among the ranked players and your two neighbours, and «Voir
+  autour de moi» for the five on each side, each under the name drawn for them, with their avatar and level.
+- «Contre les bots» on the «Classé» screen: ranked games against three bots chosen at your level, played by the
+  server, with fixed rules (Classique, 5 rounds, 30 s a turn). The end of the game shows your place and your level,
+  a card from the Deux to the As (after ten games of calibration), and offers another ranked game. Leaving a ranked
+  game counts it as lost.
 - «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
   name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
   back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and
@@ -56,6 +70,9 @@ code, though the game speaks French first. Codenames are French card words, in a
   discard. Games on one shared device keep it, to say who claims.
 
 ### Fixed
+
+- A game with a turn timer could stop for good when a player's time ran out at a moment their stand-in would have
+  claimed a quick discard: the stand-in now plays the turn.
 
 - On a phone, the other players' seats no longer change size or jump to another row as they play: each keeps its
   place, and a long name gives way instead.

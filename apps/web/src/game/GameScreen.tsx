@@ -73,11 +73,15 @@ interface Props {
   onReplay?: () => void;
   /** Online: shown above the table (a lost connection, a refused move). */
   banner?: ReactNode;
+  /** What the replay button says, when not «Rejouer». */
+  replayLabel?: string;
+  /** Shown in the end-of-game panel (a ranked game's level). */
+  ending?: ReactNode;
   /** The table this game was dealt from, when a friend can be sent it (challenge/daily.ts). */
   challenge?: GameChallenge;
 }
 
-export function GameScreen({ conn, onQuit, onReplay, banner, challenge }: Props) {
+export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending, challenge }: Props) {
   const view = useConnection(conn);
   const rules = conn.rules;
   const events = conn.events();
@@ -941,6 +945,8 @@ export function GameScreen({ conn, onQuit, onReplay, banner, challenge }: Props)
           onQuit={onQuit}
           onLeave={quit}
           onReplay={onReplay}
+          replayLabel={replayLabel}
+          ending={ending}
           challenge={challenge}
         />
       ) : null}

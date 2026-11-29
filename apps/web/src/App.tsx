@@ -1,3 +1,4 @@
+import { lessonById } from '@tamalou/lessons';
 import {
   type ChallengeTable,
   type DailyChallenge,
@@ -23,9 +24,12 @@ import { choiceFor, type GameChoice, HomeScreen, playerName } from './home/HomeS
 import { MODE_DEFAULTS } from './home/modes.ts';
 import { rememberedName } from './home/name.ts';
 import { onLangChange, t } from './i18n/index.ts';
+import { LessonConnection } from './lessons/connection.ts';
+import { LessonLayer } from './lessons/LessonLayer.tsx';
 import { OnlineScreen } from './online/OnlineScreen.tsx';
 import { rememberedAvatar } from './profile/avatar.ts';
 import { applyUpdate, dismissUpdate, readShortcut, usePwa } from './pwa.ts';
+import { startRanked } from './ranked/play.ts';
 import { reportUsage, setUsageAvailable, startGame } from './usage.ts';
 
 export function newGame(c: GameChoice, seed?: number): GameConnection {
@@ -67,6 +71,29 @@ function dropDailyLink(): void {
   if (globalThis.location?.hash === '#jour') history.replaceState(null, '', location.pathname + location.search);
 }
 
+interface LessonGame {
+  id: number;
+  conn: LessonConnection;
+}
+
+/** A lesson opened by link (`#lesson=peekOwn`, the home page's), read once; the fragment is then dropped. */
+function lessonFromLink(): string | null {
+  const m = /^#lesson=(\w+)$/.exec(globalThis.location?.hash ?? '');
+  if (!m?.[1] || !lessonById(m[1])) return null;
+  history.replaceState(null, '', location.pathname + location.search);
+  return m[1];
+}
+
+function newLesson(id: string): LessonGame | null {
+  const lesson = lessonById(id);
+  if (!lesson) return null;
+  const you = rememberedName().trim() || t('homeNameDefault');
+  return {
+    id: Date.now(),
+    conn: new LessonConnection(lesson, { you, malo: t('lessonBot'), avatar: rememberedAvatar() }),
+  };
+}
+
 /** Rules carried by a shared link (`#rules=…`), read once; the fragment is then dropped from the address. */
 function rulesFromLink(): RulesChoice | null {
   const m = /^#rules=([\w-]+)$/.exec(globalThis.location?.hash ?? '');
@@ -93,6 +120,19 @@ function setRoomLink(code: string | null) {
 
 export function App() {
   const [game, setGame] = useState<Game | null>(null);
+  // A lesson on the game's table (packages/lessons); the launch screen opens again on the lessons' list after one.
+  const [lesson, setLesson] = useState<LessonGame | null>(() => {
+    const id = lessonFromLink();
+    return id ? newLesson(id) : null;
+  });
+  const [backToLessons, setBackToLessons] = useState(false);
+  const openLesson = useCallback((id: string | null, list = false) => {
+    setLesson((prev) => {
+      prev?.conn.dispose();
+      return id ? newLesson(id) : null;
+    });
+    setBackToLessons(list);
+  }, []);
   const [linked] = useState(rulesFromLink);
   useState(dropDailyLink);
   // A friend's challenge (`#defi=…`): the home screen opens on it.
@@ -109,7 +149,9 @@ export function App() {
   // The icon's shortcut that opened the game, if any (ADR-0020): "Partie solo" deals at once with the remembered
   // setup, "À plusieurs" opens the home screen on pass-and-play.
   const [shortcut] = useState(readShortcut);
-  const [room, setRoom] = useState<{ code: string; name?: string; via?: 'qr' | 'link' } | null>(roomFromLink);
+  const [room, setRoom] = useState<{ code: string; name?: string; via?: 'qr' | 'link'; gameId?: string } | null>(
+    roomFromLink,
+  );
   const [server, setServer] = useState<'online' | 'lan' | null>(null);
   // A language change draws everything again; games and rooms keep going.
   const [, setLang] = useState('');
@@ -135,6 +177,14 @@ export function App() {
     setRoomLink(null);
     setRoom(null);
   }, []);
+  // A ranked game against bots (ADR-0029): its own room, the seat already ours by token.
+  const enterRanked = useCallback((code: string, gameId: string) => {
+    setRoomLink(code);
+    setRoom({ code, gameId });
+  }, []);
+  const rankedAgain = useCallback(() => {
+    void startRanked().then((r) => (r.ok ? enterRanked(r.value.code, r.value.gameId) : exitRoom()));
+  }, [enterRanked, exitRoom]);
 
   // The previous table is stopped when it is replaced, not in an effect: StrictMode runs effects twice in development,
   // and a cleanup there would stop the game that is still on screen.
@@ -212,7 +262,7 @@ export function App() {
     [playChallenge],
   );
   // One view per screen, never a room's code (ADR-0018): the game's home, a local game, a room.
-  const screen = room ? 'room' : game ? 'game' : '';
+  const screen = room ? 'room' : game ? 'game' : lesson ? 'lesson' : '';
   useEffect(() => trackView(`/play/${screen}`), [screen]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, on arrival (the shortcut left the address when read)
   useEffect(() => {
@@ -244,6 +294,7 @@ export function App() {
             code={room.code}
             {...(room.name ? { name: room.name } : {})}
             {...(room.via ? { via: room.via } : {})}
+            ranked={{ gameId: room.gameId, onAgain: rankedAgain }}
             onExit={exitRoom}
           />
         ) : game ? (
@@ -254,6 +305,17 @@ export function App() {
             {...(game.challenge ? { challenge: game.challenge } : {})}
             {...(game.challenge?.daily || game.challenge?.friend ? {} : { onReplay: () => play(game.choice) })}
           />
+        ) : lesson ? (
+          <>
+            <GameScreen key={lesson.id} conn={lesson.conn} onQuit={() => openLesson(null, true)} />
+            <LessonLayer
+              key={`layer:${lesson.id}`}
+              conn={lesson.conn}
+              onLesson={(id) => openLesson(id)}
+              onList={() => openLesson(null, true)}
+              onHome={() => openLesson(null)}
+            />
+          </>
         ) : (
           <HomeScreen
             onPlay={play}
@@ -264,7 +326,10 @@ export function App() {
             linked={linked}
             online={server !== null}
             ranked={server === 'online'}
+            onRanked={enterRanked}
             onRoom={enterRoom}
+            onLesson={(id) => openLesson(id)}
+            lessons={backToLessons}
             {...(shortcut === 'pass' ? { mode: 'pass' as const } : {})}
           />
         )}

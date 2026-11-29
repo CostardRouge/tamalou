@@ -8,7 +8,7 @@ import {
   type PlayerView,
   tableId,
 } from '@tamalou/shared';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App, newGame } from '../src/App.tsx';
 import { challengeOf, friendFromLink, inviteText, newChallengeGame } from '../src/challenge/daily.ts';
@@ -107,7 +107,8 @@ describe('opening a challenge', () => {
       dispatchEvent(new HashChangeEvent('hashchange'));
     });
     expect(screen.getByRole('heading', { name: 'Steeve te défie' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Plus tard' }));
+    // The invitation's own «Plus tard» (a fresh device also offers the lessons, with one of its own).
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Plus tard' }));
     expect(screen.queryByText('Steeve te défie')).toBeNull();
   });
 

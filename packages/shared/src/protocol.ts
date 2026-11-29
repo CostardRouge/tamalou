@@ -137,6 +137,8 @@ export interface LobbyView {
   seats: SeatInfo[];
   rules: RulesChoice;
   spectators: number;
+  /** A ranked game (ADR-0029): one player against bots, nobody's rules to change, no game master. */
+  ranked?: boolean;
 }
 
 export interface GameUpdate {

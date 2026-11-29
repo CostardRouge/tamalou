@@ -1,6 +1,6 @@
 # The daily challenge and the friend's challenge
 
-Read before touching `packages/shared/src/challenge.ts`, `packages/room/src/challenge.ts`, `apps/web/src/challenge/`, the day's tile on the launch screen or the challenge's end in `RoundOver.tsx`. The decision and the owner's picks are ADR-0030; the canvas is https://claude.ai/artifact/A7zR26WdcxrCrp62YhWBTK (private to him).
+Read before touching `packages/shared/src/challenge.ts`, `packages/room/src/challenge.ts`, `apps/web/src/challenge/`, the day's tile on the launch screen or the challenge's end in `RoundOver.tsx`. The decision and the owner's picks are ADR-0031; the canvas is https://claude.ai/artifact/A7zR26WdcxrCrp62YhWBTK (private to him).
 
 ## What makes two devices deal the same game (2026-11-29)
 
@@ -16,9 +16,9 @@ The device's local date (`localDay`), numbered from `DAILY_EPOCH` 2026-11-29 = n
 
 ## «Défie un ami» (2026-11-29)
 
-`#defi=` (ADR-0030, amended): `encodeFriendChallenge` / `decodeFriendChallenge` in `packages/shared`, `challengeFits` in `packages/room` (shared cannot import the engine), `friendFromLink` in `apps/web/src/challenge/daily.ts` reads it at start-up **and on `hashchange`** (a link followed while the installed game is open only changes the fragment); the invitation shows on the launch screen only, so a player in a game sees it when back at the menu. A result is found by `tableId` on the history line (`resultOn`: the oldest), never by the sender's name. **Solo games are challengeable because `newGame` seats as `challengeSeating` does** (human first, bots in order, `MODE_DEFAULTS.solo` empty, the seed now chosen in `App.play` and kept): `test/friend.test.tsx` holds a solo game and its friend's copy to the same deal; if solo ever gets a mode default, `soloTable` returns null and the button goes. The two-phone Playwright check (`navigator.share` stubbed to capture the text) played the same moves on both sides and got the same score: the deal and the bots are identical, the games part only on different moves.
+`#defi=` (ADR-0031, amended): `encodeFriendChallenge` / `decodeFriendChallenge` in `packages/shared`, `challengeFits` in `packages/room` (shared cannot import the engine), `friendFromLink` in `apps/web/src/challenge/daily.ts` reads it at start-up **and on `hashchange`** (a link followed while the installed game is open only changes the fragment); the invitation shows on the launch screen only, so a player in a game sees it when back at the menu. A result is found by `tableId` on the history line (`resultOn`: the oldest), never by the sender's name. **Solo games are challengeable because `newGame` seats as `challengeSeating` does** (human first, bots in order, `MODE_DEFAULTS.solo` empty, the seed now chosen in `App.play` and kept): `test/friend.test.tsx` holds a solo game and its friend's copy to the same deal; if solo ever gets a mode default, `soloTable` returns null and the button goes. The two-phone Playwright check (`navigator.share` stubbed to capture the text) played the same moves on both sides and got the same score: the deal and the bots are identical, the games part only on different moves.
 
 ## Traps (2026-11-29)
 
-- The challenge's ADR is **0030**: the ranked mode took 0029 in a parallel session the same week; renumbered at the merge. Check the last ADR number on `main` before writing one.
+- The challenge's ADR is **0031**: the ranked mode took 0029 and the lessons 0030 in parallel sessions the same week; renumbered at each merge. Check the last ADR number on `main` before writing one.
 - Its texts follow ADR-0028's strict sync: a French key added or changed is translated in every ready language and stamped (`pnpm i18n:stamp en …`) in the same PR; reuse an existing key when the words are the same (`points_one/_other`, not a copy). A Playwright check of a French screen needs `locale: 'fr-FR'` on the context since L0, or the game opens in the browser's English.

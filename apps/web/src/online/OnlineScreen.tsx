@@ -6,6 +6,7 @@ import { MAX_SEATS } from '../home/modes.ts';
 import { rememberedName, rememberName } from '../home/name.ts';
 import { type Key, t } from '../i18n/index.ts';
 import { rememberedAvatar } from '../profile/avatar.ts';
+import { RankedResult } from '../ranked/RankedResult.tsx';
 import { reportUsage, startGame } from '../usage.ts';
 import { Lobby } from './Lobby.tsx';
 
@@ -20,11 +21,13 @@ interface Props {
   /** How a link brought this device here: its QR code or the link itself (usage statistics, ADR-0024). */
   via?: 'qr' | 'link';
   onExit: () => void;
+  /** A ranked room (ADR-0029): the game the ladder opened, and another one after it. */
+  ranked?: { gameId?: string | undefined; onAgain: () => void };
   /** Tests hand in fake sockets. */
   socket?: SocketFactory;
 }
 
-export function OnlineScreen({ code, name, via = 'link', onExit, socket }: Props) {
+export function OnlineScreen({ code, name, via = 'link', onExit, ranked, socket }: Props) {
   const [joining, setJoining] = useState<{ name?: string; spectate?: boolean } | null>(() =>
     name || savedToken(code) ? (name ? { name } : {}) : null,
   );
@@ -40,18 +43,20 @@ export function OnlineScreen({ code, name, via = 'link', onExit, socket }: Props
       />
     );
   }
-  return <Room code={code} joining={joining} onExit={onExit} socket={socket} />;
+  return <Room code={code} joining={joining} onExit={onExit} ranked={ranked} socket={socket} />;
 }
 
 function Room({
   code,
   joining,
   onExit,
+  ranked,
   socket,
 }: {
   code: string;
   joining: { name?: string; spectate?: boolean };
   onExit: () => void;
+  ranked?: Props['ranked'];
   socket?: SocketFactory | undefined;
 }) {
   // One client for the screen's life, made in an effect: StrictMode's extra mount disposes its own before it opens.
@@ -156,13 +161,20 @@ function Room({
       </>
     );
   }
+  // A ranked game: its level at the end, and another ranked game rather than the game master's replay.
+  const isRanked = client.lobby.ranked === true && client.seat !== null;
   return (
     <GameScreen
       key={client.lobby.phase === 'playing' ? 'game' : 'over'}
       conn={conn}
       banner={banner}
       onQuit={leave}
-      onReplay={client.isGameMaster ? () => client.send({ t: 'replay' }) : undefined}
+      {...(isRanked
+        ? {
+            ending: <RankedResult gameId={ranked?.gameId} />,
+            ...(ranked ? { onReplay: ranked.onAgain, replayLabel: t('rankedAgain') } : {}),
+          }
+        : { onReplay: client.isGameMaster ? () => client.send({ t: 'replay' }) : undefined })}
     />
   );
 }

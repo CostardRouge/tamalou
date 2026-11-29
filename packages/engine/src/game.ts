@@ -34,6 +34,11 @@ export interface NewGame {
   seed: number;
   players: { id: PlayerId; name: string }[];
   rules: RuleSet;
+  /**
+   * The first round's pile in dealing order instead of a shuffle (the last card is dealt first): the lessons' fixed
+   * deals (`packages/lessons`). Every card of the game, each once; later rounds are shuffled from the seed as usual.
+   */
+  stack?: CardId[];
 }
 
 export const MIN_PLAYERS = 2;
@@ -62,7 +67,7 @@ export const cardsNeeded = (players: number, rules: RuleSet) => players * rules.
 export const tableFits = (players: number, rules: RuleSet) => cardsNeeded(players, rules) <= buildCards(rules).length;
 
 /** Creates a game and deals its first round. Throws on a setup that cannot be played (it is not a player's move). */
-export function createGame({ seed, players, rules }: NewGame): { state: GameState; events: GameEvent[] } {
+export function createGame({ seed, players, rules, stack }: NewGame): { state: GameState; events: GameEvent[] } {
   if (players.length < MIN_PLAYERS || players.length > MAX_PLAYERS) {
     throw new Error(`a game needs ${MIN_PLAYERS} to ${MAX_PLAYERS} players`);
   }
@@ -96,15 +101,22 @@ export function createGame({ seed, players, rules }: NewGame): { state: GameStat
     results: [],
     winners: null,
   };
+  if (stack) {
+    const ids = [...stack].sort((a, b) => a - b);
+    if (ids.length !== cards.length || ids.some((id, i) => id !== i)) throw new Error('a stack holds every card once');
+  }
   const events: GameEvent[] = [];
-  dealRound(state, rules, events);
+  dealRound(state, rules, events, stack);
   return { state, events };
 }
 
-function dealRound(s: GameState, rules: RuleSet, events: GameEvent[]): void {
+function dealRound(s: GameState, rules: RuleSet, events: GameEvent[], stack?: CardId[]): void {
   s.round += 1;
-  s.deck = s.cards.map((c) => c.id);
-  shuffleInPlace(s.deck, s);
+  if (stack) s.deck = [...stack];
+  else {
+    s.deck = s.cards.map((c) => c.id);
+    shuffleInPlace(s.deck, s);
+  }
   s.discard = [];
   s.hands = {};
   s.turns = {};
