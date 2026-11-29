@@ -175,7 +175,11 @@ export async function admin(
       if (!saved?.verifier || !saved.state || !saved.nonce || !saved.exp || saved.exp * 1000 <= now) {
         return html(
           400,
-          messagePage('Connexion expirée', 'Recommence la connexion.', { href: 'login', label: 'Se connecter' }),
+          messagePage(
+            'Connexion expirée',
+            'La connexion avec Sésame a pris trop de temps ou a commencé dans un autre onglet. Réessaie.',
+            { sesame: 'login' },
+          ),
         );
       }
       const as = await server(cfg.issuer);
@@ -206,10 +210,7 @@ export async function admin(
     if (path === '/admin/logout' && request.method === 'POST') {
       return html(
         200,
-        messagePage('Déconnecté', 'La session d’administration est fermée.', {
-          href: '/admin/',
-          label: 'Se reconnecter',
-        }),
+        messagePage('Déconnecté', 'La session d’administration est fermée.', { sesame: '/admin/login' }),
         { 'set-cookie': setCookie(SESSION, '', 0) },
       );
     }
@@ -322,10 +323,11 @@ export async function admin(
     console.error('admin', error);
     return html(
       502,
-      messagePage('La connexion a échoué', 'Sésame n’a pas pu confirmer qui tu es.', {
-        href: 'login',
-        label: 'Réessayer',
-      }),
+      messagePage(
+        'La connexion a échoué',
+        'Sésame n’a pas pu être joint, ou sa réponse n’a pas pu être vérifiée. Réessaie dans un instant.',
+        { sesame: 'login' },
+      ),
     );
   }
 }

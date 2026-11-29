@@ -53,6 +53,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Changed
 
+- The admin page's sign-in and sign-out pages now carry « Se connecter avec Sésame », the button every app of the
+  house shows, and say what went wrong in plainer words when the sign-in through Sésame fails.
 - The home page's language link is now a small pill with a globe and the page's language in its own name
   («Français», «English»), which opens the list of languages, each written in itself; the settings show the same
   list. A home page in another language than yours offers its version in yours, in one line under its header.
