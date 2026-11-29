@@ -8,6 +8,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-11-29 — Quinte
+
 ### Added
 
 - The «Partie du jour»: every day one deal, the same for everyone — the same cards and the same three medium bots, one
