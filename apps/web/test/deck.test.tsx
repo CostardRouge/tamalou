@@ -4,10 +4,19 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { DeckPicker } from '../src/cards/DeckPicker.tsx';
 import { BACK_HEX, BACK_INK, cleanMark, DEFAULT_DECK, readDeck } from '../src/cards/deck.ts';
 import { getSettings, updateSettings } from '../src/feedback/settings.ts';
+import { reloadPath } from '../src/path/store.ts';
+
+/** This device's solo path, as stored (ADR-0032). */
+function storePath(stars: Record<string, number>) {
+  localStorage.setItem('tamalou-path', JSON.stringify({ stars, days: [], kept: [] }));
+  reloadPath();
+}
 
 afterEach(() => {
   cleanup();
   updateSettings({ deck: DEFAULT_DECK });
+  localStorage.removeItem('tamalou-path');
+  reloadPath();
 });
 
 const channel = (c: number) => {
@@ -42,7 +51,33 @@ describe('the cards’ style', () => {
     expect(cleanMark('')).toBe('');
   });
 
+  it('offers Irisé and Holo locked until the solo path gives them (ADR-0032)', () => {
+    storePath({});
+    const { container, unmount } = render(<DeckPicker name="t" />);
+    expect((screen.getByRole('radio', { name: 'Holo' }) as HTMLInputElement).disabled).toBe(true);
+    expect((screen.getByRole('radio', { name: 'Irisé' }) as HTMLInputElement).disabled).toBe(true);
+    expect(container.textContent).toContain('Holo se gagne à l’étape 15 du parcours.');
+    // A stored effect still to win is not drawn.
+    updateSettings({ deck: { ...DEFAULT_DECK, effect: 'holo' } });
+    expect(container.querySelector('.deck-preview .classic-back')?.className).not.toContain('fx-holo');
+    unmount();
+    storePath({ cafeFinal: 1 });
+    render(<DeckPicker name="u" />);
+    expect((screen.getByRole('radio', { name: 'Irisé' }) as HTMLInputElement).disabled).toBe(false);
+    expect((screen.getByRole('radio', { name: 'Holo' }) as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it('keeps an effect this device used before the path made it a reward', () => {
+    localStorage.removeItem('tamalou-path');
+    updateSettings({ deck: { ...DEFAULT_DECK, effect: 'iris' } });
+    reloadPath();
+    render(<DeckPicker name="v" />);
+    expect((screen.getByRole('radio', { name: 'Irisé' }) as HTMLInputElement).disabled).toBe(false);
+    expect((screen.getByRole('radio', { name: 'Irisé' }) as HTMLInputElement).checked).toBe(true);
+  });
+
   it('is picked in the settings and draws the cards at once', () => {
+    storePath({ final: 1 });
     const { container } = render(<DeckPicker name="t" />);
     fireEvent.click(screen.getByRole('radio', { name: 'Nuit' }));
     fireEvent.click(screen.getByRole('radio', { name: /Pois/ }));

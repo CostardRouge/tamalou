@@ -1,4 +1,5 @@
 import { lessonById } from '@tamalou/lessons';
+import type { Step } from '@tamalou/path';
 import {
   type ChallengeTable,
   type DailyChallenge,
@@ -28,6 +29,9 @@ import { onLangChange, t } from './i18n/index.ts';
 import { LessonConnection } from './lessons/connection.ts';
 import { LessonLayer } from './lessons/LessonLayer.tsx';
 import { OnlineScreen } from './online/OnlineScreen.tsx';
+import { PathScreen } from './path/PathScreen.tsx';
+import { StepEnd } from './path/StepEnd.tsx';
+import { usableDeck, usePathProgress } from './path/store.ts';
 import { rememberedAvatar } from './profile/avatar.ts';
 import { playedGames, resultOn } from './profile/history.ts';
 import { applyUpdate, dismissUpdate, readShortcut, usePwa } from './pwa.ts';
@@ -60,10 +64,24 @@ function soloTable(c: GameChoice, seed: number): ChallengeTable | null {
   return { seed, rules: { preset: c.preset, overrides: c.overrides }, bots: c.bots, level: c.level };
 }
 
+/** A step of the solo path (ADR-0032): the step's rules and bots, the player first, a new deal at every try. */
+export function newStepGame(step: Step, name: string): GameConnection {
+  const names = t('botNames').split(',');
+  return new LocalConnection({
+    humans: [name],
+    avatars: [rememberedAvatar()],
+    bots: step.bots.map((b) => ({ name: names[b.name] ?? t('botName', { n: b.name + 1 }), level: b.level })),
+    rules: rulesOf(step.rules),
+    botPace: PACE_FACTOR[getSettings().botPace],
+  });
+}
+
 interface Game {
   id: number;
   conn: GameConnection;
   choice: GameChoice;
+  /** The path's step this game plays. */
+  step?: Step;
   /** The table it was dealt from, when a friend can be sent it: the day's or a friend's is not replayed from its end. */
   challenge?: GameChallenge;
 }
@@ -134,13 +152,25 @@ export function App() {
     return id ? newLesson(id) : null;
   });
   const [backToLessons, setBackToLessons] = useState(false);
+  // The solo path's map (ADR-0032), and the step whose sheet it opens on.
+  const [path, setPath] = useState<{ open?: string } | null>(null);
+  // A lesson opened from the path's sheet goes back to the path.
+  const [lessonFromPath, setLessonFromPath] = useState(false);
   const openLesson = useCallback((id: string | null, list = false) => {
     setLesson((prev) => {
       prev?.conn.dispose();
       return id ? newLesson(id) : null;
     });
     setBackToLessons(list);
+    if (!id) setLessonFromPath(false);
   }, []);
+  const lessonDone = useCallback(
+    (list: boolean) => {
+      if (lessonFromPath) setPath({});
+      openLesson(null, list && !lessonFromPath);
+    },
+    [lessonFromPath, openLesson],
+  );
   const [linked] = useState(rulesFromLink);
   useState(dropDailyLink);
   // A friend's challenge (`#defi=…`): the home screen opens on it.
@@ -259,6 +289,38 @@ export function App() {
     },
     [replace],
   );
+  const playStep = useCallback(
+    (step: Step) => {
+      const choice = choiceFor('solo');
+      replace({
+        id: Date.now(),
+        conn: newStepGame(step, rememberedName().trim() || t('homeNameDefault')),
+        choice,
+        step,
+      });
+      const level = step.bots[0]?.level ?? 'medium';
+      startGame(
+        {
+          mode: 'solo',
+          players: 1 + step.bots.length,
+          humans: 1,
+          bots: step.bots.length,
+          level,
+          preset: step.rules.preset,
+          rulesChanged: true,
+        },
+        true,
+      );
+      trackEvent('game-started', {
+        mode: 'solo',
+        bots: step.bots.length,
+        level,
+        preset: step.rules.preset,
+        custom: true,
+      });
+    },
+    [replace],
+  );
   const playDaily = useCallback(
     (daily: DailyChallenge, name: string) => playChallenge({ table: daily, daily }, name),
     [playChallenge],
@@ -271,7 +333,7 @@ export function App() {
     [playChallenge],
   );
   // One view per screen, never a room's code (ADR-0018): the game's home, a local game, a room.
-  const screen = room ? 'room' : game ? 'game' : lesson ? 'lesson' : '';
+  const screen = room ? 'room' : game ? 'game' : lesson ? 'lesson' : path ? 'path' : '';
   useEffect(() => trackView(`/play/${screen}`), [screen]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, on arrival (the shortcut left the address when read)
   useEffect(() => {
@@ -279,7 +341,7 @@ export function App() {
   }, []);
 
   // The player's cards (cards/deck.ts): every card on every screen is drawn in this style.
-  const deck = useSettings().deck;
+  const deck = usableDeck(useSettings().deck, usePathProgress());
   useHoloTilt(deck.effect !== 'none');
 
   return (
@@ -306,6 +368,29 @@ export function App() {
             ranked={{ gameId: room.gameId, onAgain: rankedAgain }}
             onExit={exitRoom}
           />
+        ) : game?.step ? (
+          <GameScreen
+            key={game.id}
+            conn={game.conn}
+            onQuit={() => {
+              replace(null);
+              setPath({});
+            }}
+            onReplay={() => game.step && playStep(game.step)}
+            replayLabel={t('pathEndAgain')}
+            ending={
+              <StepEnd
+                step={game.step}
+                conn={game.conn}
+                onNext={playStep}
+                onReplay={() => game.step && playStep(game.step)}
+                onMap={() => {
+                  replace(null);
+                  setPath({});
+                }}
+              />
+            }
+          />
         ) : game ? (
           <GameScreen
             key={game.id}
@@ -316,15 +401,29 @@ export function App() {
           />
         ) : lesson ? (
           <>
-            <GameScreen key={lesson.id} conn={lesson.conn} onQuit={() => openLesson(null, true)} />
+            <GameScreen key={lesson.id} conn={lesson.conn} onQuit={() => lessonDone(true)} />
             <LessonLayer
               key={`layer:${lesson.id}`}
               conn={lesson.conn}
               onLesson={(id) => openLesson(id)}
-              onList={() => openLesson(null, true)}
-              onHome={() => openLesson(null)}
+              onList={() => lessonDone(true)}
+              onHome={() => lessonDone(false)}
             />
           </>
+        ) : path ? (
+          <PathScreen
+            open={path.open}
+            onBack={() => setPath(null)}
+            onPlay={(step) => {
+              setPath(null);
+              playStep(step);
+            }}
+            onLesson={(id) => {
+              setPath(null);
+              openLesson(id);
+              setLessonFromPath(true);
+            }}
+          />
         ) : (
           <HomeScreen
             onPlay={play}
@@ -339,6 +438,7 @@ export function App() {
             onRoom={enterRoom}
             onLesson={(id) => openLesson(id)}
             lessons={backToLessons}
+            onPath={(open) => setPath(open ? { open } : {})}
             {...(shortcut === 'pass' ? { mode: 'pass' as const } : {})}
           />
         )}

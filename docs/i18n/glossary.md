@@ -28,6 +28,10 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | la main | the hand | la mano | la mano | a mão | die Hand | 手札 | 手牌 | 手牌 |
 | face cachée / visible | face down / up | boca abajo / arriba | coperta / scoperta | virada para baixo / cima | verdeckt / offen | 裏向き / 表向き | 背面朝上 / 正面朝上 | 背面朝上 / 正面朝上 |
 | le paquet (de 52) | the deck | la baraja | il mazzo di carte | o baralho | das Kartenspiel | デッキ | 一副牌 | 一副牌 |
+| le Parcours (le mode solo par étapes) | the Journey | el Recorrido | il Percorso | a Jornada | die Reise | ジャーニー | 旅程 | 旅程 |
+| une étape (du Parcours) | a step | una etapa | una tappa | uma etapa | eine Etappe | ステージ | 关卡 | 關卡 |
+| une étoile (à gagner) | a star | una estrella | una stella | uma estrela | ein Stern | 星 | 星星 | 星星 |
+| un chapitre (du Parcours) | a chapter | un capítulo | un capitolo | um capítulo | ein Kapitel | 章 | 章节 | 章節 |
 | la donne, distribuer | the deal, deal | el reparto, repartir | la distribuzione, distribuire | a distribuição, distribuir | das Austeilen, austeilen | 配る | 发牌 | 發牌 |
 | mélanger | shuffle | barajar, mezclar | mescolare | embaralhar | mischen | シャッフルする | 洗牌 | 洗牌 |
 | un tour (d'un joueur) | a turn | un turno | un turno | uma vez, um turno | ein Zug | 手番 | 回合 | 回合 |

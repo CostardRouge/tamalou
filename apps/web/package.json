@@ -15,6 +15,7 @@
     "@tamalou/bots": "workspace:*",
     "@tamalou/engine": "workspace:*",
     "@tamalou/lessons": "workspace:*",
+    "@tamalou/path": "workspace:*",
     "@tamalou/ranking": "workspace:*",
     "@tamalou/room": "workspace:*",
     "@tamalou/shared": "workspace:*",
