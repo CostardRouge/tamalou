@@ -10,6 +10,10 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Added
 
+- Tamalou in Spanish: the whole game, its rules, the home page with its guided first round and quiz (`/es/`), the
+  legal notice, the link preview and the installed app's shortcuts. A phone set to Spanish opens the game in
+  Spanish, and the French home page offers «También en español». The bots have Spanish names (Anacleto,
+  Filomena…), and the names drawn for ranked players read in Spanish too.
 - A leaderboard on the «Classé» screen: your place among the ranked players and your two neighbours, and «Voir
   autour de moi» for the five on each side, each under the name drawn for them, with their avatar and level.
 - «Contre les bots» on the «Classé» screen: ranked games against three bots chosen at your level, played by the
@@ -27,8 +31,8 @@ code, though the game speaks French first. Codenames are French card words, in a
   before. It is in «Tamalou» when you customise the rules.
 - A rule for a player left with no card: by default they now call Tamalou and the others play their last turn; the
   round can also end at once, or nothing happen, as before.
-- The game opens in your phone's or computer's language the first time, English or French for now (French when it
-  speaks neither); a language you pick by hand is always kept first.
+- The game opens in your phone's or computer's language the first time, French, English or Spanish for now (French when
+  it speaks none of them); a language you pick by hand is always kept first.
 - «Report a translation» in the settings, outside French: an e-mail to the publisher, ready to fill.
 
 ### Changed

@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
+import { READY_LANGS } from '@tamalou/shared/languages';
 import { inlineScripts } from './pages.ts';
-import { MANIFEST_FILE, SW_FILE } from './pwa.ts';
-import { ANALYTICS } from './site.ts';
+import { SW_FILE } from './pwa.ts';
+import { ANALYTICS, manifestFile } from './site.ts';
 
 /**
  * The response headers every page of the site carries (COMMON-PROJECT-SPEC C16): one list, written at build time
@@ -74,10 +75,12 @@ export function headersFile(): string {
     `/${SW_FILE}`,
     '  Cache-Control: no-cache',
     '',
-    `/${MANIFEST_FILE}`,
-    '  Content-Type: application/manifest+json; charset=utf-8',
-    '  Cache-Control: no-cache',
-    '',
+    ...READY_LANGS.flatMap((lang) => [
+      `/${manifestFile(lang)}`,
+      '  Content-Type: application/manifest+json; charset=utf-8',
+      '  Cache-Control: no-cache',
+      '',
+    ]),
     '/assets/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '',

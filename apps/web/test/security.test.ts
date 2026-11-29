@@ -43,8 +43,8 @@ describe('security headers', () => {
         expect(script, `${page.file}: ${m[1]}`).toContain(scriptHash(m[1] ?? ''));
       }
     }
-    // The home pages forward old links, jouer/ moves: three scripts, no more.
-    expect(inline).toBe(3);
+    // Each home page forwards old links, jouer/ moves: one script per home page and one more, no more.
+    expect(inline).toBe(PAGES.filter((p) => p.kind === 'home').length + 1);
     expect(scriptHash('x')).toBe(`'sha256-${createHash('sha256').update('x').digest('base64')}'`);
   });
 

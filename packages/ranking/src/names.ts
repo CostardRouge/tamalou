@@ -85,7 +85,44 @@ const en: NameWords = {
   pattern: '{adj} {card} {num}',
 };
 
-export const NAME_WORDS = { fr, en } as const;
+const es: NameWords = {
+  cards: [
+    ['Dos', 'm'],
+    ['Tres', 'm'],
+    ['Cuatro', 'm'],
+    ['Cinco', 'm'],
+    ['Seis', 'm'],
+    ['Siete', 'm'],
+    ['Ocho', 'm'],
+    ['Nueve', 'm'],
+    ['Diez', 'm'],
+    ['Jota', 'f'],
+    ['Reina', 'f'],
+    ['Rey', 'm'],
+    ['As', 'm'],
+  ],
+  adjectives: [
+    ['Astuto', 'Astuta'],
+    ['Pícaro', 'Pícara'],
+    ['Apurado', 'Apurada'],
+    ['Discreto', 'Discreta'],
+    ['Tranquilo', 'Tranquila'],
+    ['Veloz', 'Veloz'],
+    ['Listo', 'Lista'],
+    ['Sereno', 'Serena'],
+    ['Osado', 'Osada'],
+    ['Paciente', 'Paciente'],
+    ['Audaz', 'Audaz'],
+    ['Prudente', 'Prudente'],
+    ['Juguetón', 'Juguetona'],
+    ['Soñador', 'Soñadora'],
+    ['Orgulloso', 'Orgullosa'],
+    ['Bromista', 'Bromista'],
+  ],
+  pattern: '{card} {adj} {num}',
+};
+
+export const NAME_WORDS = { fr, en, es } as const;
 export type NameLang = keyof typeof NAME_WORDS;
 export const NAME_LANGS = Object.keys(NAME_WORDS) as NameLang[];
 
