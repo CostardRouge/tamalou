@@ -9,6 +9,7 @@ import {
   gameTitle,
   messagePage,
   readSession,
+  sesameButton,
   sessionFor,
   sign,
   unsign,
@@ -105,6 +106,20 @@ describe('the admin page', () => {
     expect(html).toContain('<h1>Accès refusé</h1>');
     expect(html).toContain('href="login"');
     expect(messagePage('A', 'B')).not.toContain('class="button"');
+  });
+
+  it("offers the house's Sésame button, copied from Sésame's reference", () => {
+    const html = messagePage('Déconnecté', 'Fermée.', { sesame: '/admin/login' });
+    expect(html).toContain('<a class="sesame-button lg wide" href="/admin/login">');
+    expect(html).toContain('<span>Se connecter avec Sésame</span>');
+    expect(html).toContain('viewBox="14 14 36 36"');
+    expect(html).toContain('fill="#d9442a"');
+    expect(html).not.toContain('class="button"');
+    // The reference's rules, verbatim: Sésame's ink and paper, never the game's colours.
+    expect(html).toContain(
+      '.sesame-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid #1b1813; border-radius: 10px; background: #1b1813; color: #f4f0e7; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }',
+    );
+    expect(sesameButton('x"y')).toContain('href="x&quot;y"');
   });
 
   it("shows the game's icon in the tab, from the root of the Worker's assets", () => {

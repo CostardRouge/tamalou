@@ -901,6 +901,122 @@ export const es: Messages = {
   splashTamalou: '¡Tamalou!',
   splashBy: '{name} anuncia el fin de la ronda',
   splashByYou: 'Anuncias el fin de la ronda',
+  // Lessons (lessons/, ADR-0030): a card's name is never after an article (es.md: «Carta robada: {card}», «tu {card}»).
+  lessonsTitle: 'Aprender',
+  lessonsTileText: 'Los poderes, el descarte rápido, Tamalou · {done}/{total}',
+  lessonsTileDone: 'Todas las lecciones superadas: repite la que quieras',
+  lessonsIntro:
+    'Ocho lecciones cortas en la mesa de verdad, contra Malo. Cada una enseña un gesto, y los errores se perdonan.',
+  lessonsStart: 'Empezar: {title}',
+  lessonsContinue: 'Seguir: {title}',
+  lessonsAllDone: 'Has superado todas las lecciones. Repite la que quieras.',
+  lessonsOfferTitle: '¿Primera vez en Tamalou?',
+  lessonsOfferText: 'Aprende los poderes y el descarte rápido en ocho lecciones cortas, en la mesa de verdad.',
+  lessonsOfferGo: 'Empezar',
+  lessonsOfferLater: 'Más tarde',
+  lessonPassed: 'Superada',
+  lessonNumber: 'Lección {n}',
+  lessonGuide: 'La guía de la lección',
+  lessonBot: 'Malo',
+  lessonSubPower: 'Poder: {ranks}',
+  lessonWrong: 'Ese gesto no corresponde a esta lección: sigue lo que se ilumina.',
+  lessonWait: 'Espera, le toca jugar a {malo}.',
+  lessonDoneTitle: 'Lección superada',
+  lessonNext: 'Siguiente lección: {title}',
+  lessonAgain: 'Repetir la lección',
+  lessonAll: 'Todas las lecciones',
+  lessonPlay: 'Jugar una partida',
+  lessonLastDone: 'Ya conoces todo el juego. ¡Te toca jugar!',
+  lessonCards_one: '{n} carta de penalización',
+  lessonCards_other: '{n} cartas de penalización',
+  lesson_peek: 'Estas son tus dos cartas conocidas: {a} ({pa}) y {b} ({pb}). Recuérdalas y toca «{ready}».',
+  lesson_draw: 'Te toca jugar: roba una carta.',
+  lesson_malo: '{malo} juega…',
+  lesson_pick: 'Toca una de tus cartas que nunca hayas visto.',
+  lesson_pickWrong: 'Esa ya la conoces: mejor mira una carta que nunca hayas visto.',
+  lesson_look: 'Es esta: {card}. Recuérdala y toca «{end}».',
+  lessonTitle_peekOwn: 'Mirar una de tus cartas',
+  lesson_peekOwn_throw:
+    'Carta robada: {card}. Poder de {ranks}: si la descartas justo después de robarla, miras una de tus cartas. Descártala.',
+  lessonRule_peekOwn: 'Poder de {ranks}, carta robada y descartada en el acto: miras una de tus cartas.',
+  lessonTip_peekOwn:
+    'Mira primero tus cartas desconocidas: cada carta conocida te ayuda a saber cuándo cantar Tamalou.',
+  lessonTitle_peekOther: 'Mirar la carta de otro',
+  lesson_peekOther_throw:
+    'Carta robada: {card}. Poder de {ranks}: si la descartas justo después de robarla, miras una carta de {malo}. Descártala.',
+  lesson_peekOther_pick: 'Toca una carta de {malo} para mirarla.',
+  lesson_peekOther_look: '{malo} tiene esta: {card}. Recuerda dónde está y toca «{end}».',
+  lessonRule_peekOther: 'Poder de {ranks}, carta robada y descartada en el acto: miras una carta de un rival.',
+  lessonTip_peekOther:
+    'Saber lo que tienen los demás te dice quién está cerca de ganar, y prepara un descarte rápido sobre su carta.',
+  lessonTitle_blindSwap: 'Cambiar a ciegas',
+  lesson_blindSwap_throw:
+    'Carta robada: {card}. Poder de {ranks}: si la descartas justo después de robarla, cambias una de tus cartas por una de {malo}, sin mirarlas. Descártala.',
+  lesson_blindSwap_give: 'Dale tu {card}, que vale {points}: toca esa carta y luego una carta de {malo}.',
+  lesson_blindSwap_giveWrong: 'Quédate con tus cartas bajas: la que hay que dar es la más cara, tu {card}.',
+  lessonRule_blindSwap:
+    'Poder de {ranks}, carta robada y descartada en el acto: cambias una de tus cartas por una de un rival, sin mirarlas.',
+  lessonTip_blindSwap: 'Da una carta cara que conozcas: lo que recibes es una sorpresa, pero suele valer menos.',
+  lessonTitle_peekSwap: 'Mirar y luego cambiar',
+  lesson_peekSwap_throw:
+    'Carta robada: {card}. Poder de {ranks}: si la descartas justo después de robarla, miras una carta y luego la cambias si quieres. Descártala.',
+  lesson_peekSwap_pick: 'Mira la carta de {malo} que se ilumina: tócala.',
+  lesson_peekSwap_pickWrong: 'En esta lección, mira la carta de {malo} que se ilumina.',
+  lesson_peekSwap_decide:
+    '¡{seen}, que vale {seenPoints}! Cambia tu {mine} ({minePoints}) por esa carta: toca tu {mine}.',
+  lesson_peekSwap_decideWrong: 'Quedarte todo es posible, pero aquí el cambio te hace ganar puntos: toca tu {mine}.',
+  lessonRule_peekSwap:
+    'Poder de {ranks}, carta robada y descartada en el acto: miras una carta, tuya o de otro, y luego puedes cambiarla por una carta del otro lado.',
+  lessonTip_peekSwap: 'Mira en la mano de un rival: si tiene una carta baja, cámbiala por tu carta más cara.',
+  lessonTitle_quickOwn: 'El descarte rápido',
+  lessonSub_quickOwn: 'Sobre una de tus cartas',
+  lesson_quickOwn_throw: 'Carta robada: {card}, sin poder. Descártala.',
+  lesson_quickOwn_quick:
+    '{malo} descarta: {card}. ¡Y tú tienes una igual, tu {mine}! Rápido, desliza tu {mine} sobre el descarte.',
+  lesson_quickOwn_quickWrong: 'Desliza la carta que se ilumina hasta el descarte: la misma carta que la de arriba.',
+  lessonRule_quickOwn:
+    'En cuanto cae una carta en el descarte, cualquiera puede echar encima la misma carta, de cualquier palo, aunque no sea su turno: ¡una carta menos!',
+  lessonTip_quickOwn:
+    'Hay que ser rápido: se puede hasta que el siguiente jugador roba. Recuerda bien tus cartas para estar listo.',
+  lessonTitle_quickOther: 'Descartar la carta de un rival',
+  lessonSub_quickOther: 'Y luego darle una de tus cartas',
+  lesson_quickOther_throw:
+    'Carta robada: {card}. Poder de {ranks}: si la descartas justo después de robarla, miras una carta de {malo}. Descártala.',
+  lesson_quickOther_pick: 'Mira la carta de {malo} que se ilumina: tócala.',
+  lesson_quickOther_look: '{malo} tiene esta: {card}. Recuerda bien dónde está y toca «{end}».',
+  lesson_quickOther_quick:
+    '{malo} descarta: {card}. ¡Y sabes que tiene otra igual! Desliza su carta sobre el descarte.',
+  lesson_quickOther_quickWrong: 'Desliza la carta de {malo} que se ilumina hasta el descarte.',
+  lesson_quickOther_give: '¡Bien hecho! A cambio, le das una de tus cartas: toca tu {card} ({points}).',
+  lesson_quickOther_giveWrong: 'Mejor dale tu carta más cara: tu {card}.',
+  lessonRule_quickOther:
+    'También puedes tirar la carta de un rival si sabes que es igual. Luego le das una de tus cartas.',
+  lessonTip_quickOther: 'Eliges la carta que das una vez acertado el descarte: da la más cara.',
+  lessonTitle_quickMiss: 'El descarte fallido',
+  lessonSub_quickMiss: 'Lo que cuesta un error',
+  lesson_quickMiss_throw: 'Carta robada: {card}, sin poder. Descártala.',
+  lesson_quickMiss_risk:
+    '{malo} descarta: {card}. La carta que se ilumina nunca la has visto… Prueba suerte para ver qué pasa: deslízala sobre el descarte.',
+  lesson_quickMiss_riskWrong: 'Para ver lo que cuesta un error, desliza la carta que se ilumina sobre el descarte.',
+  lessonRule_quickMiss: 'Si la carta que tiras no es igual, vuelve a tu mano y además te llevas {penalty}, boca abajo.',
+  lessonTip_quickMiss: 'Intenta un descarte rápido solo con una carta de la que estés seguro.',
+  lessonTitle_call: 'El momento justo para Tamalou',
+  lessonSub_call: 'Contar y luego cantar',
+  lesson_call_throw: 'Carta robada: {card}. Descártala para mirar una de tus cartas.',
+  lesson_call_look: 'Las cartas que conoces suman {known}. Toca «{end}».',
+  lesson_call_draw2: 'Otro turno: roba una carta.',
+  lesson_call_throw2: 'Carta robada: {card}. Descártala para mirar tu última carta desconocida.',
+  lesson_call_pick2: 'Toca tu última carta desconocida.',
+  lesson_call_look2: 'Conoces toda tu mano: {known} en total, ¡es muy poco! Toca «{end}».',
+  lesson_call_call:
+    'Tienes {known}, y {malo} se queda con sus cartas altas. Canta «{call}» al empezar tu turno, en lugar de robar.',
+  lesson_call_callWrong: 'Tu mano solo vale {known}: es el momento de cantar Tamalou, con el botón que se ilumina.',
+  lesson_call_last: '{malo} juega su última vuelta…',
+  lesson_call_count: 'Se destapan las cartas y se cuenta…',
+  lessonRule_call:
+    'Canta Tamalou al empezar tu turno cuando creas que tienes menos puntos: los demás juegan una última vuelta y luego se cuenta. Si alguien tiene menos que tú, te llevas {penalty} más.',
+  lessonTip_call:
+    'Canta cuando conozcas todas tus cartas y tu total sea bajo. Un Rey rojo vale {points}: una carta que conviene guardar.',
 };
 
 export default es;

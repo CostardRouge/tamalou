@@ -1,3 +1,4 @@
+import { lessonById } from '@tamalou/lessons';
 import { decodeRulesChoice, normalizeRoomCode, type RulesChoice, rulesOf } from '@tamalou/shared';
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
@@ -14,6 +15,8 @@ import { choiceFor, type GameChoice, HomeScreen, playerName } from './home/HomeS
 import { MODE_DEFAULTS } from './home/modes.ts';
 import { rememberedName } from './home/name.ts';
 import { onLangChange, t } from './i18n/index.ts';
+import { LessonConnection } from './lessons/connection.ts';
+import { LessonLayer } from './lessons/LessonLayer.tsx';
 import { OnlineScreen } from './online/OnlineScreen.tsx';
 import { rememberedAvatar } from './profile/avatar.ts';
 import { applyUpdate, dismissUpdate, readShortcut, usePwa } from './pwa.ts';
@@ -42,6 +45,29 @@ interface Game {
   choice: GameChoice;
 }
 
+interface LessonGame {
+  id: number;
+  conn: LessonConnection;
+}
+
+/** A lesson opened by link (`#lesson=peekOwn`, the home page's), read once; the fragment is then dropped. */
+function lessonFromLink(): string | null {
+  const m = /^#lesson=(\w+)$/.exec(globalThis.location?.hash ?? '');
+  if (!m?.[1] || !lessonById(m[1])) return null;
+  history.replaceState(null, '', location.pathname + location.search);
+  return m[1];
+}
+
+function newLesson(id: string): LessonGame | null {
+  const lesson = lessonById(id);
+  if (!lesson) return null;
+  const you = rememberedName().trim() || t('homeNameDefault');
+  return {
+    id: Date.now(),
+    conn: new LessonConnection(lesson, { you, malo: t('lessonBot'), avatar: rememberedAvatar() }),
+  };
+}
+
 /** Rules carried by a shared link (`#rules=…`), read once; the fragment is then dropped from the address. */
 function rulesFromLink(): RulesChoice | null {
   const m = /^#rules=([\w-]+)$/.exec(globalThis.location?.hash ?? '');
@@ -68,6 +94,19 @@ function setRoomLink(code: string | null) {
 
 export function App() {
   const [game, setGame] = useState<Game | null>(null);
+  // A lesson on the game's table (packages/lessons); the launch screen opens again on the lessons' list after one.
+  const [lesson, setLesson] = useState<LessonGame | null>(() => {
+    const id = lessonFromLink();
+    return id ? newLesson(id) : null;
+  });
+  const [backToLessons, setBackToLessons] = useState(false);
+  const openLesson = useCallback((id: string | null, list = false) => {
+    setLesson((prev) => {
+      prev?.conn.dispose();
+      return id ? newLesson(id) : null;
+    });
+    setBackToLessons(list);
+  }, []);
   const [linked] = useState(rulesFromLink);
   // The icon's shortcut that opened the game, if any (ADR-0020): "Partie solo" deals at once with the remembered
   // setup, "À plusieurs" opens the home screen on pass-and-play.
@@ -144,7 +183,7 @@ export function App() {
     [replace],
   );
   // One view per screen, never a room's code (ADR-0018): the game's home, a local game, a room.
-  const screen = room ? 'room' : game ? 'game' : '';
+  const screen = room ? 'room' : game ? 'game' : lesson ? 'lesson' : '';
   useEffect(() => trackView(`/play/${screen}`), [screen]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, on arrival (the shortcut left the address when read)
   useEffect(() => {
@@ -181,6 +220,17 @@ export function App() {
           />
         ) : game ? (
           <GameScreen key={game.id} conn={game.conn} onQuit={() => replace(null)} onReplay={() => play(game.choice)} />
+        ) : lesson ? (
+          <>
+            <GameScreen key={lesson.id} conn={lesson.conn} onQuit={() => openLesson(null, true)} />
+            <LessonLayer
+              key={`layer:${lesson.id}`}
+              conn={lesson.conn}
+              onLesson={(id) => openLesson(id)}
+              onList={() => openLesson(null, true)}
+              onHome={() => openLesson(null)}
+            />
+          </>
         ) : (
           <HomeScreen
             onPlay={play}
@@ -189,6 +239,8 @@ export function App() {
             ranked={server === 'online'}
             onRanked={enterRanked}
             onRoom={enterRoom}
+            onLesson={(id) => openLesson(id)}
+            lessons={backToLessons}
             {...(shortcut === 'pass' ? { mode: 'pass' as const } : {})}
           />
         )}

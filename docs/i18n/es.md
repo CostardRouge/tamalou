@@ -31,6 +31,7 @@ Read with `docs/i18n/glossary.md` before translating into Spanish (the `/transla
 - «acertar» takes a person: «el Tamalou cuenta como acertado», not «el Tamalou se acierta».
 - «contar» is both "count" and "tell": before a number it reads "count"; the discard's story is «Historia del descarte».
 - «de más» is "too many": additional bots are «Bots adicionales».
+- The lessons' review: «quedarse con» (not «quedarse algo»), «no corresponde» (not «no toca»), «justo después de» (not «nada más»); cards turned over «se destapan» (not «se dan la vuelta», as if by themselves); a card name opening an exclamation goes alone («¡{seen}, que vale…!»), never after «Es».
 
 ## Length
 

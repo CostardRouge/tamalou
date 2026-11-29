@@ -14,6 +14,14 @@ code, though the game speaks French first. Codenames are French card words, in a
   legal notice, the link preview and the installed app's shortcuts. A phone set to Spanish opens the game in
   Spanish, and the French home page offers «También en español». The bots have Spanish names (Anacleto,
   Filomena…), and the names drawn for ranked players read in Spanish too.
+- «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
+  one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
+  discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right
+  time to call Tamalou. A light shows what to touch, a wrong move is forgiven with the real rule, and each lesson
+  ends on a card to keep in mind. «Continuer» picks up where you stopped; a new player is offered them once. The
+  lessons passed are kept on the device; the legal notice says so.
+- The home page leads to the lessons: «Les leçons», after the hand quiz, opens any of them straight on the game's
+  table, and the first round ends with «Apprendre les pouvoirs».
 - A leaderboard on the «Classé» screen: your place among the ranked players and your two neighbours, and «Voir
   autour de moi» for the five on each side, each under the name drawn for them, with their avatar and level.
 - «Contre les bots» on the «Classé» screen: ranked games against three bots chosen at your level, played by the
@@ -37,6 +45,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Changed
 
+- The admin page's sign-in and sign-out pages now carry « Se connecter avec Sésame », the button every app of the
+  house shows, and say what went wrong in plainer words when the sign-in through Sésame fails.
 - The home page's language link is now a small pill with a globe and the page's language in its own name
   («Français», «English»), which opens the list of languages, each written in itself; the settings show the same
   list. A home page in another language than yours offers its version in yours, in one line under its header.

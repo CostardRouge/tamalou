@@ -1,4 +1,6 @@
+import { LESSONS } from '@tamalou/lessons';
 import { language, type ReadyLang } from '@tamalou/shared/languages';
+import { lessonHref, lessonsSection } from './lessons.ts';
 import { LANDING } from './text/index.ts';
 
 /**
@@ -70,6 +72,7 @@ ${
     ? [
         ['manche', t.navRound],
         ['valeurs', t.navValues],
+        ['lecons', t.navLessons],
         ['modes', t.navModes],
       ]
         .map(([id, label]) => `<a class="hide-s" href="#${id}">${label}</a>\n`)
@@ -103,7 +106,7 @@ export function homeBody(lang: Lang, links: HomeLinks & { home: string }): strin
 <p class="lead">${t.heroLead}</p>
 </section>
 
-<section class="game wrap" id="manche" aria-label="${t.roundAria}" data-play="${links.play}">
+<section class="game wrap" id="manche" aria-label="${t.roundAria}" data-play="${links.play}" data-lessons="${lessonHref(links.play, LESSONS[0]?.id ?? '')}">
 <div class="coach">
 <span class="coach-tag">${t.tagTurn.replace('{n}', '1')}</span>
 <h2>${t.peekTitle}</h2>
@@ -121,6 +124,8 @@ export function homeBody(lang: Lang, links: HomeLinks & { home: string }): strin
 <div class="quiz-box" id="quiz"></div>
 </div>
 </section>
+
+${lessonsSection(lang, links.play)}
 
 <section class="sec wrap" id="modes">
 <h2 class="h2">${t.modesTitle}</h2>

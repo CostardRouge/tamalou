@@ -35,7 +35,7 @@ if (round && text) {
   createRoot(round).render(
     <StrictMode>
       <MotionConfig reducedMotion="user">
-        <Tutorial text={text} play={round.dataset.play ?? 'play/'} />
+        <Tutorial text={text} play={round.dataset.play ?? 'play/'} lessons={round.dataset.lessons ?? null} />
       </MotionConfig>
     </StrictMode>,
   );

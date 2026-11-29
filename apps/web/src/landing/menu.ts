@@ -31,8 +31,8 @@ export function startLanguageMenu(page: ReadyLang, onPick?: (lang: ReadyLang) =>
     if (menu?.open && !menu.contains(target)) menu.open = false;
     const a = target.closest<HTMLAnchorElement>('a[href]');
     if (!a) return;
-    // The game opens in the language of the page the visitor played from, or moved to.
-    const to = a.dataset.lang ?? (/play\/$/.test(a.getAttribute('href') ?? '') ? page : null);
+    // The game opens in the language of the page the visitor played from (a game or a lesson), or moved to.
+    const to = a.dataset.lang ?? (/play\/(#lesson=\w+)?$/.test(a.getAttribute('href') ?? '') ? page : null);
     if (!isReadyLang(to)) return;
     rememberLang(to);
     onPick?.(to);

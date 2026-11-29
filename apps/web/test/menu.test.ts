@@ -61,5 +61,12 @@ describe('the language menu of the site’s pages', () => {
     play?.addEventListener('click', (e) => e.preventDefault());
     play?.click();
     expect(localStorage.getItem('tamalou-lang')).toBe('fr');
+    // A lesson opened from the page plays in its language too (ADR-0030).
+    localStorage.clear();
+    const lesson = document.querySelector<HTMLAnchorElement>('a.lesson-link');
+    expect(lesson?.getAttribute('href')).toMatch(/play\/#lesson=\w+$/);
+    lesson?.addEventListener('click', (e) => e.preventDefault());
+    lesson?.click();
+    expect(localStorage.getItem('tamalou-lang')).toBe('fr');
   });
 });

@@ -141,6 +141,13 @@ const es: LandingText = {
     'Esta dirección no lleva a ninguna página de Tamalou: puede que haya cambiado, o que se haya colado una letra.',
   notFoundPlay: 'Jugar',
   notFoundHome: 'Inicio',
+  navLessons: 'Las lecciones',
+  roundLessons: 'Aprender los poderes',
+  lessonsKicker: '¿Y los poderes?',
+  lessonsTitle: 'Ocho lecciones cortas, en la mesa de verdad',
+  lessonsSub:
+    'Mirar una carta, cambiar a ciegas, el descarte rápido, el momento de cantar: cada lección enseña un gesto, contra Malo. Los errores se perdonan.',
+  lessonsGo: 'Empezar la primera lección',
 };
 
 export default es;

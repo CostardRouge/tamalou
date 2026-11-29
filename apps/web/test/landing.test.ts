@@ -1,6 +1,9 @@
 import { handValue } from '@tamalou/engine';
+import { LESSON_IDS } from '@tamalou/lessons';
 import { type Card, parseRules } from '@tamalou/shared';
 import { describe, expect, it } from 'vitest';
+import { lessonWords } from '../src/landing/lessons.ts';
+import { homeBody } from '../src/landing/markup.ts';
 import { HANDS, question } from '../src/landing/quiz.tsx';
 import { LANDING } from '../src/landing/text/index.ts';
 import { freshTut, pointsOf, step, type TAction, type Tut, tappableMine, total } from '../src/landing/tutorial.ts';
@@ -97,5 +100,34 @@ describe('the hand quiz', () => {
     expect(cardWords(LANDING.en, { rank: '8', suit: 'S' })).toBe('an 8');
     expect(cardWords(LANDING.en, { rank: 'A', suit: 'S' })).toBe('an ace');
     expect(cardWords(LANDING.en, { rank: 'K', suit: 'C' })).toBe('a black King');
+  });
+});
+
+describe('the way into the lessons (ADR-0030)', () => {
+  const links = {
+    play: 'play/',
+    home: './',
+    versions: [],
+    source: 'https://example.org',
+    author: { name: 'A', url: 'https://example.org' },
+  };
+
+  it('links every lesson of the game from the home page, in the game’s own words', () => {
+    for (const lang of ['fr', 'en'] as const) {
+      const html = homeBody(lang, links);
+      for (const id of LESSON_IDS) {
+        expect(html, `${lang} ${id}`).toContain(`href="play/#lesson=${id}"`);
+        expect(html).toContain(lessonWords(lang, id).title);
+      }
+      expect(html).toContain(`data-lessons="play/#lesson=${LESSON_IDS[0]}"`);
+      expect(html).toContain('href="#lecons"');
+    }
+  });
+
+  it('names a power’s ranks from the default rules, as the game does', () => {
+    expect(lessonWords('fr', 'peekOwn')).toEqual({ title: 'Regarder une de tes cartes', sub: 'Pouvoir : 7 ou 8' });
+    expect(lessonWords('en', 'peekOther').sub).toBe('Power: 9 or 10');
+    expect(lessonWords('fr', 'blindSwap').sub).toBe('Pouvoir : Valet');
+    expect(lessonWords('fr', 'quickMiss').sub).toBe('Ce que coûte une erreur');
   });
 });
