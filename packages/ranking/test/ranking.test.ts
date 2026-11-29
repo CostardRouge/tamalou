@@ -20,7 +20,7 @@ import {
   PLAYER_FILE_FORMAT,
   parseName,
   type Sql,
-} from '../src/index.ts';
+} from '../src/server.ts';
 
 /** The ladder over node:sqlite, as the Durable Object runs it over its own SQLite. */
 function memoryLadder(): { ladder: Ladder; db: DatabaseSync } {
@@ -201,6 +201,8 @@ describe('the profile API', () => {
         games: 0,
         created: NOW.toISOString(),
         lastGame: null,
+        level: { tier: 1, progress: expect.any(Number), calibrating: true },
+        last: null,
       },
     });
     expect(JSON.stringify(made.body)).not.toContain(SECRET);

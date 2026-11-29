@@ -1,6 +1,15 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Ladder, type LadderReply, ladderRequest, MAX_LADDER_BODY } from '@tamalou/ranking';
-import { Room, systemClock } from '@tamalou/room';
+import {
+  Ladder,
+  type LadderReply,
+  ladderRequest,
+  MAX_LADDER_BODY,
+  RANKED_RULES,
+  type RankedTable,
+  rankedPlaces,
+  rankedTable,
+} from '@tamalou/ranking/server';
+import { type RankedEnd, Room, type RoomOptions, systemClock } from '@tamalou/room';
 import {
   MAX_USAGE_REPORT,
   newRoomCode,
@@ -27,6 +36,7 @@ import { type AdminEnv, admin } from './admin.ts';
 //   WS   /api/rooms/:code/ws   → the room's protocol
 //   POST /api/usage            → 204: one anonymous usage report (packages/shared usage.ts)
 //   POST /api/ladder/:op       → the ranked profile: create, me, rename, data, delete (packages/ranking api.ts)
+//   POST /api/ladder/play      → 201 { code, token, game }: a ranked game against bots, in a room of its own (R1)
 //   /admin/…                   → the owner's statistics, signed in through Sésame (admin.ts)
 
 type Limit = { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -79,6 +89,7 @@ export default {
         return json(400, { error: 'badRequest' });
       }
       const reply = await ladderStore(env).handle(ladder[1] ?? '', body);
+      if (ladder[1] === 'play' && reply.status === 200 && reply.json) return playRanked(env, reply.json, body);
       return reply.json === null
         ? new Response(null, { status: reply.status, headers: { 'cache-control': 'no-store' } })
         : new Response(reply.json, {
@@ -133,6 +144,23 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
+/**
+ * A ranked game the ladder just opened: its room, made with the player's seat set aside for a token handed only to
+ * them. Without a room (no free code), the game counts for nothing.
+ */
+async function playRanked(env: Env, ladderJson: string, body: unknown): Promise<Response> {
+  const { game } = JSON.parse(ladderJson) as { game: { id: string; bots: RankedTable['bots'][number]['level'][] } };
+  const table = rankedTable(body, game.bots);
+  const token = crypto.randomUUID();
+  for (let i = 0; i < 6; i++) {
+    const code = newRoomCode(Math.random);
+    if (await env.ROOMS.get(env.ROOMS.idFromName(code)).openRanked(code, game.id, token, table))
+      return json(201, { code, token, game });
+  }
+  await ladderStore(env).voidGame(game.id);
+  return json(503, { error: 'busy' });
+}
+
 /** A socket for a room that cannot exist: it hears why and closes, as the room itself would say. */
 function notFoundSocket(): Response {
   const { 0: client, 1: server } = new WebSocketPair();
@@ -149,8 +177,30 @@ export class RoomObject extends DurableObject<Env> {
 
   /** Opens the room under this code; false when one is already open here. */
   async open(code: string): Promise<boolean> {
+    return this.make(code);
+  }
+
+  /** Opens a ranked room under this code (ADR-0029): it tells the ladder when the game is dealt and when it ends. */
+  async openRanked(code: string, gameId: string, token: string, table: RankedTable): Promise<boolean> {
+    const ladder = () => this.env.LADDER.get(this.env.LADDER.idFromName('ladder'));
+    const report = (p: Promise<unknown>) =>
+      p.catch((error: unknown) => {
+        // Unreported, the game is settled by the ladder later (an abandoned game counts as last place).
+        console.error('ladder', error);
+      });
+    return this.make(code, {
+      player: { token, name: table.name, ...(table.avatar ? { avatar: table.avatar } : {}) },
+      bots: table.bots,
+      rules: RANKED_RULES,
+      onStart: () => void report(ladder().startGame(gameId)),
+      onEnd: (end: RankedEnd) => void report(ladder().endGame(gameId, end)),
+    });
+  }
+
+  private make(code: string, ranked?: RoomOptions['ranked']): boolean {
     if (this.room && !this.room.closed) return false;
     this.room = new Room({
+      ...(ranked ? { ranked } : {}),
       code,
       scheduler: systemClock,
       send: (conn, msg) => {
@@ -270,6 +320,22 @@ export class LadderObject extends DurableObject<Env> {
   async handle(op: string, body: unknown): Promise<{ status: number; json: string | null }> {
     const reply: LadderReply = await ladderRequest(this.ladder, op, body, new Date());
     return { status: reply.status, json: reply.body === undefined ? null : JSON.stringify(reply.body) };
+  }
+
+  /** A ranked game was dealt. */
+  async startGame(id: string): Promise<void> {
+    this.ladder.startGame(id);
+  }
+
+  /** A ranked game ended: the player is rated from everyone's place. */
+  async endGame(id: string, end: RankedEnd): Promise<void> {
+    const { place, botPlaces } = rankedPlaces(end.seats, end.winners);
+    this.ladder.endGame(id, place, botPlaces, new Date());
+  }
+
+  /** A ranked game that will not be played (no room could be made). */
+  async voidGame(id: string): Promise<void> {
+    this.ladder.voidGame(id, new Date());
   }
 
   async summary(): Promise<{ players: number; lastExport: string | null }> {

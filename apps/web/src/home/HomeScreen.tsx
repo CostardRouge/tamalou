@@ -149,13 +149,15 @@ interface Props {
   online?: boolean;
   /** This page's server is the online Worker, which keeps the ranked ladder (ADR-0029): «Classé» is offered. */
   ranked?: boolean;
+  /** Enter the room of a ranked game just opened (ADR-0029). */
+  onRanked?: (code: string, gameId: string) => void;
   /** Enter a room (made or typed here) under this name. */
   onRoom?: (code: string, name: string, made?: boolean) => void;
   /** Open on this mode's panel rather than on the last game (the icon's shortcuts). */
   mode?: Mode;
 }
 
-export function HomeScreen({ onPlay, linked, online = false, ranked = false, onRoom, mode }: Props) {
+export function HomeScreen({ onPlay, linked, online = false, ranked = false, onRanked, onRoom, mode }: Props) {
   const withLink = (c: GameChoice) => (linked ? { ...c, preset: linked.preset, overrides: linked.overrides } : c);
   // The last game, as remembered: what "Rejouer" plays. The panel edits a copy, kept when it is played.
   const [saved, setSaved] = useState<GameChoice>(() => withLink(loadChoice()));
@@ -337,7 +339,11 @@ export function HomeScreen({ onPlay, linked, online = false, ranked = false, onR
       {rankedOpen ? (
         <Overlay labelledBy="ranked-title" onClose={() => setRankedOpen(false)}>
           <div className="panel ranked-panel">
-            <RankedScreen avatar={profile.avatar ?? MY_FALLBACK} onClose={() => setRankedOpen(false)} />
+            <RankedScreen
+              avatar={profile.avatar ?? MY_FALLBACK}
+              onClose={() => setRankedOpen(false)}
+              onPlay={(code, gameId) => onRanked?.(code, gameId)}
+            />
           </div>
         </Overlay>
       ) : null}
