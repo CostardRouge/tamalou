@@ -328,11 +328,21 @@ function shell(title: string, body: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)} · Tamalou</title>
+${ICONS}
 <style>${STYLE}</style>
 </head>
 <body><main>${body}</main></body>
 </html>`;
 }
+
+// The game's own icons (apps/web/public, at the root of the Worker's assets). Absolute: the admin lives at /admin/
+// on the Worker's origin, never under a base path. Without these a browser asks for /favicon.ico, which is no file.
+// The Worker's CSP allows them with img-src 'self' (apps/worker/src/admin.ts).
+const ICONS = [
+  '<link rel="icon" href="/icon.svg" type="image/svg+xml">',
+  '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+].join('\n');
 
 // Versus's tokens (ADR-0007), light and dark.
 const STYLE = `
