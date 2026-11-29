@@ -134,7 +134,9 @@ describe('the day’s game', () => {
       ],
     } as unknown as PlayerView;
     const conn = { readyForNext: () => [], events: () => events } as unknown as GameConnection;
-    render(<RoundOver view={view} conn={conn} nameOf={(id) => id} onQuit={() => {}} daily={daily} />);
+    render(
+      <RoundOver view={view} conn={conn} nameOf={(id) => id} onQuit={() => {}} challenge={{ table: daily, daily }} />,
+    );
     expect(screen.getByRole('heading', { name: 'Partie du jour · n° 3' })).toBeTruthy();
     expect(screen.getByText('3 points · 1er sur 2 · Tamalou ! réussi', { selector: 'p' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Partager' })).toBeTruthy();

@@ -1,8 +1,18 @@
 import { type DailyChallenge, readStripCode, type StripMark } from '@tamalou/shared';
 import { useEffect, useState } from 'react';
 import { type Key, t } from '../i18n/index.ts';
+import { useProfile } from '../profile/avatar.ts';
 import type { PlayedGame } from '../profile/history.ts';
-import { dayTitle, resultLine, type ShareOutcome, shareResult, shareText, untilTomorrow } from './daily.ts';
+import {
+  challengeOf,
+  dayTitle,
+  inviteText,
+  resultLine,
+  type ShareOutcome,
+  shareResult,
+  shareText,
+  untilTomorrow,
+} from './daily.ts';
 
 // What the launch screen and the end of the game show of the «Partie du jour» (the owner's picks on the 2026-11-27
 // canvas: the tile on the launch screen, C; the strip of moves, B).
@@ -47,7 +57,17 @@ export function Strip({ code, legend = false }: { code: string | undefined; lege
 }
 
 /** «Partager», then for a moment «Copié !» when the text went to the clipboard. */
-export function ShareButton({ text, className }: { text: string; className: string }) {
+export function ShareButton({
+  text,
+  className,
+  label = 'dailyShare',
+  params = {},
+}: {
+  text: string;
+  className: string;
+  label?: Key;
+  params?: Record<string, string | number>;
+}) {
   const [said, setSaid] = useState<ShareOutcome>('none');
   useEffect(() => {
     if (said !== 'copied') return;
@@ -56,7 +76,7 @@ export function ShareButton({ text, className }: { text: string; className: stri
   }, [said]);
   return (
     <button type="button" className={className} onClick={async () => setSaid(await shareResult(text))}>
-      {said === 'copied' ? t('dailyCopied') : t('dailyShare')}
+      {said === 'copied' ? t('dailyCopied') : t(label, params)}
     </button>
   );
 }
@@ -116,7 +136,10 @@ function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: P
         {resultLine(result)}
       </h2>
       <Strip code={result.strip} />
-      <ShareButton text={shareText(result, challenge.number)} className="daily-play" />
+      <div className="daily-buttons">
+        <ShareButton text={shareText(result, challenge.number)} className="daily-play" />
+        <DailyFriendButton challenge={challenge} result={result} className="daily-play daily-secondary" />
+      </div>
       <p className="daily-next">{t('dailyNext', { time: until })}</p>
     </>
   );
@@ -132,6 +155,22 @@ export function DailyResult({ challenge, result }: { challenge: DailyChallenge; 
       <pre className="daily-preview mono">{text}</pre>
       <p className="muted daily-note">{t('dailyShareNote')}</p>
       <ShareButton text={text} className="btn btn-primary" />
+      <DailyFriendButton challenge={challenge} result={result} className="btn btn-secondary" />
     </section>
   );
+}
+
+/** «Défier un ami» on the day's table: my result and the link that deals it, to a friend. */
+function DailyFriendButton({
+  challenge,
+  result,
+  className,
+}: {
+  challenge: DailyChallenge;
+  result: PlayedGame;
+  className: string;
+}) {
+  const me = useProfile();
+  const c = challengeOf(result, challenge, { name: me.name || null, avatar: me.avatar }, challenge.day);
+  return <ShareButton text={inviteText(c, result)} className={className} label="friendChallenge" />;
 }

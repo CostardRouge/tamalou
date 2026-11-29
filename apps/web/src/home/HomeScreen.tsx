@@ -3,6 +3,7 @@ import {
   type Avatar as AvatarValue,
   type Card,
   type DailyChallenge,
+  type FriendChallenge,
   PRESETS,
   type RuleSetInput,
   type RulesChoice,
@@ -12,6 +13,7 @@ import { useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { DailyTile } from '../challenge/Daily.tsx';
 import { todayChallenge } from '../challenge/daily.ts';
+import { FriendInvite } from '../challenge/Friend.tsx';
 import { Overlay } from '../game/Overlay.tsx';
 import { type Key, plural, presetText, sitePaths, t } from '../i18n/index.ts';
 import { Avatar } from '../profile/Avatar.tsx';
@@ -148,6 +150,10 @@ interface Props {
   onPlay: (c: GameChoice) => void;
   /** Play the day's challenge under this name. */
   onDaily?: (c: DailyChallenge, name: string) => void;
+  /** A friend's challenge a link brought: shown first, played under this name, or put aside. */
+  friend?: FriendChallenge | null;
+  onFriend?: (c: FriendChallenge, name: string) => void;
+  onFriendClose?: () => void;
   /** Rules opened from a shared link. */
   linked?: RulesChoice | null;
   /** This page's server hosts rooms (LAN server, online): the online mode is offered. */
@@ -160,7 +166,18 @@ interface Props {
   mode?: Mode;
 }
 
-export function HomeScreen({ onPlay, onDaily, linked, online = false, ranked = false, onRoom, mode }: Props) {
+export function HomeScreen({
+  onPlay,
+  onDaily,
+  friend,
+  onFriend,
+  onFriendClose,
+  linked,
+  online = false,
+  ranked = false,
+  onRoom,
+  mode,
+}: Props) {
   const withLink = (c: GameChoice) => (linked ? { ...c, preset: linked.preset, overrides: linked.overrides } : c);
   // The last game, as remembered: what "Rejouer" plays. The panel edits a copy, kept when it is played.
   const [saved, setSaved] = useState<GameChoice>(() => withLink(loadChoice()));
@@ -338,6 +355,16 @@ export function HomeScreen({ onPlay, onDaily, linked, online = false, ranked = f
               }}
             />
           </div>
+        </Overlay>
+      ) : null}
+
+      {friend && onFriend ? (
+        <Overlay labelledBy="friend-title" onClose={() => onFriendClose?.()}>
+          <FriendInvite
+            c={friend}
+            onPlay={() => onFriend(friend, profile.name || t('homeNameDefault'))}
+            onClose={() => onFriendClose?.()}
+          />
         </Overlay>
       ) : null}
 

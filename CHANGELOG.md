@@ -15,6 +15,10 @@ code, though the game speaks French first. Codenames are French card words, in a
   strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a short text
   with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
   midnight, and «Mes parties» keeps each one with its day.
+- «Défier un ami»: after the day's challenge or any solo game, send a friend a link that deals the very same game,
+  with your name, your avatar and your score. The link opens on who challenges you and their score; once you have
+  played, both results sit side by side («Tu gagnes de 2 points») and «Renvoyer» sends yours back. No account and no
+  server: the link carries everything.
 - «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
   name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
   back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and

@@ -3,7 +3,6 @@ import {
   type Avatar as AvatarValue,
   avatarsFor,
   type Card,
-  type DailyChallenge,
   type PlayerId,
   type PlayerSeatView,
   type PlayerView,
@@ -22,6 +21,7 @@ import {
 } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { DeckPicker } from '../cards/DeckPicker.tsx';
+import type { GameChallenge } from '../challenge/daily.ts';
 import type { GameConnection } from '../connection/types.ts';
 import { getSettings, updateSettings, useSettings } from '../feedback/settings.ts';
 import { useFeedback } from '../feedback/useFeedback.ts';
@@ -73,11 +73,11 @@ interface Props {
   onReplay?: () => void;
   /** Online: shown above the table (a lost connection, a refused move). */
   banner?: ReactNode;
-  /** The day's challenge this game is (challenge/daily.ts). */
-  daily?: DailyChallenge;
+  /** The table this game was dealt from, when a friend can be sent it (challenge/daily.ts). */
+  challenge?: GameChallenge;
 }
 
-export function GameScreen({ conn, onQuit, onReplay, banner, daily }: Props) {
+export function GameScreen({ conn, onQuit, onReplay, banner, challenge }: Props) {
   const view = useConnection(conn);
   const rules = conn.rules;
   const events = conn.events();
@@ -941,7 +941,7 @@ export function GameScreen({ conn, onQuit, onReplay, banner, daily }: Props) {
           onQuit={onQuit}
           onLeave={quit}
           onReplay={onReplay}
-          daily={daily}
+          challenge={challenge}
         />
       ) : null}
     </div>

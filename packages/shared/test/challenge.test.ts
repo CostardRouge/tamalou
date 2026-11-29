@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  compareScores,
   DAILY_EPOCH,
   DAILY_SETUP,
   dailyChallenge,
   dailySeed,
   dayNumber,
+  decodeFriendChallenge,
+  encodeFriendChallenge,
+  type FriendChallenge,
   type GameEvent,
   localDay,
   readStripCode,
@@ -13,6 +17,8 @@ import {
   STRIP_MAX,
   stripCode,
   stripEmoji,
+  tableId,
+  toBase64Url,
   turnStrip,
 } from '../src/index.ts';
 
@@ -98,5 +104,78 @@ describe('the strip of turns', () => {
     expect(readStripCode(3)).toBeNull();
     expect(readStripCode('k'.repeat(STRIP_MAX + 1))).toBeNull();
     expect(stripCode(Array(STRIP_MAX + 5).fill('kept'))).toHaveLength(STRIP_MAX);
+  });
+});
+
+describe('a friend’s challenge', () => {
+  const score = { total: 6, place: 2, players: 4 };
+  const from = { name: 'Steeve', avatar: { color: 'violet' as const, icon: 'star' as const } };
+  const daily: FriendChallenge = { table: dailyChallenge('2026-12-01'), day: '2026-12-01', from, score };
+  const solo: FriendChallenge = {
+    table: {
+      seed: 123456789,
+      rules: { preset: 'quick', overrides: { deck: { jokers: true } } },
+      bots: 2,
+      level: 'hard',
+    },
+    from: { name: null, avatar: null },
+    score: { total: 41, place: 1, players: 3 },
+  };
+  const raw = (x: unknown) => toBase64Url(JSON.stringify(x));
+
+  it('travels in a link and comes back the same', () => {
+    const back = decodeFriendChallenge(encodeFriendChallenge(daily));
+    expect(back).toEqual({
+      table: { seed: daily.table.seed, rules: daily.table.rules, bots: 3, level: 'medium' },
+      day: '2026-12-01',
+      from,
+      score,
+    });
+    expect(decodeFriendChallenge(encodeFriendChallenge(solo))).toEqual(solo);
+    // The day's challenge is its date: the link stays short.
+    expect(encodeFriendChallenge(daily).length).toBeLessThan(160);
+  });
+
+  it('names a table by what deals it, whatever the sender', () => {
+    expect(tableId(daily.table)).toBe(tableId(dailyChallenge('2026-12-01')));
+    expect(tableId(daily.table)).not.toBe(tableId(dailyChallenge('2026-12-02')));
+    expect(tableId(solo.table)).not.toBe(tableId({ ...solo.table, level: 'easy' }));
+    expect(tableId(solo.table)).not.toBe(tableId({ ...solo.table, rules: { preset: 'quick', overrides: {} } }));
+  });
+
+  it('cleans the sender’s name', () => {
+    const c = decodeFriendChallenge(
+      raw({ v: 1, d: '2026-12-01', n: '  Ada\u0007 la très très longue  ', t: 1, pl: 1, np: 4 }),
+    );
+    expect(c?.from.name).toBe('Ada la très très lon');
+    expect(decodeFriendChallenge(raw({ v: 1, d: '2026-12-01', n: '   ', t: 1, pl: 1, np: 4 }))?.from.name).toBeNull();
+  });
+
+  it('refuses what is not one', () => {
+    const ok = { v: 1, s: 5, p: 'classic', o: {}, b: 2, l: 'easy', t: 3, pl: 1, np: 3 };
+    expect(decodeFriendChallenge(raw(ok))).not.toBeNull();
+    for (const bad of [
+      { ...ok, v: 2 },
+      { ...ok, p: 'nope' },
+      { ...ok, o: { hand: { size: 99 } } },
+      { ...ok, np: 4 },
+      { ...ok, pl: 5 },
+      { ...ok, l: 'godlike' },
+      { ...ok, s: -1 },
+      { ...ok, b: undefined },
+      { v: 1, d: '2026-11-01', t: 1, pl: 1, np: 4 },
+      { v: 1, d: '2026-12-01', t: 1, pl: 1, np: 3 },
+      { ...ok, a: { color: 'gold', icon: 'star' } },
+    ]) {
+      expect(decodeFriendChallenge(raw(bad))).toBeNull();
+    }
+    expect(decodeFriendChallenge('%%%')).toBeNull();
+    expect(decodeFriendChallenge(raw('a string'))).toBeNull();
+  });
+
+  it('gives the win to fewer points', () => {
+    expect(compareScores(4, 6)).toBe('win');
+    expect(compareScores(9, 6)).toBe('lose');
+    expect(compareScores(6, 6)).toBe('draw');
   });
 });

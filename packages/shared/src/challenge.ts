@@ -1,6 +1,8 @@
+import { z } from 'zod';
 import type { PlayerId } from './actions.ts';
+import { type Avatar, AvatarSchema } from './avatar.ts';
 import type { GameEvent } from './events.ts';
-import type { RulesChoice } from './rulesIO.ts';
+import { checkRulesChoice, fromBase64Url, type RulesChoice, toBase64Url } from './rulesIO.ts';
 
 // The «Partie du jour» (docs/IDEAS.md §1, the owner's picks of 2026-11-29): every day one deal, the same for everyone —
 // the same seed, so the same shuffle and the same bots, and the same rules, Classique played over one round. A table is
@@ -150,3 +152,131 @@ export function readStripCode(code: unknown): StripMark[] | null {
 }
 
 export const stripEmoji = (marks: readonly StripMark[]) => marks.map((m) => STRIP_EMOJI[m]).join('');
+
+// ---------------------------------------------------------------- a table's name
+
+/** FNV-1a over a text, 32 bits. */
+function fnv(text: string): number {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+
+/**
+ * A short name for a table: its seed and a hash of everything else that deals the game (rules, bots, level). Two games
+ * of one table share it, so «Mes parties» finds the result of a deal a friend sends back.
+ */
+export function tableId(t: ChallengeTable): string {
+  const setup = JSON.stringify([t.rules.preset, t.rules.overrides, t.bots, t.level]);
+  return `${(t.seed >>> 0).toString(36)}.${fnv(setup).toString(36)}`;
+}
+
+// ---------------------------------------------------------------- «Défie un ami»
+
+/**
+ * A challenge sent to a friend (the owner's pick A, 2026-11-27): the table to play and the sender's result, shown as
+ * soon as the link opens. The day's challenge travels as its date alone; any other table as its seed, rules (a preset
+ * and a diff, as `#rules=`), bots and level. The name and avatar are the sender's own, chosen by them; nothing here
+ * is checked against a server: a score in a link is the sender's word.
+ */
+export interface FriendChallenge {
+  table: ChallengeTable;
+  /** The day, when the table is that day's challenge. */
+  day?: string;
+  from: { name: string | null; avatar: Avatar | null };
+  score: { total: number; place: number; players: number };
+}
+
+const LEVELS = ['easy', 'medium', 'hard'] as const;
+
+/** What `#defi=` carries, once its base64url is undone: short keys, the link is pasted in chats. */
+const FriendLinkSchema = z
+  .object({
+    v: z.literal(1),
+    d: z.string().max(10).optional(),
+    s: z.number().int().min(0).max(0xffffffff).optional(),
+    p: z.string().max(24).optional(),
+    o: z.record(z.string(), z.unknown()).optional(),
+    b: z.number().int().min(1).max(9).optional(),
+    l: z.enum(LEVELS).optional(),
+    n: z.string().max(60).optional(),
+    a: AvatarSchema.optional(),
+    t: z.number().int().min(-1000).max(100_000),
+    pl: z.number().int().min(1).max(10),
+    np: z.number().int().min(2).max(10),
+  })
+  .refine((x) => x.pl <= x.np);
+
+/** A name as a friend's screen shows it: no control character, 20 characters at most, null when empty. */
+function cleanName(name: string | undefined): string | null {
+  const control = (c: string) => {
+    const k = c.codePointAt(0) ?? 0;
+    return k < 32 || (k >= 127 && k < 160);
+  };
+  const clean = [...(name ?? '')]
+    .filter((c) => !control(c))
+    .join('')
+    .trim()
+    .slice(0, 20);
+  return clean || null;
+}
+
+/** The code of a `#defi=<code>` link. */
+export function encodeFriendChallenge(c: FriendChallenge): string {
+  const table = c.day
+    ? { d: c.day }
+    : { s: c.table.seed >>> 0, p: c.table.rules.preset, o: c.table.rules.overrides, b: c.table.bots, l: c.table.level };
+  const name = cleanName(c.from.name ?? undefined);
+  return toBase64Url(
+    JSON.stringify({
+      v: 1,
+      ...table,
+      ...(name ? { n: name } : {}),
+      ...(c.from.avatar ? { a: c.from.avatar } : {}),
+      t: c.score.total,
+      pl: c.score.place,
+      np: c.score.players,
+    }),
+  );
+}
+
+/**
+ * The challenge a link carries, checked as `#rules=` is: the schema, a known preset with rules the schema accepts, a
+ * day that has a challenge, a table size matching the result. Null for anything else; garbage never throws.
+ */
+export function decodeFriendChallenge(code: string): FriendChallenge | null {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fromBase64Url(code));
+  } catch {
+    return null;
+  }
+  const parsed = FriendLinkSchema.safeParse(raw);
+  if (!parsed.success) return null;
+  const x = parsed.data;
+  let table: ChallengeTable;
+  let day: string | undefined;
+  if (x.d !== undefined) {
+    if (dayNumber(x.d) === null) return null;
+    const daily = dailyChallenge(x.d);
+    table = { seed: daily.seed, rules: daily.rules, bots: daily.bots, level: daily.level };
+    day = x.d;
+  } else {
+    if (x.s === undefined || x.p === undefined || x.b === undefined || x.l === undefined) return null;
+    const rules = checkRulesChoice({ preset: x.p, overrides: x.o ?? {} });
+    if (!rules) return null;
+    table = { seed: x.s, rules, bots: x.b, level: x.l };
+  }
+  if (x.np !== table.bots + 1) return null;
+  return {
+    table,
+    ...(day ? { day } : {}),
+    from: { name: cleanName(x.n), avatar: x.a ?? null },
+    score: { total: x.t, place: x.pl, players: x.np },
+  };
+}
+
+/** Who did better on one table: lower points win; equal points are a draw. */
+export function compareScores(mine: number, theirs: number): 'win' | 'lose' | 'draw' {
+  return mine < theirs ? 'win' : mine > theirs ? 'lose' : 'draw';
+}

@@ -14,6 +14,10 @@ The device's local date (`localDay`), numbered from `DAILY_EPOCH` 2026-11-29 = n
 
 `turnStrip(events, me)` reads only my own `swapped` / `discarded` (+ `powerUsed` turns it into `power`) / `quickDiscard` / `quickDiscardFailed` / `tamalouCalled` (not `empty`); kept on the history line as a word (`stripCode`, `k t p q x c`). The share text is four lines (`dailyShareHead`, `resultLine`, emoji, `dailyLink()` = this page's folder + `#jour`); `#jour` only opens the game's home (dropped from the address), where the tile is first. On screen the call's square is `--b` (the Tamalou badge's colour), never green: a failed call showed green in the first cut. «Partager» uses the share sheet, else the clipboard («Copié !»).
 
+## «Défie un ami» (2026-11-29)
+
+`#defi=` (ADR-0030, amended): `encodeFriendChallenge` / `decodeFriendChallenge` in `packages/shared`, `challengeFits` in `packages/room` (shared cannot import the engine), `friendFromLink` in `apps/web/src/challenge/daily.ts` reads it at start-up **and on `hashchange`** (a link followed while the installed game is open only changes the fragment); the invitation shows on the launch screen only, so a player in a game sees it when back at the menu. A result is found by `tableId` on the history line (`resultOn`: the oldest), never by the sender's name. **Solo games are challengeable because `newGame` seats as `challengeSeating` does** (human first, bots in order, `MODE_DEFAULTS.solo` empty, the seed now chosen in `App.play` and kept): `test/friend.test.tsx` holds a solo game and its friend's copy to the same deal; if solo ever gets a mode default, `soloTable` returns null and the button goes. The two-phone Playwright check (`navigator.share` stubbed to capture the text) played the same moves on both sides and got the same score: the deal and the bots are identical, the games part only on different moves.
+
 ## Traps (2026-11-29)
 
 - The challenge's ADR is **0030**: the ranked mode took 0029 in a parallel session the same week; renumbered at the merge. Check the last ADR number on `main` before writing one.

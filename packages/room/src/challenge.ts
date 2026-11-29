@@ -1,3 +1,4 @@
+import { tableFits } from '@tamalou/engine';
 import { type ChallengeTable, type PlayerId, type RuleSet, rulesOf } from '@tamalou/shared';
 import type { SeatSpec } from './table.ts';
 
@@ -30,3 +31,7 @@ export function challengeSeating(
     ],
   };
 }
+
+/** Whether a table can be dealt: a link's rules may be valid yet hold too few cards for its players. */
+export const challengeFits = (challenge: ChallengeTable): boolean =>
+  tableFits(challenge.bots + 1, rulesOf(challenge.rules));

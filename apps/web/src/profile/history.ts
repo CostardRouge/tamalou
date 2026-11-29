@@ -31,6 +31,8 @@ export interface PlayedGame {
   /** The «Partie du jour» this game was (its device's date, YYYY-MM-DD), and my moves (challenge.ts `stripCode`). */
   daily?: string;
   strip?: string;
+  /** The table it was dealt from (challenge.ts `tableId`), when a friend can be sent the same deal. */
+  table?: string;
 }
 
 const MODES: readonly PlayedMode[] = ['solo', 'pass', 'online'];
@@ -48,6 +50,7 @@ function readGame(raw: unknown): PlayedGame | null {
   const others = g.others.filter((n): n is string => typeof n === 'string').map((n) => n.slice(0, 20));
   const daily = typeof g.daily === 'string' && dayNumber(g.daily) !== null ? g.daily : undefined;
   const strip = readStripCode(g.strip) ? (g.strip as string) : undefined;
+  const table = typeof g.table === 'string' && /^[0-9a-z]{1,8}\.[0-9a-z]{1,8}$/.test(g.table) ? g.table : undefined;
   return {
     at: g.at,
     mode: g.mode as PlayedMode,
@@ -61,6 +64,7 @@ function readGame(raw: unknown): PlayedGame | null {
     made: Math.min(g.made, g.called),
     ...(daily ? { daily } : {}),
     ...(strip !== undefined ? { strip } : {}),
+    ...(table ? { table } : {}),
   };
 }
 
@@ -176,6 +180,11 @@ export function recordGame(line: PlayedGame | null, events: readonly GameEvent[]
 /** The day's challenge as this device first finished it, if it did: later games of the same deal do not count. */
 export function dailyResult(list: readonly PlayedGame[], day: string): PlayedGame | null {
   return list.filter((g) => g.daily === day).at(-1) ?? null;
+}
+
+/** My first finished game on a table (a friend's challenge, or the one I sent): the result that counts against theirs. */
+export function resultOn(list: readonly PlayedGame[], table: string): PlayedGame | null {
+  return list.filter((g) => g.table === table).at(-1) ?? null;
 }
 
 export interface HistorySummary {

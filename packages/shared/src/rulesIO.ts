@@ -75,13 +75,13 @@ export function importRulesJson(text: string): ImportResult {
 
 // ---------------------------------------------------------------- link
 
-const toBase64Url = (text: string) =>
+export const toBase64Url = (text: string) =>
   btoa(String.fromCharCode(...new TextEncoder().encode(text)))
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
 
-const fromBase64Url = (code: string) => {
+export const fromBase64Url = (code: string) => {
   const b64 = code.replace(/-/g, '+').replace(/_/g, '/');
   const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   return new TextDecoder().decode(bytes);

@@ -48,3 +48,13 @@ describe('the day’s challenge at the table', () => {
     expect(first(play('2026-12-02', String))).not.toEqual(first(play('2026-12-01', String)));
   });
 });
+
+describe('a challenge’s table', () => {
+  it('fits only when its rules hold enough cards for its players', async () => {
+    const { challengeFits } = await import('../src/index.ts');
+    expect(challengeFits(dailyChallenge('2026-12-01'))).toBe(true);
+    const big = { preset: 'classic', overrides: { hand: { size: 8 } } };
+    expect(challengeFits({ seed: 1, rules: big, bots: 9, level: 'easy' })).toBe(false);
+    expect(challengeFits({ seed: 1, rules: big, bots: 2, level: 'easy' })).toBe(true);
+  });
+});

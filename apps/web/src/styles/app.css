@@ -343,6 +343,126 @@ button {
   font-size: 0.8rem;
 }
 
+.daily-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.daily-buttons .daily-play {
+  padding: 0 10px;
+  font-size: 1rem;
+}
+
+.daily-play.daily-secondary {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* «Défie un ami» (challenge/Friend.tsx, the owner's pick A): who challenges me and their score, then both results. */
+.friend-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.friend-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.friend-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.friend-head p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+
+.friend-head p::first-letter {
+  text-transform: uppercase;
+}
+
+.friend-score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.friend-score b {
+  font-family: var(--f-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.friend-score small {
+  grid-column: 1 / -1;
+}
+
+.friend-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.friend-compare {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.friend-sides {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.friend-side {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.friend-side b {
+  font-family: var(--f-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.friend-side span {
+  max-width: 9em;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-side.best b {
+  color: var(--good-ink);
+}
+
+.friend-verdict {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.friend-verdict.win {
+  color: var(--good-ink);
+}
+
+.friend-mine {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
 /* The last game: one big card, ready to play again in one touch. */
 .last-game {
   position: relative;
