@@ -84,6 +84,30 @@ export type LadderPlayer = Omit<StoredPlayer, 'hash' | 'mu' | 'sigma' | 'seen'> 
   last: GameOutcome | null;
 };
 
+/** One line of the leaderboard (R2): what any ranked player may see of another, never an id nor a rating. */
+export interface BoardRow {
+  position: number;
+  /** The generated name, as stored. */
+  name: string;
+  avatar: Avatar | null;
+  level: Level;
+  games: number;
+  /** The player asking. */
+  me: boolean;
+}
+
+export interface Board {
+  /** The asking player's place, null until their first ranked game. */
+  me: { position: number; total: number } | null;
+  /** The players around them; the top of the ladder while they have no place. */
+  rows: BoardRow[];
+  /** Everyone with a place. */
+  total: number;
+}
+
+/** How many players the board shows on each side of the asking one. */
+export const BOARD_SPAN = 5;
+
 export const LADDER_FORMAT = 'tamalou-ladder';
 export const LadderFileSchema = z.object({
   format: z.literal(LADDER_FORMAT),
@@ -302,6 +326,44 @@ export class Ladder {
     return [
       ...this.sql.exec<GameRow>(`SELECT ${GAME_COLUMNS} FROM games WHERE player = ? ORDER BY created DESC, id`, player),
     ].map(storedGame);
+  }
+
+  /**
+   * The leaderboard as one player sees it (ADR-0029, the owner's pick B): the players around them. A place goes to
+   * whoever played a ranked game, ordered by the conservative score μ − 3σ (the one the levels read), then by games
+   * played, then by seniority, so no two share a position and a newcomer, still uncertain, starts low.
+   */
+  board(player: string, span = BOARD_SPAN): Board {
+    type Ranked = Row & { position: number };
+    const ranked = `WITH ranked AS (
+      SELECT ${COLUMNS}, ROW_NUMBER() OVER (ORDER BY mu - 3 * sigma DESC, games DESC, created, id) AS position
+      FROM players WHERE games > 0)`;
+    let total = 0;
+    for (const r of this.sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM players WHERE games > 0')) total = r.n;
+    let mine: number | null = null;
+    for (const r of this.sql.exec<{ position: number }>(`${ranked} SELECT position FROM ranked WHERE id = ?`, player))
+      mine = r.position;
+    // Around the player, keeping the window full at either end of the ladder; the top while they have no place.
+    const width = 2 * span + 1;
+    const from = mine === null ? 1 : Math.max(1, Math.min(mine - span, total - width + 1));
+    const rows = [
+      ...this.sql.exec<Ranked>(
+        `${ranked} SELECT * FROM ranked WHERE position >= ? AND position < ? ORDER BY position`,
+        from,
+        from + width,
+      ),
+    ].map((r) => {
+      const p = stored(r);
+      return {
+        position: r.position,
+        name: p.name,
+        avatar: p.avatar,
+        level: levelOf(p, p.games),
+        games: p.games,
+        me: p.id === player,
+      };
+    });
+    return { me: mine === null ? null : { position: mine, total }, rows, total };
   }
 
   /** A player's last finished game. */

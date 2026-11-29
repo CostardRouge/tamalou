@@ -1,9 +1,9 @@
-import { formatCode, nameText, newSecret, normalizeCode } from '@tamalou/ranking';
+import { formatCode, newSecret, normalizeCode } from '@tamalou/ranking';
 import type { Avatar as AvatarValue } from '@tamalou/shared';
 import { useEffect, useRef, useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { focusOnMount } from '../game/Overlay.tsx';
-import { currentLang, type Key, sitePaths, t } from '../i18n/index.ts';
+import { type Key, sitePaths, t } from '../i18n/index.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import {
   createProfile,
@@ -14,7 +14,9 @@ import {
   type RankedPlayer,
   renameProfile,
 } from './api.ts';
+import { BoardFull, BoardGlimpse } from './Leaderboard.tsx';
 import { LevelCard } from './LevelCard.tsx';
+import { rankedName } from './names.ts';
 import { startRanked } from './play.ts';
 import { forgetRanked, saveRankedSecret, useRankedSecret } from './store.ts';
 
@@ -31,9 +33,6 @@ const ERROR_KEY: Record<RankedError, Key> = {
   slowDown: 'rankedErrorSlow',
   offline: 'rankedErrorOffline',
 };
-
-/** A stored name, in the reader's language. */
-export const rankedName = (key: string) => nameText(key, currentLang() === 'en' ? 'en' : 'fr');
 
 function download(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -69,6 +68,8 @@ export function RankedScreen({
   const [notice, setNotice] = useState<string | null>(null);
   const [typed, setTyped] = useState('');
   const [tries, setTries] = useState(0);
+  /** The whole leaderboard is open in place of the profile. */
+  const [boardOpen, setBoardOpen] = useState(false);
   /** The secret whose profile is on screen: a profile just made or restored is not fetched again. */
   const known = useRef<string | null>(null);
 
@@ -294,6 +295,18 @@ export function RankedScreen({
     );
   }
 
+  if (boardOpen) {
+    return (
+      <section className="ranked" aria-labelledby="ranked-title">
+        {head}
+        <BoardFull secret={secret} />
+        <button type="button" className="btn btn-secondary" onClick={() => setBoardOpen(false)}>
+          {t('rankedBack')}
+        </button>
+      </section>
+    );
+  }
+
   const code = formatCode(secret);
   return (
     <section className="ranked" aria-labelledby="ranked-title">
@@ -315,6 +328,7 @@ export function RankedScreen({
       </button>
       <p className="ranked-play-hint muted">{t('rankedPlayHint')}</p>
       {note}
+      <BoardGlimpse secret={secret} refresh={player.games} onAll={() => setBoardOpen(true)} />
 
       <section className={`ranked-code${fresh ? ' fresh' : ''}`} aria-labelledby="ranked-code-title">
         <h3 id="ranked-code-title">{t(fresh ? 'rankedFreshTitle' : 'rankedCodeLabel')}</h3>

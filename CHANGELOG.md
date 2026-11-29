@@ -10,6 +10,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Added
 
+- A leaderboard on the «Classé» screen: your place among the ranked players and your two neighbours, and «Voir
+  autour de moi» for the five on each side, each under the name drawn for them, with their avatar and level.
 - «Contre les bots» on the «Classé» screen: ranked games against three bots chosen at your level, played by the
   server, with fixed rules (Classique, 5 rounds, 30 s a turn). The end of the game shows your place and your level,
   a card from the Deux to the As (after ten games of calibration), and offers another ranked game. Leaving a ranked

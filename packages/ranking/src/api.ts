@@ -16,6 +16,7 @@ import { LADDER_OPS, type LadderOp } from './ops.ts';
 //   POST /api/ladder/delete   { secret }          → 204
 //   POST /api/ladder/play     { secret }          → 200 { game: { id, bots } }   (R1: a ranked game against bots; the
 //                                                    Worker then makes its room and answers with the room's code)
+//   POST /api/ladder/board    { secret }          → 200 { board }   (R2: the players around me, under generated names)
 
 /** The longest body worth reading: a secret, an avatar, a name and the bots' names. */
 export const MAX_LADDER_BODY = 1024;
@@ -100,6 +101,8 @@ export async function ladderRequest(
       ladder.remove(found.id);
       return { status: 204 };
     }
+    case 'board':
+      return { status: 200, body: { board: ladder.board(found.id) } };
     case 'play': {
       const game = ladder.openGame(found.id, newGameId(), now);
       return game ? { status: 200, body: { game: { id: game.id, bots: game.bots } } } : fail(404, 'unknown');

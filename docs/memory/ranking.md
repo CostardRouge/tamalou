@@ -49,6 +49,17 @@ ADR-0029's 2026-11-29 amendment.
   replay; the initial peek and «Manche suivante» still wait for the player (the turn timer covers turns only), so an
   idle player stalls the game until it is settled as lost.
 
+## R2, the leaderboard (2026-11-29)
+
+**Shipped**: `Ladder.board` (a `ROW_NUMBER()` window over μ − 3σ, games, created, id; players with a game only),
+`/api/ladder/board`, `ranked/Leaderboard.tsx` (the glimpse on «Classé», the whole window behind «Voir autour de
+moi»), the legal notice's sentence on what other ranked players see. ADR-0029's R2 amendment holds the choices.
+
+- **A board line carries no id and no rating** (`BoardRow`): position, name key, avatar, level, games. **How to
+  apply**: R3's «Croisés récemment» needs games with several humans (the games table has one player per game today);
+  add them without ever sending another player's id to a device.
+- **A player's own name shows twice** on «Classé» (profile and board): tests look for both.
+
 ## Traps
 
 - **RPC and `unknown`**: a Durable Object method returning `{ body?: unknown }` types as `never` on the stub

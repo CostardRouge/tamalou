@@ -266,3 +266,73 @@ describe('a ranked table', () => {
     });
   });
 });
+
+describe('the leaderboard', () => {
+  /** A ladder of `n` players who played, the first the strongest, and one who never played. */
+  async function ladderOf(n: number) {
+    const { ladder, db } = memoryLadder();
+    const ids: string[] = [];
+    for (let i = 0; i < n; i++) {
+      const id = `player${String(i).padStart(10, '0')}`;
+      ladder.create({
+        id,
+        hash: String(i).padStart(64, '0'),
+        name: `${i % 13}.0.${i}`,
+        avatar: null,
+        now: NOW.toISOString(),
+      });
+      db.prepare('UPDATE players SET mu = ?, sigma = 2, games = 12 WHERE id = ?').run(40 - i, id);
+      ids.push(id);
+    }
+    ladder.create({
+      id: 'newcomer00000000',
+      hash: 'f'.repeat(64),
+      name: '1.1.1',
+      avatar: null,
+      now: NOW.toISOString(),
+    });
+    return { ladder, db, ids };
+  }
+
+  it('places the players by conservative score and shows the five on each side', async () => {
+    const { ladder, ids } = await ladderOf(30);
+    const b = ladder.board(ids[14] ?? '');
+    expect(b.me).toEqual({ position: 15, total: 30 });
+    expect(b.rows.map((r) => r.position)).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+    expect(b.rows.find((r) => r.me)).toMatchObject({ position: 15, name: '1.0.14', games: 12 });
+    expect(b.rows[0]?.level.tier).toBeGreaterThan(b.rows[10]?.level.tier ?? 99);
+    expect(b.rows[0]).not.toHaveProperty('id');
+    expect(b.rows[0]).not.toHaveProperty('mu');
+  });
+
+  it('keeps the window full at the top and at the bottom of the ladder', async () => {
+    const { ladder, ids } = await ladderOf(30);
+    expect(ladder.board(ids[0] ?? '').rows.map((r) => r.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(ladder.board(ids[29] ?? '').rows.map((r) => r.position)).toEqual([
+      20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+    ]);
+    const small = await ladderOf(3);
+    expect(small.ladder.board(small.ids[1] ?? '').rows).toHaveLength(3);
+  });
+
+  it('shows the top to a player without a place yet, and breaks ties by games played', async () => {
+    const { ladder, db, ids } = await ladderOf(15);
+    const b = ladder.board('newcomer00000000');
+    expect(b.me).toBeNull();
+    expect(b.total).toBe(15);
+    expect(b.rows.map((r) => r.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    db.prepare('UPDATE players SET mu = 40, games = 20 WHERE id = ?').run(ids[1] ?? '');
+    expect(ladder.board(ids[1] ?? '').me?.position).toBe(1);
+    expect(memoryLadder().ladder.board('nobody').rows).toEqual([]);
+  });
+
+  it('answers through the API, to a ranked player only', async () => {
+    const { ladder, id } = await withPlayer();
+    ladder.openGame(id, 'gggggggggggggggg', NOW);
+    ladder.startGame('gggggggggggggggg');
+    ladder.endGame('gggggggggggggggg', 1, [2, 3, 4], NOW);
+    const r = await ladderRequest(ladder, 'board', { secret: SECRET }, NOW);
+    expect(r.body).toMatchObject({ board: { me: { position: 1, total: 1 }, rows: [{ position: 1, me: true }] } });
+    expect((await ladderRequest(ladder, 'board', { secret: 'ZZZZZZZZZZZZZZZZZZZZZZZZZ' }, NOW)).status).toBe(404);
+  });
+});

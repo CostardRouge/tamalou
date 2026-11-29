@@ -194,3 +194,56 @@ describe('ranked games against bots', () => {
     expect(screen.getByText('Le plus haut niveau')).toBeTruthy();
   });
 });
+
+describe('the leaderboard', () => {
+  const SECRET = '0123456789ABCDEFGHJKMNPQR';
+
+  /** `n` other players who played one game each, then this device's player with a profile. */
+  async function seed(n: number, mePlays: boolean) {
+    for (let i = 0; i < n; i++) {
+      const secret = `${'0123456789ABCDEFGHJKMNPQ'}${'STVWXYZ'[i] ?? 'Z'}`;
+      await ladderRequest(ladder, 'create', { secret }, new Date(), () => (i + 1) / (n + 2));
+      const play = await ladderRequest(ladder, 'play', { secret }, new Date());
+      const id = (play.body as { game: { id: string } }).game.id;
+      ladder.startGame(id);
+      ladder.endGame(id, i === 0 ? 1 : 4, [2, 3, 4], new Date());
+    }
+    saveRankedSecret(SECRET);
+    await ladderRequest(ladder, 'create', { secret: SECRET }, new Date(), () => 0);
+    if (mePlays) {
+      const play = await ladderRequest(ladder, 'play', { secret: SECRET }, new Date());
+      const id = (play.body as { game: { id: string } }).game.id;
+      ladder.startGame(id);
+      ladder.endGame(id, 2, [1, 3, 4], new Date());
+    }
+  }
+
+  it('shows my place and my neighbours on the «Classé» screen, then the whole window', async () => {
+    await seed(5, true);
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} />);
+    await screen.findByText(/^Tu es \d+e sur 6\.$/);
+    // My name, on my profile and on my line of the board.
+    expect(screen.getAllByText('Deux Rusé 000')).toHaveLength(2);
+    expect(screen.getAllByRole('listitem').filter((li) => li.getAttribute('aria-current') === 'true')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Voir autour de moi' }));
+    await screen.findByText('Autour de toi');
+    expect(screen.getAllByRole('listitem')).toHaveLength(6);
+    expect(screen.getAllByText('calibrage').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Retour' }));
+    await screen.findByText('Contre les bots');
+  });
+
+  it('shows the top to a player who has not played yet, and says when nobody is ranked', async () => {
+    await seed(2, false);
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} />);
+    await screen.findByText('Joue une partie classée pour y prendre ta place.');
+    cleanup();
+    localStorage.clear();
+    reloadRanked();
+    serve();
+    saveRankedSecret(SECRET);
+    await ladderRequest(ladder, 'create', { secret: SECRET }, new Date(), () => 0);
+    render(<RankedScreen avatar={AVATAR} onClose={() => {}} />);
+    await screen.findByText('Personne n’est encore classé : joue la première partie classée.');
+  });
+});

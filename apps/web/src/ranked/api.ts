@@ -117,3 +117,53 @@ export async function playRanked(
     return { ok: true, value: { code: b.code, token: b.token, gameId: b.game.id } };
   return failure(r);
 }
+
+/** One line of the leaderboard: another ranked player as anyone may see them. */
+export interface BoardRow {
+  position: number;
+  name: string;
+  avatar: Avatar | null;
+  level: Level;
+  games: number;
+  me: boolean;
+}
+
+export interface Board {
+  me: { position: number; total: number } | null;
+  rows: BoardRow[];
+  total: number;
+}
+
+function readBoard(raw: unknown): Board | null {
+  const b = (raw as { board?: Record<string, unknown> } | null)?.board;
+  if (!b || !Array.isArray(b.rows) || typeof b.total !== 'number') return null;
+  const me = b.me as { position?: unknown; total?: unknown } | null;
+  return {
+    me:
+      me && typeof me.position === 'number' && typeof me.total === 'number'
+        ? { position: me.position, total: me.total }
+        : null,
+    total: b.total,
+    rows: b.rows
+      .map((r: Record<string, unknown>) =>
+        typeof r?.position === 'number' && typeof r.name === 'string'
+          ? {
+              position: r.position,
+              name: r.name,
+              avatar: parseAvatar(r.avatar),
+              level: readLevel(r.level),
+              games: typeof r.games === 'number' ? r.games : 0,
+              me: r.me === true,
+            }
+          : null,
+      )
+      .filter((r): r is BoardRow => r !== null),
+  };
+}
+
+/** The players around this one (R2), or the top while they have no place. */
+export async function fetchBoard(secret: string): Promise<Answer<Board>> {
+  const r = await call('board', { secret });
+  const board = r?.status === 200 ? readBoard(r.body) : null;
+  return board ? { ok: true, value: board } : failure(r);
+}
