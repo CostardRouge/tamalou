@@ -658,7 +658,7 @@
 
 .hello-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding: 0 10px 10px;
 }
@@ -798,4 +798,175 @@
 
 .deck-locked {
   display: block;
+}
+
+/* ------------------------------------------------------------ the achievements (path/Feats.tsx) */
+
+.medal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px dashed var(--field);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  box-sizing: border-box;
+}
+
+.medal svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+  fill-rule: evenodd;
+}
+
+.medal.won {
+  border: 0;
+  color: #fff;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.35);
+}
+
+.medal-sm {
+  width: 28px;
+  height: 28px;
+}
+
+.medal-sm svg {
+  width: 15px;
+  height: 15px;
+}
+
+.medal-lg {
+  width: 64px;
+  height: 64px;
+}
+
+.medal-lg svg {
+  width: 32px;
+  height: 32px;
+}
+
+.feats {
+  display: grid;
+  gap: 14px;
+}
+
+.feats .panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feats .panel-head h2 {
+  flex: 1;
+}
+
+.feats-count {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.feats-last {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+
+.feats-last > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.feats-last small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.feats-last b {
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+}
+
+.feats-last .muted {
+  font-size: 0.85rem;
+}
+
+.feats-none {
+  margin: 0;
+}
+
+.feats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feats-grid li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.feats-grid b {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.feats-grid small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.feat-chips {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feat-chips li {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--r-pill);
+  background: var(--star-soft);
+  color: var(--star-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.feat-chips.dark li {
+  justify-self: center;
+  background: #1f232c;
+  color: #eceef3;
+}
+
+.stat-feats {
+  background: color-mix(in srgb, var(--a) 12%, var(--surface));
+  color: var(--a);
+}
+
+.stat-feats svg {
+  fill: var(--a);
 }

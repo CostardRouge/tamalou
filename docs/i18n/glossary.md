@@ -32,6 +32,8 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | une étape (du Parcours) | a step | una etapa | una tappa | uma etapa | eine Etappe | ステージ | 关卡 | 關卡 |
 | une étoile (à gagner) | a star | una estrella | una stella | uma estrela | ein Stern | 星 | 星星 | 星星 |
 | un chapitre (du Parcours) | a chapter | un capítulo | un capitolo | um capítulo | ein Kapitel | 章 | 章节 | 章節 |
+| un succès (une médaille) | an achievement | un logro | un traguardo | uma conquista | ein Erfolg | 実績 | 成就 | 成就 |
+| obtenir (un succès) | earn | conseguir | raggiungere | obter | freischalten | 獲得する | 获得 | 獲得 |
 | la donne, distribuer | the deal, deal | el reparto, repartir | la distribuzione, distribuire | a distribuição, distribuir | das Austeilen, austeilen | 配る | 发牌 | 發牌 |
 | mélanger | shuffle | barajar, mezclar | mescolare | embaralhar | mischen | シャッフルする | 洗牌 | 洗牌 |
 | un tour (d'un joueur) | a turn | un turno | un turno | uma vez, um turno | ein Zug | 手番 | 回合 | 回合 |

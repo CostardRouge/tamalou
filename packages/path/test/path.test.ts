@@ -192,12 +192,17 @@ describe('the progress', () => {
         days: ['2026-11-29', 'x', 3],
         kept: ['holo', 'x'],
       }),
-    ).toEqual({ stars: { later: 5 }, days: ['2026-11-29'], kept: ['holo'] });
+    ).toEqual({ stars: { later: 5 }, days: ['2026-11-29'], kept: ['holo'], feats: {} });
   });
 
   it('merges two devices: every star and every day of both', () => {
     const a = recordStep(emptyProgress(), first, [true, false, false], '2026-11-29').progress;
     const b = keepReward(recordStep(emptyProgress(), first, [false, true, false], '2026-11-30').progress, 'iris');
-    expect(mergeProgress(a, b)).toEqual({ stars: { [first]: 3 }, days: ['2026-11-29', '2026-11-30'], kept: ['iris'] });
+    expect(mergeProgress(a, b)).toEqual({
+      stars: { [first]: 3 },
+      days: ['2026-11-29', '2026-11-30'],
+      kept: ['iris'],
+      feats: {},
+    });
   });
 });

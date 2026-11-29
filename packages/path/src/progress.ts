@@ -17,9 +17,11 @@ export interface PathProgress {
   days: string[];
   /** Effects this device had chosen before the path made them rewards: they stay its own. */
   kept: Reward[];
+  /** Achievements won (feats.ts), by id, with the day each was first won. */
+  feats: Record<string, string>;
 }
 
-export const emptyProgress = (): PathProgress => ({ stars: {}, days: [], kept: [] });
+export const emptyProgress = (): PathProgress => ({ stars: {}, days: [], kept: [], feats: {} });
 
 const tidyDays = (days: Iterable<string>) =>
   [...new Set(days)]
@@ -41,7 +43,13 @@ export function readProgress(raw: unknown): PathProgress {
   }
   const days = Array.isArray(p.days) ? tidyDays(p.days.filter((d): d is string => typeof d === 'string')) : [];
   const kept = Array.isArray(p.kept) ? REWARDS.filter((r) => (p.kept as unknown[]).includes(r)) : [];
-  return { stars, days, kept };
+  const feats: Record<string, string> = {};
+  if (p.feats && typeof p.feats === 'object') {
+    for (const [id, day] of Object.entries(p.feats as Record<string, unknown>)) {
+      if (/^\w{1,24}$/.test(id) && typeof day === 'string' && DAY.test(day)) feats[id] = day;
+    }
+  }
+  return { stars, days, kept, feats };
 }
 
 /** Two progresses as one (a saved file restored on a phone that played too): every star and day of both. */
@@ -52,7 +60,18 @@ export function mergeProgress(a: PathProgress, b: PathProgress): PathProgress {
     stars,
     days: tidyDays([...a.days, ...b.days]),
     kept: REWARDS.filter((r) => a.kept.includes(r) || b.kept.includes(r)),
+    feats: earliest(a.feats, b.feats),
   };
+}
+
+/** Each id once, at the earlier of its two days. */
+function earliest(a: Record<string, string>, b: Record<string, string>): Record<string, string> {
+  const out = { ...a };
+  for (const [id, day] of Object.entries(b)) {
+    const known = out[id];
+    if (!known || day < known) out[id] = day;
+  }
+  return out;
 }
 
 const bitsOf = (met: readonly boolean[]) => met.reduce((n, ok, i) => (ok ? n | (1 << i) : n), 0);
@@ -126,6 +145,7 @@ export function recordStep(p: PathProgress, stepId: string, met: readonly boolea
     stars: after > 0 ? { ...p.stars, [stepId]: after } : { ...p.stars },
     days: DAY.test(day) ? tidyDays([...p.days, day]) : p.days,
     kept: p.kept,
+    feats: p.feats,
   };
   const fresh = [0, 1, 2].filter((i) => (after & (1 << i)) !== 0 && (before & (1 << i)) === 0);
   const firstWin = (before & 1) === 0 && (after & 1) === 1;

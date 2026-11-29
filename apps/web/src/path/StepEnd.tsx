@@ -8,8 +8,9 @@ import type { GameConnection } from '../connection/types.ts';
 import { updateSettings, useSettings } from '../feedback/settings.ts';
 import { focusOnMount } from '../game/Overlay.tsx';
 import { t } from '../i18n/index.ts';
+import { FeatChips } from './Feats.tsx';
 import { STAR } from './PathScreen.tsx';
-import { recordPathGame } from './store.ts';
+import { earnGameFeats, recordPathGame } from './store.ts';
 import { chapterName, goalText, rewardName } from './words.ts';
 
 // The end of a step's game (the owner's pick A on the 2026-11-29 canvas): the stars this game won, what is still
@@ -26,12 +27,15 @@ interface Props {
 
 export function StepEnd({ step, conn, onNext, onReplay, onMap }: Props) {
   const [outcome, setOutcome] = useState<StepOutcome | null>(null);
+  const [feats, setFeats] = useState<string[]>([]);
   const [shown, setShown] = useState(true);
   const settings = useSettings();
   // Once, when the game is over: the goals counted and kept.
   // biome-ignore lint/correctness/useExhaustiveDependencies: the game this screen ends does not change
   useEffect(() => {
     setOutcome(recordPathGame(step.id, conn.events(), conn.view().me));
+    // After the step is kept, so that a chapter just finished counts (the end-of-game panel asks again: the same list).
+    setFeats(earnGameFeats(conn.events(), conn.view().me));
   }, []);
   if (!outcome) return null;
   if (!shown) {
@@ -95,6 +99,8 @@ export function StepEnd({ step, conn, onNext, onReplay, onMap }: Props) {
         ) : (
           <p className="step-end-missing">{t('pathEndAll')}</p>
         )}
+
+        <FeatChips ids={feats} dark />
 
         {reward ? (
           <div className="step-end-reward">
