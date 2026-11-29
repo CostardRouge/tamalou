@@ -362,13 +362,34 @@ ${row(
 }
 
 /** A short page: not signed in, refused, not set up. */
-export function messagePage(title: string, text: string, action?: { href: string; label: string }): string {
-  return shell(
-    title,
-    `<section class="card message"><h1>${esc(title)}</h1><p>${esc(text)}</p>${
-      action ? `<p><a class="button" href="${esc(action.href)}">${esc(action.label)}</a></p>` : ''
-    }</section>`,
-  );
+// « Se connecter avec Sésame », the button every app of the house shows to send someone to Sésame — COPIED from
+// Sésame's reference (/brand on Sésame, its src/lib/signin-button.ts and docs/sign-in-button.md), with the French
+// words the reference gives for an app that speaks French; never redrawn here, never loaded from Sésame. Its CSS is the
+// `.sesame-button` lines of STYLE, copied the same way. To change it, change Sésame's reference first, then copy again.
+const ARCH =
+  '<svg class="sesame-arch" viewBox="14 14 36 36" width="22" height="22" aria-hidden="true"><path d="M22 46V30a10 10 0 0 1 20 0v16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="38" r="4" fill="#d9442a"/></svg>';
+
+/** The house's Sésame button, large and full width, to `href` (the admin's own route to Sésame). */
+export function sesameButton(href: string): string {
+  return `<a class="sesame-button lg wide" href="${esc(href)}">${ARCH}<span>Se connecter avec Sésame</span></a>`;
+}
+
+/**
+ * A page of its own for what went wrong, or for signing out. `action` is a plain button, or `{ sesame }`: the house's
+ * Sésame button to that route — the house's pattern A (Sésame alone): the admin goes straight to Sésame, and this
+ * page only shows after a sign-out or a round trip that came back badly.
+ */
+export function messagePage(
+  title: string,
+  text: string,
+  action?: { href: string; label: string } | { sesame: string },
+): string {
+  const act = !action
+    ? ''
+    : 'sesame' in action
+      ? `<p>${sesameButton(action.sesame)}</p>`
+      : `<p><a class="button" href="${esc(action.href)}">${esc(action.label)}</a></p>`;
+  return shell(title, `<section class="card message"><h1>${esc(title)}</h1><p>${esc(text)}</p>${act}</section>`);
 }
 
 function shell(title: string, body: string): string {
@@ -467,4 +488,15 @@ details{margin-top:8px}
 summary{cursor:pointer;font-weight:700}
 .import{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 footer{color:var(--muted);font-size:.8rem}
+.sesame-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid #1b1813; border-radius: 10px; background: #1b1813; color: #f4f0e7; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.sesame-button:hover { background: #2e2a23; border-color: #2e2a23; }
+.sesame-button:focus-visible { outline: 2px solid #d9442a; outline-offset: 2px; }
+.sesame-button .sesame-arch { width: 22px; height: 22px; flex: none; }
+.sesame-button.paper { background: #f4f0e7; border-color: #f4f0e7; color: #1b1813; }
+.sesame-button.paper:hover { background: #e7e0d1; border-color: #e7e0d1; }
+.sesame-button.outline { background: transparent; border-color: currentColor; color: inherit; }
+.sesame-button.outline:hover { background: rgba(127, 127, 127, 0.12); }
+.sesame-button.lg { min-height: 52px; font-size: 16px; }
+.sesame-button.wide { width: 100%; }
+@media (prefers-color-scheme:dark){.sesame-button:not(.outline){background:#f4f0e7;border-color:#f4f0e7;color:#1b1813}.sesame-button:not(.outline):hover{background:#e7e0d1;border-color:#e7e0d1}}
 `;
