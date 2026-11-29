@@ -127,6 +127,17 @@ export function homeBody(lang: Lang, links: HomeLinks & { home: string }): strin
 
 ${lessonsSection(lang, links.play)}
 
+<section class="wrap" id="defi">
+<div class="daily-band">
+<div>
+<p class="kicker">${t.dailyKicker}</p>
+<h2 class="h2">${t.dailyTitle}</h2>
+<p>${t.dailyText}</p>
+</div>
+<a class="btn btn-a" href="${links.play}#jour">${t.dailyPlay}</a>
+</div>
+</section>
+
 <section class="sec wrap" id="modes">
 <h2 class="h2">${t.modesTitle}</h2>
 <p class="sub">${t.modesSub}</p>

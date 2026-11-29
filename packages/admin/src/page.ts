@@ -32,7 +32,25 @@ const NAMES: Record<string, string> = {
   false: 'Non',
   unknown: 'Inconnue',
   classic: 'Classique',
+  daily: 'Partie du jour',
+  friend: 'Défi d’un ami',
+  result: 'Résultat du jour',
+  invite: 'Ami défié',
+  reply: 'Score renvoyé',
 };
+
+/** The challenges (ADR-0031): the games of the day's and of a friends', what was shared, the friends' links opened. */
+function challengeCard(c: UsageSummary['challenges']): string {
+  const games = tallyCard('Défis joués', [
+    { value: 'daily', count: c.daily },
+    { value: 'friend', count: c.friend },
+  ]);
+  const opened =
+    c.opened === 0
+      ? '<p class="empty">Aucun lien de défi ouvert.</p>'
+      : `<p>${c.opened} lien${c.opened > 1 ? 's' : ''} de défi ouvert${c.opened > 1 ? 's' : ''}, dont ${c.openedPlayed} par quelqu’un qui avait déjà joué la donne.</p>`;
+  return `${games}${tallyCard('Défis partagés', c.shared)}<section class="card"><h3>Liens de défi</h3>${opened}</section>`;
+}
 
 /** Every language of the list (packages/shared languages.ts), in French: a new one must be named here to compile. */
 const LANG_NAMES: Record<Lang, string> = {
@@ -264,6 +282,8 @@ ${tallyCard('Niveau des bots', s.levels)}
 ${tallyCard('Règles de départ', s.presets)}
 ${tallyCard('Arrivée dans une salle', s.joins)}
 </div>
+<h2>Les défis</h2>
+<div class="grid">${challengeCard(s.challenges)}</div>
 <h2>Les appareils</h2>
 <p class="note">Compté sur tous les événements de la période : un appareil qui joue souvent pèse davantage.</p>
 <div class="grid">${context}</div>
@@ -368,6 +388,18 @@ ${row(
 // `.sesame-button` lines of STYLE, copied the same way. To change it, change Sésame's reference first, then copy again.
 const ARCH =
   '<svg class="sesame-arch" viewBox="14 14 36 36" width="22" height="22" aria-hidden="true"><path d="M22 46V30a10 10 0 0 1 20 0v16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="38" r="4" fill="#d9442a"/></svg>';
+
+/**
+ * What the admin says when the round trip to Sésame comes back badly: the house's sentences, copied from Sésame's
+ * reference (SIGN_IN_MESSAGES_FR in its src/lib/signin-button.ts), never reworded — only the pronoun and its verb
+ * changed, as the reference allows, because these pages say « tu ». Its `refused` has no use here: Sésame's own
+ * refusal comes back as an error the callback cannot tell from `failed`, and a member without the `admin` role is
+ * this page's own case, said in its own words.
+ */
+export const SESAME_FAILURES = {
+  expired: 'La connexion avec Sésame a pris trop de temps, ou a commencé dans un autre onglet. Réessaie.',
+  failed: 'Sésame n’a pas pu être joint, ou sa réponse n’a pas pu être vérifiée. Réessaie dans un instant.',
+} as const;
 
 /** The house's Sésame button, large and full width, to `href` (the admin's own route to Sésame). */
 export function sesameButton(href: string): string {

@@ -109,6 +109,13 @@ const zhHans: LandingText = {
   lessonsSub: '查看一张牌、盲换、快速弃牌、宣布的好时机：每节课和Malo一起练一个动作。出错也没关系。',
   lessonsGo: '开始第一课',
 
+  // The day's challenge (ADR-0031): the band leads to the game's tile (`#jour`).
+  dailyKicker: '每日挑战',
+  dailyTitle: '同一手牌，人人都一样',
+  dailyText:
+    '每天午夜更新一局，对手是三个机器人，所有人都一样。分享你的分数和出牌步骤，绝不会分享你的牌；在同样的发牌上挑战好友，保持你的连续记录。',
+  dailyPlay: '接受挑战',
+
   modesTitle: '接下来，来真的',
   modesSub: '一局接一局，打到100分为止，对手可以是机器人或真人，也可以同桌混搭。',
   modes: [

@@ -28,6 +28,10 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | la main | the hand | la mano | la mano | a mão | die Hand | 手札 | 手牌 | 手牌 |
 | face cachée / visible | face down / up | boca abajo / arriba | coperta / scoperta | virada para baixo / cima | verdeckt / offen | 裏向き / 表向き | 背面朝上 / 正面朝上 | 背面朝上 / 正面朝上 |
 | le paquet (de 52) | the deck | la baraja | il mazzo di carte | o baralho | das Kartenspiel | デッキ | 一副牌 | 一副牌 |
+| le Parcours (le mode solo par étapes) | the Journey | el Recorrido | il Percorso | a Jornada | die Reise | ジャーニー | 闯关 | 闖關 |
+| une étape (du Parcours) | a step | una etapa | una tappa | uma etapa | eine Etappe | ステージ | 关卡 | 關卡 |
+| une étoile (à gagner) | a star | una estrella | una stella | uma estrela | ein Stern | 星 | 星星 | 星星 |
+| un chapitre (du Parcours) | a chapter | un capítulo | un capitolo | um capítulo | ein Kapitel | 章 | 章节 | 章節 |
 | la donne, distribuer | the deal, deal | el reparto, repartir | la distribuzione, distribuire | a distribuição, distribuir | das Austeilen, austeilen | 配る | 发牌 | 發牌 |
 | mélanger | shuffle | barajar, mezclar | mescolare | embaralhar | mischen | シャッフルする | 洗牌 | 洗牌 |
 | un tour (d'un joueur) | a turn | un turno | un turno | uma vez, um turno | ein Zug | 手番 | 回合 | 回合 |
@@ -56,6 +60,12 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | en calibrage | calibrating | en calibración | in calibrazione | em calibração | in Einstufung | 判定中 | 定级中 | 定級中 |
 | le code de récupération | the recovery code | el código de recuperación | il codice di recupero | o código de recuperação | der Wiederherstellungscode | 復元コード | 恢复码 | 復原碼 |
 | Mes parties | My games | Mis partidas | Le mie partite | Minhas partidas | Meine Spiele | 対戦履歴 | 我的对局 | 我的對局 |
+| la Partie du jour | the daily game | la Partida del día | la Partita del giorno | a Partida do dia | das Spiel des Tages | デイリーゲーム | 每日对局 | 每日對局 |
+| un défi, défier | a challenge, challenge | un reto, retar | una sfida, sfidare | um desafio, desafiar | eine Herausforderung, herausfordern | チャレンジ、挑戦する | 挑战、挑战好友 | 挑戰、挑戰好友 |
+| la donne d'un défi (les cartes telles que distribuées) | the deal | el reparto | la distribuzione | a distribuição | die Kartenverteilung (das Austeilen is the act) | 配られたカード | 发牌 | 發牌 |
+| la série, d'affilée | the streak, in a row | la racha, seguidos | la serie, di fila | a sequência, seguidos | die Serie, in Folge | 連続記録、{n}日連続 | 连续{n}天 | 連續{n}天 |
+| le joker (de la série) | the joker | el comodín | il jolly | o coringa | der Joker | ジョーカー | 补签卡 | 補簽卡 |
+| le record | the best | el récord | il record | o recorde | der Rekord | 最高記録 | 最高纪录 | 最高紀錄 |
 | Réglages | Settings | Ajustes | Impostazioni | Configurações | Einstellungen | 設定 | 设置 | 設定 |
 | Affichage | Display | Presentación | Visualizzazione | Exibição | Anzeige | 表示 | 显示 | 顯示 |
 | pass-and-play (un seul appareil) | one device | un solo dispositivo | un solo dispositivo | um só aparelho | ein Gerät | 1台で | 一台设备 | 一台裝置 |

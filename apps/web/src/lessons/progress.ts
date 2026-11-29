@@ -64,6 +64,25 @@ export function markLessonsOffered() {
   if (!p.offered) write({ ...p, offered: true });
 }
 
+/** A saved file's lessons («Mes parties», ADR-0032), added to this device's: the first day of each kept. */
+export function restoreLessons(text: string): void {
+  let done: unknown;
+  try {
+    done = (JSON.parse(text) as { lessons?: unknown })?.lessons;
+  } catch {
+    return;
+  }
+  if (!done || typeof done !== 'object') return;
+  const p = lessonProgress();
+  const next: Record<string, string> = { ...p.done };
+  for (const [id, day] of Object.entries(done as Record<string, unknown>)) {
+    if (!/^\w{1,24}$/.test(id) || typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const known = next[id];
+    if (!known || day < known) next[id] = day;
+  }
+  write({ ...p, done: next });
+}
+
 /** The lesson "Continuer" opens: the first in order not passed yet, or null once all are. */
 export function nextLesson(p: LessonProgress = lessonProgress()): string | null {
   return LESSON_IDS.find((id) => !(id in p.done)) ?? null;

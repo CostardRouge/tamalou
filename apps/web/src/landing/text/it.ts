@@ -114,6 +114,12 @@ const it: LandingText = {
     'Guardare una carta, scambiare alla cieca, lo scarto rapido, il momento giusto per chiamare: ogni lezione mostra un gesto, contro Malo. Un errore viene perdonato.',
   lessonsGo: 'Comincia la prima lezione',
 
+  dailyKicker: 'La sfida del giorno',
+  dailyTitle: 'Una distribuzione, la stessa per tutti',
+  dailyText:
+    'Ogni giorno a mezzanotte, una manche contro tre bot, la stessa per tutti. Condividi il tuo punteggio e le tue mosse, mai le tue carte, sfida un amico con la stessa distribuzione e mantieni la tua serie.',
+  dailyPlay: 'Accetta la sfida',
+
   modesTitle: 'Poi, gioca sul serio',
   modesSub: 'Manche una dopo l’altra fino a 100 punti, contro bot o persone, o entrambi allo stesso tavolo.',
   modes: [

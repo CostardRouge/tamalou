@@ -1,3 +1,4 @@
+export { type ChallengeSeating, challengeFits, challengeSeating } from './challenge.ts';
 export { systemClock } from './clock.ts';
 export { Handoff, SPECTATOR } from './handoff.ts';
 export {

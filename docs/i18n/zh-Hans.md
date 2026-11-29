@@ -45,6 +45,14 @@ Translated in full; it opens with «本译文仅供参考；以法文版本为�
 - The site has no ICP licence: reachable from mainland China but slow; nothing is promoted there.
 - The home page's `title` and `description` are written for Chinese search («纸牌游戏», «记忆», «虚张声势», «免费在线玩»), «Tamalou» in Latin letters; no transcription in characters until a native suggests one.
 
+## The daily challenge and the path (2026-11-29)
+
+- «Partie du jour» is **每日对局**, numbered by issue like a daily puzzle: «每日对局 · 第{n}期»; the home page's «défi du jour» is **每日挑战**. «Défier un ami» **挑战好友**, «{name} te défie» «{name}向你发起挑战»; «Jouer le défi» / «Relever le défi» «接受挑战», «Faire mieux» «赢过对方».
+- The deal («donne») is **发牌** («同样的发牌», «人人发到一样的牌»); the result line is «4分 · 4人中第1名 · Tamalou成功» (`dailyPlace` «{players}人中{place}», the place already «第{n}名»); a win by n points «以{n}分之差获胜». The share text stays short, no emoji added beyond French's.
+- The streak («série», «d’affilée») is **连续记录** / «连续{n}天» (the launch screen's caption under the number: «连续天数»), its record «最高纪录»; the streak's joker is **补签卡** (the make-up card of Chinese check-in apps), never 鬼牌, which stays the card (a path step plays with 鬼牌).
+- The solo path («Parcours») is **闯关**, a step **第{n}关**, a chapter **第{n}章** («第2章 · 第8关»); chapters 学玩法 (as the lessons' screen), 咖啡馆, 俱乐部; a cleared step «过关！», the whole path «全部通关！». Stars take 颗: «{n}颗星，共{max}颗», «已得星 / 待得星». The rewards «虹彩效果», «全息效果» (the deck's 虹彩, 全息).
+- Buttons: the path card's «开始闯关 / 继续闯关 / 查看关卡», the step sheet's «开局», the step end's «前往第{n}关», «重玩本关», «查看分数», «再看星星».
+
 ## Labels that must not collide (L3 review)
 
 - The device profile is «个人档案», the ranked one «排位资料» («删除排位资料», «找回排位资料»), its data download «下载我的数据»: never two labels reading "my data" on one screen.
@@ -53,6 +61,7 @@ Translated in full; it opens with «本译文仅供参考；以法文版本为�
 ## For a native reviewer, first
 
 - 宣布Tamalou, 房主, 排位赛, 段位, 鬼牌, 快速弃牌 (and its caption 快弃), 拿弃牌.
+- 闯关 for the path, 补签卡 for the streak's joker, 每日对局 · 第{n}期.
 - The bots' names: warm and funny, or only rustic? The ranked nicknames («调皮的七 003»).
 - The card names «红心Q» in the journal and the lessons, and «一张红色K» on the home page.
 - The home page's guided round (`src/landing/text/zh-Hans.ts`): the tone of Malo («一个不太聪明的机器人»).

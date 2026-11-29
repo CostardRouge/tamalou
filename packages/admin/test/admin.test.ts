@@ -9,6 +9,7 @@ import {
   gameTitle,
   messagePage,
   readSession,
+  SESAME_FAILURES,
   sesameButton,
   sessionFor,
   sign,
@@ -101,6 +102,32 @@ describe('the admin page', () => {
     expect(html).toContain('>En main<');
   });
 
+  it('tells the challenges: played, shared, links opened', () => {
+    const ctx = rows[0]?.report.ctx;
+    if (!ctx) throw new Error('no row');
+    const r = (event: UsageRow['report']['event']): UsageRow => ({ day: '2026-11-22', report: { v: 1, event, ctx } });
+    const base = rows[0]?.report.event;
+    if (base?.kind !== 'gameStarted') throw new Error('no start');
+    const summary = summarizeUsage(
+      [
+        r({ ...base, challenge: 'daily' }),
+        r({ ...base, challenge: 'friend' }),
+        r({ kind: 'challengeShared', what: 'reply' }),
+        r({ kind: 'challengeOpened', played: true }),
+      ],
+      '2026-11-22',
+      7,
+    );
+    const html = adminPage({ summary, days: 7, who: 'S', version: '1' });
+    expect(html).toContain('<h2>Les défis</h2>');
+    expect(html).toContain('Partie du jour');
+    expect(html).toContain('Défi d’un ami');
+    expect(html).toContain('Score renvoyé');
+    expect(html).toContain('1 lien de défi ouvert, dont 1 par quelqu’un qui avait déjà joué la donne.');
+    const none = adminPage({ summary: summarizeUsage([], '2026-11-22', 7), days: 7, who: 'S', version: '1' });
+    expect(none).toContain('Aucun lien de défi ouvert.');
+  });
+
   it('says what went wrong on a page of its own', () => {
     const html = messagePage('Accès refusé', 'Pas pour toi.', { href: 'login', label: 'Réessayer' });
     expect(html).toContain('<h1>Accès refusé</h1>');
@@ -120,6 +147,14 @@ describe('the admin page', () => {
       '.sesame-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid #1b1813; border-radius: 10px; background: #1b1813; color: #f4f0e7; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }',
     );
     expect(sesameButton('x"y')).toContain('href="x&quot;y"');
+  });
+
+  it("says a failed sign-in in the reference's French, with « tu »", () => {
+    // SIGN_IN_MESSAGES_FR in Sésame's reference, « vous » → « tu » and its verb, nothing else.
+    expect(SESAME_FAILURES).toEqual({
+      expired: 'La connexion avec Sésame a pris trop de temps, ou a commencé dans un autre onglet. Réessaie.',
+      failed: 'Sésame n’a pas pu être joint, ou sa réponse n’a pas pu être vérifiée. Réessaie dans un instant.',
+    });
   });
 
   it("shows the game's icon in the tab, from the root of the Worker's assets", () => {

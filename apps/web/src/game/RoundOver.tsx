@@ -1,12 +1,16 @@
-import type { PlayerId, PlayerView } from '@tamalou/shared';
+import { type PlayerId, type PlayerView, stripCode, tableId, turnStrip } from '@tamalou/shared';
 import { motion } from 'motion/react';
 import { type ReactNode, useEffect } from 'react';
 import { trackEvent } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
+import { DailyResult, ShareButton } from '../challenge/Daily.tsx';
+import { challengeOf, countsForDay, type GameChallenge, inviteText } from '../challenge/daily.ts';
+import { FriendCompare } from '../challenge/Friend.tsx';
 import type { GameConnection } from '../connection/types.ts';
 import { rememberedName } from '../home/name.ts';
 import { cardName, t } from '../i18n/index.ts';
-import { gameLine, type PlayedMode, recordGame } from '../profile/history.ts';
+import { useProfile } from '../profile/avatar.ts';
+import { gameLine, type PlayedGame, type PlayedMode, recordGame } from '../profile/history.ts';
 import { endGame } from '../usage.ts';
 import { focusOnMount } from './Overlay.tsx';
 import { roundHeadline, type Seats, seatLabel } from './roundText.ts';
@@ -27,9 +31,30 @@ interface Props {
   replayLabel?: string | undefined;
   /** Shown at the end of the game, above the buttons (a ranked game's level). */
   ending?: ReactNode;
+  /**
+   * The table this game was dealt from, when a friend can be sent it: the day's challenge (its end shows the result to
+   * share), a friend's (the two results side by side), or a solo game («Défier un ami» beside «Rejouer»).
+   */
+  challenge?: GameChallenge | undefined;
 }
 
-export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, replayLabel, ending }: Props) {
+/** The game as «Mes parties» keeps it, with its table, my moves and the day it counts for when it has one. */
+function lineOf(view: PlayerView, conn: GameConnection, me: PlayerId, mode: PlayedMode, challenge?: GameChallenge) {
+  const events = conn.events();
+  const line = gameLine(view, events, me, mode, Date.now());
+  if (!line || !challenge) return line;
+  const day = countsForDay(challenge);
+  return {
+    ...line,
+    table: tableId(challenge.table),
+    strip: stripCode(turnStrip(events, me)),
+    ...(day ? { daily: day } : {}),
+  } satisfies PlayedGame;
+}
+
+export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, replayLabel, ending, challenge }: Props) {
+  const daily = challenge?.daily;
+  const friend = challenge?.friend;
   const result = view.lastResult;
   const over = view.phase === 'gameOver';
   const rounds = result?.round ?? 0;
@@ -44,8 +69,7 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
     const mode: PlayedMode = conn.handoff ? 'pass' : conn.presence ? 'online' : 'solo';
     const owner = rememberedName().toLocaleLowerCase();
     const me = conn.handoff ? view.players.find((p) => p.name.trim().toLocaleLowerCase() === owner)?.id : view.me;
-    const events = conn.events();
-    if (me) recordGame(gameLine(view, events, me, mode, Date.now()), events);
+    if (me) recordGame(lineOf(view, conn, me, mode, challenge), conn.events());
   }, [over, rounds]);
   if (!result) return null;
   const waiting = conn.readyForNext().includes(view.me);
@@ -61,8 +85,19 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 24 }}
       >
-        <h2 id="round-title">{over ? t('gameOver') : t('roundOver', { round: result.round })}</h2>
+        <h2 id="round-title">
+          {over && friend
+            ? friend.from.name
+              ? t('friendTitle', { name: friend.from.name })
+              : t('friendTitleNobody')
+            : over && daily
+              ? t('dailyKicker', { n: daily.number })
+              : over
+                ? t('gameOver')
+                : t('roundOver', { round: result.round })}
+        </h2>
         <p className="headline">{headline}</p>
+        {over && challenge && (daily || friend) ? <ChallengeEnd view={view} conn={conn} challenge={challenge} /> : null}
         <table className="scores">
           <thead>
             <tr>
@@ -127,7 +162,11 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
         </table>
         {over && ending ? ending : null}
         <div className="buttons">
-          {over ? (
+          {over && (daily || friend) ? (
+            <button type="button" className="btn btn-secondary" onClick={onQuit}>
+              {t('actHome')}
+            </button>
+          ) : over ? (
             <>
               {onReplay ? (
                 <button type="button" className="btn btn-primary" onClick={onReplay}>
@@ -136,6 +175,7 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
               ) : ending ? null : (
                 <p className="muted">{t('waitingGameMaster')}</p>
               )}
+              {challenge ? <SoloFriendButton view={view} conn={conn} challenge={challenge} /> : null}
               <button type="button" className="btn btn-secondary" onClick={onQuit}>
                 {t('actHome')}
               </button>
@@ -164,5 +204,32 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
         </div>
       </motion.div>
     </div>
+  );
+}
+
+/** A challenge, once over: a friend's, my result beside theirs; the day's, what it gave and what to share. */
+function ChallengeEnd({ view, conn, challenge }: { view: PlayerView; conn: GameConnection; challenge: GameChallenge }) {
+  const line = lineOf(view, conn, view.me, 'solo', challenge);
+  if (!line) return null;
+  if (challenge.friend) return <FriendCompare c={challenge.friend} mine={line} />;
+  return challenge.daily ? <DailyResult challenge={challenge.daily} result={line} /> : null;
+}
+
+/** «Défier un ami» at the end of a solo game: the same deal, with my result, to a friend. */
+function SoloFriendButton({
+  view,
+  conn,
+  challenge,
+}: {
+  view: PlayerView;
+  conn: GameConnection;
+  challenge: GameChallenge;
+}) {
+  const me = useProfile();
+  const line = lineOf(view, conn, view.me, 'solo', challenge);
+  if (!line) return null;
+  const c = challengeOf(line, challenge.table, { name: me.name || null, avatar: me.avatar });
+  return (
+    <ShareButton text={inviteText(c, line)} className="btn btn-secondary" label="friendChallenge" report="invite" />
   );
 }

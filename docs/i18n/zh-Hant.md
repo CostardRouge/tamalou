@@ -16,6 +16,12 @@ Fix these after every conversion; a grep finds most of them.
 - **Mainland words it left**: 二维码 → **QR Code**, 账号 → **帳號**, 邮箱 → **電子郵件（地址）**, 恢复 → **還原**, 恢复码 → **復原碼**, 生成 → **產生**, 振动 → **震動**, 布局 → **排列**, 跟踪 → **追蹤**, 访问 (a visit) → **造訪** (the GDPR's right of access: **查閱**), 地址 (a web address) → **網址**, IP地址 → **IP位址**, 局域网 → **區域網路**, 数字 (digital) → **數位**, 当前 → **目前**, 自定义 → **自訂**, 标签页 → **分頁**, 响应 → **回應**, 丢失 → **消失**, 应用 → **App**, 水平相当 → **實力相當**, 会话 → **工作階段**, 许可证 → **授權條款**, 投诉 → **提出申訴**, 令牌 → **權杖**, 本地存储 → **本機儲存空間**, 隐私政策 → **隱私權政策**, 报告 (a translation problem) → **回報**, 哪儿 / 一会儿 → **哪裡** / **一下** (Taiwan rarely writes the 兒 suffix).
 - **iOS's own words** in `installIos`: «分享», then «加入主畫面» (the Taiwan iPhone's label, not 添加到主屏幕).
 
+## The daily challenge and the path (2026-11-29)
+
+- As `zh-Hans.md`'s section, converted: 每日對局 · 第{n}期, 挑戰好友, 連續{n}天 / 連續天數, 最高紀錄; the path **闖關**, 第{n}關, 第{n}章, 過關！, 全部通關！; the rewards «虹彩效果», «**雷射**效果» (the deck's words, never 全息).
+- The streak's joker is **補簽卡** (簽 of 簽到; OpenCC wrote 補籤卡); it «每週一重新發放», not 恢復. A friend's score sent back: **回傳** («回傳給{name}», «回傳我的分數»). 自定 → **自訂** («自訂規則»). 併 → **並** («宣布Tamalou並成功»).
+- Looking at a card is **查看** (a step «查看», a goal «用技能查看一張牌»); the buttons «查看分數», «查看關卡», as the file's other «查看規則».
+
 ## Register
 
 - **你**, never 您, as `zh-Hans`.

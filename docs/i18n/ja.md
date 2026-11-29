@@ -34,6 +34,9 @@ Read with `docs/i18n/glossary.md` before translating into Japanese (the `/transl
 - Gestures: «タップ» for a touch, «ドラッグ» for a drag (never «スライド», which reads as a swipe).
 - Ranked: the mode is **«ランク戦»** (its profile «ランク戦のプロフィール»), the level «ランク» («クイーンランク», «1ランクアップ»), the leaderboard «ランキング», calibrating «判定中», the recovery code «復元コード». The bots' easy/medium/hard are their «強さ» («かんたん／ふつう／むずかしい»), never «ランク».
 - «Tamalou» stays in Latin letters, the call is `Tamalou！`, «Tamalouを宣言する», «Tamalou成功／失敗».
+- The daily challenge (2026-11-29): «la Partie du jour» is **«デイリーゲーム»** (not «今日のゲーム»: a friend's link names a past one, «デイリーゲーム第{n}回、{date}»), its number «第{n}回»; «un défi» **«チャレンジ»**, «défier» «挑戦する» («友だちに挑戦», «{name}からの挑戦状»); the home page's band «今日のチャレンジ». «la donne» of a challenge is said as what was dealt, «配られたカード» («全員に同じカードが配られます»), never a noun of its own. «Faire mieux» is «受けて立つ», «Égalité parfaite» «まったくの同点», the margins «{n}点差であなたの勝ち／{name}の勝ち». The share texts (`friendInvite*`) are the one casual register, read in a chat: «Tamalouで勝負しよう！私の結果：{result}。私に勝てる？»
+- The streak: «la série» **«連続記録»**, «d'affilée» «{n}日連続», «record» «最高記録：{n}日»; its joker is «ジョーカー» like the card (the French pun kept), «ジョーカーでカバー» a day it saved.
+- The solo path (glossary): «le Parcours» **«ジャーニー»**, «une étape» **«ステージ»** («ステージ{n}», «ステージクリア！»), «un chapitre» «第{n}章» («章クリア！»), «une étoile» «星» counted with «個» («星{n}個（全{max}個）»); the chapters «基本を学ぶ», «カフェ», «クラブ»; a step's bots «{names}（強さ：かんたん）» (the level's own word, singular and plural alike); a reward «虹色エフェクト», «ホロエフェクト» (`effectIris`, `effectHolo` + «エフェクト» of `deckEffect`); «clear» is «クリア» (a lesson, a step), a star «獲得»; the end's tag «nouvelle» is «NEW», as Japanese games print it.
 
 ## Traps (L3's)
 
@@ -66,6 +69,7 @@ Translated in full; it opens with «正文はフランス語版です». «Menti
 - The buttons' noun phrases and bare verbs (`覚えた`, `OK`, `続ける`, `効果をパス`), and the polite present of the journal.
 - `同じ数字` for «même valeur», `早捨て`, `最後の一巡`, `ランク戦` / `ランク` / `強さ`, `1台をみんなで` for pass-and-play.
 - The line breaks (auto-phrase) on a phone, and the 12 px minimum.
+- «ジャーニー» for the path (a loanword few Japanese games use: «ステージモード» or «ソロモード» may read better), «デイリーゲーム», «受けて立つ», and the casual share texts.
 - The bots' names and the ranked nicknames («辛抱強いツー»?): funny, or merely odd?
 - The home page's title and description for search, and the katakana «タマルー».
 - Reviewed by a native: nothing yet.

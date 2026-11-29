@@ -14,6 +14,30 @@ code, though the game speaks French first. Codenames are French card words, in a
   lessons, the home page with its guided round and quiz (`/ja/`, `/zh-hans/`, `/zh-hant/`), the legal notice, the link
   previews and the installed app's shortcuts, set in your phone's own Japanese or Chinese fonts. A phone set to one
   of them opens the game in it. Tamalou now speaks nine languages.
+- The «Parcours»: a solo journey of fifteen steps in three chapters, against bots that grow stronger — Ada the easy
+  one while you learn, Basile and Cosette at the café, the hard bots of the club. Each step is a short game with its
+  own rules and three stars to win (win the game, make your Tamalou, finish a round under a few points…); the first
+  chapter asks for the gesture each lesson teaches, and its lessons are a star of their own. The map shows your stars
+  and the next step; a step's sheet says who you meet, the goals, the rules and what it gives; the end of a game shows
+  the stars it won. Winning step 10 gives the Iridescent effect, step 15 the Holo one. It sits first on the launch
+  screen, with your days in a row and your stars under your name, and «Mes parties» saves it with your games (and now
+  your lessons too).
+
+- The «Partie du jour»: every day one deal, the same for everyone — the same cards and the same three medium bots, one
+  round of Classique. Its tile sits first on the launch screen; once played it shows your points and place, the
+  strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a short text
+  with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
+  midnight, and «Mes parties» keeps each one with its day.
+- «Défier un ami»: after the day's challenge or any solo game, send a friend a link that deals the very same game,
+  with your name, your avatar and your score. The link opens on who challenges you and their score; once you have
+  played, both results sit side by side («Tu gagnes de 2 points») and «Renvoyer» sends yours back. No account and no
+  server: the link carries everything.
+- The streak of the «Partie du jour»: the days played in a row and your record on the day's tile, this week's seven
+  days, and one joker a week that covers a missed day on its own (it comes back on Monday). From two days on, the
+  shared text adds «🔥 5 jours d'affilée». It is read from «Mes parties», so a saved file brings it back.
+- The home page has a «Défi du jour» band that leads straight to the day's challenge in the game.
+- The anonymous game statistics also count the challenges: whether a game is the day's or a friend's, a result,
+  a challenge or a score shared, and a challenge link opened. The legal notice says so.
 - Tamalou in Italian, Brazilian Portuguese and German: the whole game, the rules and the lessons, the home page
   with its guided round and quiz (`/it/`, `/pt/`, `/de/`), the legal notice, the link previews and the installed app's
   shortcuts. A phone set to one of them opens the game in it, and the French home page offers it. The bots have
@@ -52,6 +76,10 @@ code, though the game speaks French first. Codenames are French card words, in a
 - «Report a translation» in the settings, outside French: an e-mail to the publisher, ready to fill.
 
 ### Changed
+
+- The Iridescent and Holo card effects are now the journey's rewards: «Tes cartes» shows them locked, with the step
+  that gives them. A phone that already used one keeps it. The streak counts a day as soon as you finished the day's
+  challenge or a step of the journey, and the launch screen's other modes sit in a grid, the solo one tall on the left.
 
 - The admin page's sign-in and sign-out pages now carry « Se connecter avec Sésame », the button every app of the
   house shows, and say what went wrong in plainer words when the sign-in through Sésame fails.

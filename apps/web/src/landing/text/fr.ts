@@ -118,6 +118,13 @@ const fr = {
     'Regarder une carte, échanger à l’aveugle, la défausse rapide, le bon moment pour annoncer : chaque leçon montre un geste, contre Malo. Une erreur est pardonnée.',
   lessonsGo: 'Commencer la première leçon',
 
+  // The day's challenge (ADR-0031): the band leads to the game's tile (`#jour`).
+  dailyKicker: 'Le défi du jour',
+  dailyTitle: 'Une donne, la même pour tout le monde',
+  dailyText:
+    'Chaque jour à minuit, une manche contre trois bots, la même pour tous. Partage ton score et tes coups, jamais tes cartes, défie un ami sur la même donne et tiens ta série.',
+  dailyPlay: 'Relever le défi',
+
   modesTitle: 'Ensuite, joue pour de vrai',
   modesSub:
     'Des manches qui s’enchaînent jusqu’à 100 points, contre des bots ou des humains, ou les deux à la même table.',

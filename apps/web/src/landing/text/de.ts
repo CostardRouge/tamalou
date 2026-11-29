@@ -117,6 +117,12 @@ const de: LandingText = {
     'Eine Karte ansehen, blind tauschen, schnelles Ablegen, der richtige Moment zum Rufen: Jede Lektion zeigt eine Geste, gegen Malo. Ein Fehler wird verziehen.',
   lessonsGo: 'Mit der ersten Lektion beginnen',
 
+  dailyKicker: 'Herausforderung des Tages',
+  dailyTitle: 'Eine Kartenverteilung, für alle dieselbe',
+  dailyText:
+    'Jeden Tag um Mitternacht eine Runde gegen drei Bots, für alle dieselbe. Teile dein Ergebnis und deine Züge, nie deine Karten, fordere einen Freund mit derselben Kartenverteilung heraus und halte deine Serie.',
+  dailyPlay: 'Herausforderung annehmen',
+
   modesTitle: 'Dann spiel richtig',
   modesSub: 'Runde um Runde bis 100 Punkte, gegen Bots oder Menschen, oder beides am selben Tisch.',
   modes: [

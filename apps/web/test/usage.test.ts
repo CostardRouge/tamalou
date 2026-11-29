@@ -133,3 +133,19 @@ describe('usage reports from the browser', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('the challenges’ reports', () => {
+  it('tells a game of the day’s challenge, and a challenge shared', async () => {
+    setUsageAvailable(true);
+    startGame({ ...game, challenge: 'daily' }, true);
+    reportUsage({ kind: 'challengeShared', what: 'invite' });
+    reportUsage({ kind: 'challengeOpened', played: false });
+    await flush();
+    expect(sent.map((r) => (r as { event: unknown }).event)).toMatchObject([
+      { kind: 'gameStarted', challenge: 'daily' },
+      { kind: 'challengeShared', what: 'invite' },
+      { kind: 'challengeOpened', played: false },
+    ]);
+    for (const r of sent) expect(parseUsageReport(r)).not.toBeNull();
+  });
+});

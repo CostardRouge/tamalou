@@ -108,6 +108,11 @@ const zhHant: LandingText = {
   lessonsTitle: '八節小課，在真正的牌桌上',
   lessonsSub: '查看一張牌、盲換、快速棄牌、宣布的好時機：每節課和Malo一起練一個動作。出錯也沒關係。',
   lessonsGo: '開始第一課',
+  dailyKicker: '每日挑戰',
+  dailyTitle: '同一手牌，人人都一樣',
+  dailyText:
+    '每天午夜更新一局，對手是三個機器人，所有人都一樣。分享你的分數和出牌步驟，絕不會分享你的牌；在同樣的發牌上挑戰好友，保持你的連續紀錄。',
+  dailyPlay: '接受挑戰',
 
   modesTitle: '接下來，來真的',
   modesSub: '一局接一局，打到100分為止，對手可以是機器人或真人，也可以同桌混搭。',

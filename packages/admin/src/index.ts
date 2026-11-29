@@ -8,6 +8,7 @@ export {
   type LadderSummary,
   messagePage,
   PERIODS,
+  SESAME_FAILURES,
   sesameButton,
 } from './page.ts';
 export {

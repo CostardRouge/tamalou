@@ -115,6 +115,13 @@ const ja: LandingText = {
     'カードを見る、ブラインド交換、早捨て、宣言のタイミング：どのレッスンもMaloを相手に一つの動きを教えます。ミスしても大丈夫です。',
   lessonsGo: '最初のレッスンをはじめる',
 
+  // The day's challenge (ADR-0031): the band leads to the game's tile (`#jour`).
+  dailyKicker: '今日のチャレンジ',
+  dailyTitle: '配られるカードは、全員同じ',
+  dailyText:
+    '毎日0時に、ボット3体との1ラウンドが用意されます。全員が同じゲームです。スコアと手を共有して（カードは共有しません）、同じカードで友だちに挑戦し、連続記録をのばしましょう。',
+  dailyPlay: 'チャレンジする',
+
   modesTitle: '次は、本番で遊ぼう',
   modesSub: '100点になるまで続くラウンドを、ボットと、人と、または両方が同じテーブルで。',
   modes: [
