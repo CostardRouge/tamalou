@@ -166,6 +166,405 @@ button {
   stroke-linejoin: round;
 }
 
+/* The day's challenge (challenge/Daily.tsx, the owner's pick C on the 2026-11-27 canvas): a tile above the last game,
+   outlined in the accent while it waits, in green once played; the strip of moves (pick B) as coloured squares. */
+.daily-tile {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--a);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.daily-tile.done {
+  border-color: var(--good);
+}
+
+.daily-kicker {
+  margin: 0;
+  color: var(--a);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.daily-tile.done .daily-kicker {
+  color: var(--good-ink);
+}
+
+.daily-tile h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+
+.daily-tile h2::first-letter {
+  text-transform: uppercase;
+}
+
+.daily-text,
+.daily-next {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.daily-next {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.daily-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--a);
+  color: var(--on-accent);
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.daily-play svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.daily-score {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.daily-tile .daily-score {
+  font-size: 1.45rem;
+}
+
+/* The result line wraps between its parts, never inside «Tamalou» (German's hyphenation cut «Tama-lou!», 2026-11-29). */
+:lang(de) .daily-tile h2.daily-score {
+  hyphens: manual;
+}
+
+.strip-block {
+  display: grid;
+  gap: 8px;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip li,
+.strip-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.strip-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.strip-kept {
+  background: var(--a);
+}
+.strip-thrown {
+  background: var(--field);
+}
+.strip-power {
+  background: var(--seat-3);
+}
+.strip-quick {
+  background: var(--seat-4);
+}
+.strip-penalty {
+  background: var(--bad);
+}
+.strip-call {
+  /* The Tamalou badge's colour: a call, made or not (the result line says which), never green for a failure. */
+  background: var(--b);
+}
+
+.strip-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.strip-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.daily-result {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.daily-preview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.daily-note {
+  margin: -4px 0 0;
+  font-size: 0.8rem;
+}
+
+.daily-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.daily-buttons .daily-play {
+  padding: 0 10px;
+  font-size: 1rem;
+}
+
+.daily-play.daily-secondary {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* «Défie un ami» (challenge/Friend.tsx, the owner's pick A): who challenges me and their score, then both results. */
+.friend-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.friend-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.friend-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.friend-head p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+
+.friend-head p::first-letter {
+  text-transform: uppercase;
+}
+
+.friend-score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.friend-score b {
+  font-family: var(--f-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.friend-score small {
+  grid-column: 1 / -1;
+}
+
+.friend-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.friend-compare {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.friend-sides {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.friend-side {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.friend-side b {
+  font-family: var(--f-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.friend-side span {
+  max-width: 9em;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-side.best b {
+  color: var(--good-ink);
+}
+
+.friend-verdict {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.friend-verdict.win {
+  color: var(--good-ink);
+}
+
+.friend-mine {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* The streak (the owner's pick B): the days in a row, this week's seven days and the joker. */
+.streak {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.streak-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.streak-count svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.streak-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.streak-week li {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.streak-week i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  box-sizing: border-box;
+  color: var(--b-ink);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.streak-played i {
+  border-color: var(--a);
+  background: var(--a);
+}
+
+.streak-joker i {
+  border-style: dashed;
+  border-color: var(--b);
+  background: var(--surface);
+}
+
+.streak-missed i {
+  border-color: transparent;
+  background: var(--surface-2);
+}
+
+.streak-open i {
+  border-color: var(--a);
+}
+
+.streak-open span:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.streak-jokerline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.streak-jokerline b {
+  color: var(--b-ink);
+}
+
+.streak-jokerline.used b {
+  color: var(--muted);
+}
+
 /* The last game: one big card, ready to play again in one touch. */
 .last-game {
   position: relative;
@@ -764,6 +1163,8 @@ button {
 .preset-cards label {
   flex: none;
   display: grid;
+  /* The card keeps its width in a longer language: its words wrap inside it. */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 2px;
   width: 184px;
@@ -806,8 +1207,20 @@ button {
   color: var(--muted);
 }
 
+/* The label is a short word: the value wraps beside it, never the label (German hyphenated «Ende» into «End-e»). */
+.preset-facts li > span:first-child {
+  flex: none;
+  hyphens: manual;
+  overflow-wrap: normal;
+}
+
 .preset-facts strong {
   text-align: right;
+}
+
+.preset-facts li > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .preset-facts .changed strong {
@@ -939,7 +1352,10 @@ html:has(.game) body {
   z-index: 45;
   display: flex;
   flex-direction: column;
-  width: 236px;
+  /* Wider for a longer language, never past the screen's edge (the button sits 12px from it). */
+  width: max-content;
+  min-width: 236px;
+  max-width: calc(100vw - 24px);
   padding: 6px;
   border-radius: 18px;
   background: var(--surface);
@@ -978,6 +1394,10 @@ html:has(.game) body {
   margin-left: auto;
   color: var(--muted);
   font-weight: 500;
+}
+
+.bar-pop .bar-icon {
+  flex: none;
 }
 
 .bar-pop hr {
@@ -1494,9 +1914,11 @@ html:has(.game) body {
 
 .ibtn {
   flex: none;
-  width: 56px;
+  /* As wide as its caption needs in a longer language, up to half as wide again; the main button gives way. */
+  min-width: 56px;
+  max-width: 84px;
   height: 56px;
-  padding: 0;
+  padding: 0 4px;
   display: grid;
   place-items: center;
   align-content: center;
@@ -1523,9 +1945,13 @@ html:has(.game) body {
 }
 
 .ibtn small {
+  max-width: 100%;
+  overflow: hidden;
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .ibtn-call {
@@ -2107,6 +2533,12 @@ html:has(.overlay) body {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
+}
+
+/* A hand of four stays on one line in the scores, whatever the language's column titles: the table narrows the names
+   instead (Italian's «Manche» and «Totale» wrapped it on a phone, 2026-11-29). Penalty cards may still wrap it. */
+.scores .hand-row:not(:has(> :nth-child(5))) {
+  flex-wrap: nowrap;
 }
 
 /* A phone, or any short screen: tighter controls (still 44px targets) leave the room to the cards. */
@@ -3601,6 +4033,29 @@ html:has(.overlay) body {
 .install {
   display: grid;
   gap: 6px;
+}
+
+/* The languages, each named in itself (ADR-0028): as many columns as fit, two on a phone. */
+.segmented.lang-list {
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+}
+
+.segmented.lang-list label {
+  padding: 6px 8px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.settings .report {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 0;
+}
+
+.settings .report a {
+  justify-self: start;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* A new version waits (ADR-0020): one line, the words then Reload and Later; it wraps on a narrow phone. */
@@ -5157,6 +5612,277 @@ html:has(.overlay) body {
   gap: 8px;
 }
 
+/* «Classé» (ranked/RankedScreen.tsx, the owner's pick C on the 2026-11-27 canvas): the ranked profile, step R0. */
+.mode-ranked .mode-icon {
+  --tone: var(--b-ink);
+}
+
+.ranked {
+  display: grid;
+  gap: 14px;
+}
+
+.ranked-hero,
+.ranked-me,
+.ranked-level {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ranked-words {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ranked-hero b,
+.ranked-level b {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+
+.ranked-hero small {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.ranked-me {
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.ranked-me .link {
+  margin-left: 0;
+  min-height: 36px;
+}
+
+.ranked .btn:disabled {
+  opacity: 0.45;
+}
+
+.ranked-name {
+  font-family: var(--f-display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.ranked-level {
+  padding: 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+}
+
+.ranked-bar {
+  display: block;
+  justify-self: stretch;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.ranked-bar i {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: var(--r-pill);
+  background: var(--a);
+}
+
+.ranked-points {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.92rem;
+}
+
+.ranked-code {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.ranked-code.fresh {
+  background: color-mix(in srgb, #e0a500 16%, var(--surface));
+}
+
+.ranked-code h3,
+.ranked-code p {
+  margin: 0;
+}
+
+.ranked-code p {
+  font-size: 0.9rem;
+}
+
+.ranked-code-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.ranked-code-actions,
+.ranked-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ranked-code-actions .btn,
+.ranked-file .btn {
+  flex: 1 1 8em;
+}
+
+.ranked-code small {
+  font-size: 0.8rem;
+}
+
+.ranked-restore {
+  display: grid;
+  gap: 10px;
+}
+
+.ranked-code-input {
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.btn.danger {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.btn-primary.danger {
+  background: var(--bad);
+  color: var(--on-accent);
+}
+
+.ranked-ask {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--bad);
+}
+
+.ranked-ask p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ranked-legal {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.ranked-play-hint {
+  margin: -6px 0 0;
+  font-size: 0.82rem;
+}
+
+/* The leaderboard (ranked/Leaderboard.tsx, the owner's pick B): my place, then my neighbours. */
+.board {
+  display: grid;
+  gap: 8px;
+}
+
+.board h3,
+.board-where {
+  margin: 0;
+}
+
+.board h3 {
+  font-size: 0.95rem;
+}
+
+.board-rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-rows li {
+  display: grid;
+  grid-template-columns: 2.2em auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
+
+.board-rows li.me {
+  background: color-mix(in srgb, var(--b) 16%, var(--surface));
+  font-weight: 700;
+}
+
+.board-pos {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.board-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-name small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.board-level {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* A ranked game's end, in the end-of-game panel (ranked/RankedResult.tsx). */
+.ranked-result {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 4px;
+  text-align: left;
+}
+
+.ranked-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.ranked-result-head b {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+
+.ranked-result-head .up {
+  color: var(--good-ink);
+  font-weight: 700;
+}
+
+.ranked-result-head .down {
+  color: var(--bad);
+  font-weight: 700;
+}
+
 /* «Tes cartes» (cards/DeckPicker.tsx): the cards drawn as the player picks, then colour, pattern, mark and effect. */
 .deck-picker {
   gap: 10px;
@@ -5233,6 +5959,14 @@ html:has(.overlay) body {
   --w: 30px;
 }
 
+.deck-patterns span {
+  max-width: 100%;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
 .deck-mark {
   display: grid;
   gap: 6px;
@@ -5253,4 +5987,256 @@ html:has(.overlay) body {
 
 .deck-reset {
   justify-self: start;
+}
+
+/* The lessons (lessons/, the owner's picks on the 2026-11-29 canvas): «Apprendre» on the launch screen and its list (I),
+   the game's own table in a spotlight with the guide's bubble (E), and the end card (K). The spotlight and the bubble
+   let every touch through to the table: a move the lesson does not want is refused by the lesson, kindly (E1). */
+.mode-learn .mode-icon {
+  --tone: var(--good-ink);
+}
+
+.lessons-offer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: center;
+  padding: 14px;
+  border: 2px solid var(--good);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.lessons-offer .mode-icon {
+  --tone: var(--good-ink);
+}
+
+.lessons-offer-words h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+}
+
+.lessons-offer-words p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.lessons-offer-acts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lessons {
+  display: grid;
+  gap: 12px;
+}
+
+.lessons-intro,
+.lessons-all {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.lessons-go {
+  width: 100%;
+}
+
+.lessons-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+
+.lesson-row.next {
+  border-color: var(--a);
+  box-shadow: inset 0 0 0 1px var(--a);
+}
+
+.lesson-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.lesson-row.done .lesson-n {
+  background: color-mix(in srgb, var(--good) 18%, transparent);
+  color: var(--good-ink);
+}
+
+.lesson-words {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lesson-words b {
+  font-family: var(--f-display);
+}
+
+.lesson-words small {
+  color: var(--muted);
+}
+
+.lesson-tick {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--good-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lesson-spot {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  pointer-events: none;
+}
+
+.lesson-dim {
+  fill: rgb(8 10 16 / 0.5);
+}
+
+.lesson-ring {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-ring {
+    animation: lesson-ring 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes lesson-ring {
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+
+.lesson-bubble {
+  position: fixed;
+  left: 50%;
+  z-index: 37;
+  width: min(560px, calc(100vw - 24px));
+  translate: -50% 0;
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 2px solid var(--good);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.lesson-bubble p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.lesson-kicker {
+  color: var(--good-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lesson-wrong {
+  color: var(--b-ink);
+  font-weight: 600;
+}
+
+.overlay.lesson-end {
+  z-index: 70;
+  place-items: center;
+}
+
+.lesson-fiche {
+  display: grid;
+  gap: 12px;
+  width: min(460px, 100%);
+}
+
+.lesson-done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--good-ink);
+  font-weight: 700;
+}
+
+.lesson-done svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lesson-fiche h2 {
+  margin: 0;
+  font-family: var(--f-display);
+}
+
+.lesson-rule {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.lesson-rule .card {
+  --w: 64px;
+}
+
+.lesson-rule p,
+.lesson-tip,
+.lesson-last {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.lesson-tip {
+  color: var(--muted);
+}
+
+.lesson-acts {
+  display: grid;
+  gap: 8px;
 }

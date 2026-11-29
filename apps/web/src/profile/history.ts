@@ -1,4 +1,4 @@
-import type { GameEvent, PlayerId, PlayerView } from '@tamalou/shared';
+import { dayNumber, type GameEvent, type PlayerId, type PlayerView, readStripCode } from '@tamalou/shared';
 import { useSyncExternalStore } from 'react';
 
 // The games played on this device (the owner's pick HistoA on the 2026-11-24 canvas, ADR-0025): one line per game
@@ -28,6 +28,11 @@ export interface PlayedGame {
   /** Tamalou called, and called without failing. */
   called: number;
   made: number;
+  /** The «Partie du jour» this game was (its device's date, YYYY-MM-DD), and my moves (challenge.ts `stripCode`). */
+  daily?: string;
+  strip?: string;
+  /** The table it was dealt from (challenge.ts `tableId`), when a friend can be sent the same deal. */
+  table?: string;
 }
 
 const MODES: readonly PlayedMode[] = ['solo', 'pass', 'online'];
@@ -43,6 +48,9 @@ function readGame(raw: unknown): PlayedGame | null {
   if (!int(g.total, -10_000, 100_000) || !int(g.called, 0, 10_000) || !int(g.made, 0, 10_000)) return null;
   if (typeof g.won !== 'boolean' || !Array.isArray(g.others)) return null;
   const others = g.others.filter((n): n is string => typeof n === 'string').map((n) => n.slice(0, 20));
+  const daily = typeof g.daily === 'string' && dayNumber(g.daily) !== null ? g.daily : undefined;
+  const strip = readStripCode(g.strip) ? (g.strip as string) : undefined;
+  const table = typeof g.table === 'string' && /^[0-9a-z]{1,8}\.[0-9a-z]{1,8}$/.test(g.table) ? g.table : undefined;
   return {
     at: g.at,
     mode: g.mode as PlayedMode,
@@ -54,6 +62,9 @@ function readGame(raw: unknown): PlayedGame | null {
     won: g.won,
     called: g.called,
     made: Math.min(g.made, g.called),
+    ...(daily ? { daily } : {}),
+    ...(strip !== undefined ? { strip } : {}),
+    ...(table ? { table } : {}),
   };
 }
 
@@ -166,6 +177,16 @@ export function recordGame(line: PlayedGame | null, events: readonly GameEvent[]
   store([line, ...playedGames()]);
 }
 
+/** The day's challenge as this device first finished it, if it did: later games of the same deal do not count. */
+export function dailyResult(list: readonly PlayedGame[], day: string): PlayedGame | null {
+  return list.filter((g) => g.daily === day).at(-1) ?? null;
+}
+
+/** My first finished game on a table (a friend's challenge, or the one I sent): the result that counts against theirs. */
+export function resultOn(list: readonly PlayedGame[], table: string): PlayedGame | null {
+  return list.filter((g) => g.table === table).at(-1) ?? null;
+}
+
 export interface HistorySummary {
   games: number;
   won: number;
@@ -182,9 +203,9 @@ export function summarize(list: readonly PlayedGame[]): HistorySummary {
   };
 }
 
-/** The file «Sauvegarder» writes. */
-export function historyFile(list: readonly PlayedGame[]): string {
-  return JSON.stringify({ format: FILE_FORMAT, version: 1, games: list });
+/** The file «Sauvegarder» writes; with the ranked profile's secret when this device has one (ADR-0029). */
+export function historyFile(list: readonly PlayedGame[], ranked: string | null = null): string {
+  return JSON.stringify({ format: FILE_FORMAT, version: 1, games: list, ...(ranked ? { ranked } : {}) });
 }
 
 /** Adds a saved file's games to these; the number added, or null when the file is not a saved history. */

@@ -21,6 +21,7 @@ import {
 } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { DeckPicker } from '../cards/DeckPicker.tsx';
+import type { GameChallenge } from '../challenge/daily.ts';
 import type { GameConnection } from '../connection/types.ts';
 import { getSettings, updateSettings, useSettings } from '../feedback/settings.ts';
 import { useFeedback } from '../feedback/useFeedback.ts';
@@ -72,9 +73,15 @@ interface Props {
   onReplay?: () => void;
   /** Online: shown above the table (a lost connection, a refused move). */
   banner?: ReactNode;
+  /** What the replay button says, when not «Rejouer». */
+  replayLabel?: string;
+  /** Shown in the end-of-game panel (a ranked game's level). */
+  ending?: ReactNode;
+  /** The table this game was dealt from, when a friend can be sent it (challenge/daily.ts). */
+  challenge?: GameChallenge;
 }
 
-export function GameScreen({ conn, onQuit, onReplay, banner }: Props) {
+export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending, challenge }: Props) {
   const view = useConnection(conn);
   const rules = conn.rules;
   const events = conn.events();
@@ -630,7 +637,7 @@ export function GameScreen({ conn, onQuit, onReplay, banner }: Props) {
               <span className="mono seat-total">{p.total}</span>
             </div>
             <Presence state={conn.presence?.(p.id) ?? null} />
-            {view.caller === p.id ? <span className="badge">Tamalou</span> : null}
+            {view.caller === p.id ? <span className="badge">{t('badgeCaller')}</span> : null}
             {seat(p, 'sm')}
           </div>
         ))}
@@ -733,7 +740,7 @@ export function GameScreen({ conn, onQuit, onReplay, banner }: Props) {
               <Avatar avatar={faceOf(me.id)} size="xs" />
               <span className="seat-name">{me.name}</span>
             </span>
-            {view.caller === view.me ? <span className="badge">Tamalou</span> : null}
+            {view.caller === view.me ? <span className="badge">{t('badgeCaller')}</span> : null}
             <span className="mono seat-total">{plural('points', me.total)}</span>
           </div>
           {seat(me, 'lg')}
@@ -931,7 +938,17 @@ export function GameScreen({ conn, onQuit, onReplay, banner }: Props) {
       ) : null}
 
       {view.phase === 'roundOver' || view.phase === 'gameOver' ? (
-        <RoundOver view={view} conn={conn} nameOf={nameOf} onQuit={onQuit} onLeave={quit} onReplay={onReplay} />
+        <RoundOver
+          view={view}
+          conn={conn}
+          nameOf={nameOf}
+          onQuit={onQuit}
+          onLeave={quit}
+          onReplay={onReplay}
+          replayLabel={replayLabel}
+          ending={ending}
+          challenge={challenge}
+        />
       ) : null}
     </div>
   );

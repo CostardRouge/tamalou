@@ -1,0 +1,16 @@
+{
+  "name": "@tamalou/ranking",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  },
+  "dependencies": {
+    "@tamalou/bots": "workspace:*",
+    "@tamalou/shared": "workspace:*",
+    "openskill": "^5.0.1",
+    "zod": "^4.6.7"
+  }
+}

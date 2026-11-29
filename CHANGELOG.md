@@ -10,6 +10,47 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Added
 
+- The «Partie du jour»: every day one deal, the same for everyone — the same cards and the same three medium bots, one
+  round of Classique. Its tile sits first on the launch screen; once played it shows your points and place, the
+  strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a short text
+  with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
+  midnight, and «Mes parties» keeps each one with its day.
+- «Défier un ami»: after the day's challenge or any solo game, send a friend a link that deals the very same game,
+  with your name, your avatar and your score. The link opens on who challenges you and their score; once you have
+  played, both results sit side by side («Tu gagnes de 2 points») and «Renvoyer» sends yours back. No account and no
+  server: the link carries everything.
+- The streak of the «Partie du jour»: the days played in a row and your record on the day's tile, this week's seven
+  days, and one joker a week that covers a missed day on its own (it comes back on Monday). From two days on, the
+  shared text adds «🔥 5 jours d'affilée». It is read from «Mes parties», so a saved file brings it back.
+- The home page has a «Défi du jour» band that leads straight to the day's challenge in the game.
+- The anonymous game statistics also count the challenges: whether a game is the day's or a friend's, a result,
+  a challenge or a score shared, and a challenge link opened. The legal notice says so.
+- Tamalou in Italian, Brazilian Portuguese and German: the whole game, the rules and the lessons, the home page
+  with its guided round and quiz (`/it/`, `/pt/`, `/de/`), the legal notice, the link previews and the installed app's
+  shortcuts. A phone set to one of them opens the game in it, and the French home page offers it. The bots have
+  local names (Amilcare, Agenor, Detlef…), and ranked players' names read in each language.
+- Tamalou in Spanish: the whole game, its rules, the home page with its guided first round and quiz (`/es/`), the
+  legal notice, the link preview and the installed app's shortcuts. A phone set to Spanish opens the game in
+  Spanish, and the French home page offers «También en español». The bots have Spanish names (Anacleto,
+  Filomena…), and the names drawn for ranked players read in Spanish too.
+- «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
+  one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
+  discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right
+  time to call Tamalou. A light shows what to touch, a wrong move is forgiven with the real rule, and each lesson
+  ends on a card to keep in mind. «Continuer» picks up where you stopped; a new player is offered them once. The
+  lessons passed are kept on the device; the legal notice says so.
+- The home page leads to the lessons: «Les leçons», after the hand quiz, opens any of them straight on the game's
+  table, and the first round ends with «Apprendre les pouvoirs».
+- A leaderboard on the «Classé» screen: your place among the ranked players and your two neighbours, and «Voir
+  autour de moi» for the five on each side, each under the name drawn for them, with their avatar and level.
+- «Contre les bots» on the «Classé» screen: ranked games against three bots chosen at your level, played by the
+  server, with fixed rules (Classique, 5 rounds, 30 s a turn). The end of the game shows your place and your level,
+  a card from the Deux to the As (after ten games of calibration), and offers another ranked game. Leaving a ranked
+  game counts it as lost.
+- «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
+  name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
+  back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and
+  «Supprimer mon profil» erases it. Ranked games against bots come next; the legal notice says what is kept.
 - «Reconnaître cet appareil» in the settings: the game statistics may carry a number your device drew at random,
   so the publisher sees how many devices come back to play. It says nothing about you, is renewed every 13 months,
   and switching it off erases it. The legal notice says so.
@@ -17,11 +58,17 @@ code, though the game speaks French first. Codenames are French card words, in a
   before. It is in «Tamalou» when you customise the rules.
 - A rule for a player left with no card: by default they now call Tamalou and the others play their last turn; the
   round can also end at once, or nothing happen, as before.
+- The game opens in your phone's or computer's language the first time, French, English, Spanish, Italian, Portuguese or
+  German for now (French when it speaks none of them); a language you pick by hand is always kept first.
+- «Report a translation» in the settings, outside French: an e-mail to the publisher, ready to fill.
 
 ### Changed
 
-- The home page's language link is now a small pill with a globe and the language's own name («English»,
-  «Français») instead of «EN» / «FR».
+- The admin page's sign-in and sign-out pages now carry « Se connecter avec Sésame », the button every app of the
+  house shows, and say what went wrong in plainer words when the sign-in through Sésame fails.
+- The home page's language link is now a small pill with a globe and the page's language in its own name
+  («Français», «English»), which opens the list of languages, each written in itself; the settings show the same
+  list. A home page in another language than yours offers its version in yours, in one line under its header.
 - A hand closes up on the cards it still holds: the dashed places of thrown cards no longer show, nor lie over the
   cards left, and a player down to one card shows one card.
 - Easy bots no longer call Tamalou on their first turns: they wait until they have played three, so a round leaves
@@ -39,6 +86,9 @@ code, though the game speaks French first. Codenames are French card words, in a
   discard. Games on one shared device keep it, to say who claims.
 
 ### Fixed
+
+- A game with a turn timer could stop for good when a player's time ran out at a moment their stand-in would have
+  claimed a quick discard: the stand-in now plays the turn.
 
 - On a phone, the other players' seats no longer change size or jump to another row as they play: each keeps its
   place, and a long name gives way instead.

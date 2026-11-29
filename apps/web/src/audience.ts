@@ -186,7 +186,7 @@ export function trackView(path: string): void {
 /** The page's own view, for the static pages (home, legal). */
 export const trackPage = (): void => trackView(pagePath());
 
-/** An event on the current view, with anonymous facts only (the legal notice lists them, src/legal/text.ts). */
+/** An event on the current view, with anonymous facts only (the legal notice lists them, src/legal/text/<code>.ts). */
 export function trackEvent(name: string, data?: EventData): void {
   const url = last ?? pagePath();
   const title = pageTitle;

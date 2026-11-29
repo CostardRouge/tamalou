@@ -67,6 +67,7 @@ export function ActionBar({ acts, hint }: { acts: Act[]; hint?: string | null })
             key={a.key}
             type="button"
             className={`btn btn-${a.tone ?? 'secondary'}${i === mainIndex ? ' bar-main' : ''}`}
+            data-act={a.key}
             onClick={a.onClick}
           >
             {a.label}
@@ -78,6 +79,7 @@ export function ActionBar({ acts, hint }: { acts: Act[]; hint?: string | null })
             className={`ibtn ibtn-${a.tone ?? 'secondary'}${a.on ? ' ibtn-on' : ''}`}
             aria-label={a.label}
             aria-pressed={a.on === undefined ? undefined : a.on}
+            data-act={a.key}
             onClick={a.onClick}
           >
             <Icon name={a.icon} />

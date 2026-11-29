@@ -3,9 +3,11 @@ import {
   cookie,
   dayPage,
   gamePage,
+  type LadderSummary,
   messagePage,
   PERIODS,
   readSession,
+  SESAME_FAILURES,
   SESSION_SECONDS,
   sessionFor,
   sign,
@@ -31,6 +33,8 @@ import { version } from '../../../package.json';
 //   GET  /admin/           → the statistics, or off to sign in
 //   GET  /admin/?day=…     → one day and its games (a Paris day, YYYY-MM-DD)
 //   GET  /admin/?game=…    → one game
+//   GET  /admin/ladder.json → the ranked ladder's export, to keep out of Cloudflare (ADR-0029)
+//   POST /admin/ladder/import → an export read back: only the players the ladder lacks are added
 //   GET  /admin/login      → to Sésame
 //   GET  /admin/callback   → back from Sésame
 //   POST /admin/logout     → the cookie cleared
@@ -51,6 +55,18 @@ export interface UsageStore {
   rows(since: string): Promise<UsageRow[]>;
 }
 
+/** The ranked ladder (packages/ranking, the Worker's LadderObject). */
+export interface LadderStore {
+  summary(): Promise<LadderSummary>;
+  /** The export, as JSON text. */
+  exportFile(): Promise<string>;
+  /** An export's JSON text read back: the players added, or null when it is not one. */
+  importFile(text: string): Promise<number | null>;
+}
+
+/** The largest export read back: about 300 bytes a player. */
+const MAX_IMPORT = 20 * 1024 * 1024;
+
 const SESSION = '__Host-tamalou_admin';
 const LOGIN = '__Host-tamalou_login';
 const LOGIN_SECONDS = 600;
@@ -59,7 +75,7 @@ const HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'no-store',
   'content-security-policy':
-    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   'referrer-policy': 'no-referrer',
   'x-content-type-options': 'nosniff',
   'x-robots-tag': 'noindex, nofollow',
@@ -110,8 +126,13 @@ async function server(issuer: URL): Promise<oauth.AuthorizationServer> {
   return as;
 }
 
-/** Answers every /admin request; `store` reads the usage events. */
-export async function admin(request: Request, env: AdminEnv, store: UsageStore): Promise<Response> {
+/** Answers every /admin request; `store` reads the usage events, `ladder` holds the ranked players. */
+export async function admin(
+  request: Request,
+  env: AdminEnv,
+  store: UsageStore,
+  ladder: LadderStore,
+): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname;
   if (path === '/admin') return redirect('/admin/');
@@ -153,10 +174,7 @@ export async function admin(request: Request, env: AdminEnv, store: UsageStore):
         exp?: number;
       } | null;
       if (!saved?.verifier || !saved.state || !saved.nonce || !saved.exp || saved.exp * 1000 <= now) {
-        return html(
-          400,
-          messagePage('Connexion expirée', 'Recommence la connexion.', { href: 'login', label: 'Se connecter' }),
-        );
+        return html(400, messagePage('Connexion expirée', SESAME_FAILURES.expired, { sesame: 'login' }));
       }
       const as = await server(cfg.issuer);
       const params = oauth.validateAuthResponse(as, cfg.client, url, saved.state);
@@ -186,12 +204,47 @@ export async function admin(request: Request, env: AdminEnv, store: UsageStore):
     if (path === '/admin/logout' && request.method === 'POST') {
       return html(
         200,
-        messagePage('Déconnecté', 'La session d’administration est fermée.', {
-          href: '/admin/',
-          label: 'Se reconnecter',
-        }),
+        messagePage('Déconnecté', 'La session d’administration est fermée.', { sesame: '/admin/login' }),
         { 'set-cookie': setCookie(SESSION, '', 0) },
       );
+    }
+    if (path === '/admin/ladder.json' || path === '/admin/ladder/import') {
+      const session = await readSession(cookie(request.headers.get('cookie'), SESSION) ?? '', cfg.secret, now);
+      if (!session) return redirect('/admin/login');
+      if (path === '/admin/ladder.json' && request.method === 'GET') {
+        const day = new Date(now).toISOString().slice(0, 10);
+        return new Response(await ladder.exportFile(), {
+          headers: {
+            'content-type': 'application/json; charset=utf-8',
+            'content-disposition': `attachment; filename="tamalou-classement-${day}.json"`,
+            'cache-control': 'no-store',
+            'x-content-type-options': 'nosniff',
+          },
+        });
+      }
+      if (path === '/admin/ladder/import' && request.method === 'POST') {
+        // A form of this page only: the cookie is SameSite=Lax already, the origin says so twice.
+        if (request.headers.get('origin') !== url.origin)
+          return html(403, messagePage('Refusé', 'Ce formulaire vient d’ailleurs.'));
+        const back = { href: '/admin/', label: 'Statistiques' };
+        const form = await request.formData();
+        const file = form.get('file');
+        let added: number | null = null;
+        if (file && typeof file !== 'string' && file.size <= MAX_IMPORT)
+          added = await ladder.importFile(await file.text());
+        return added === null
+          ? html(400, messagePage('Export illisible', 'Ce fichier n’est pas un export du classement de Tamalou.', back))
+          : html(
+              200,
+              messagePage(
+                'Export relu',
+                added === 0
+                  ? 'Le classement avait déjà tous ces joueurs : rien n’a changé.'
+                  : `${added} ${added > 1 ? 'joueurs ajoutés' : 'joueur ajouté'} au classement.`,
+                back,
+              ),
+            );
+      }
     }
     if (path === '/admin/' && request.method === 'GET') {
       const session = await readSession(cookie(request.headers.get('cookie'), SESSION) ?? '', cfg.secret, now);
@@ -240,7 +293,17 @@ export async function admin(request: Request, env: AdminEnv, store: UsageStore):
       const asked = Number(url.searchParams.get('days'));
       const days = (PERIODS as readonly number[]).includes(asked) ? asked : 30;
       const rows = await store.rows(usageCutoff(today, days));
-      return html(200, adminPage({ summary: summarizeUsage(rows, today, days), days, who: session.name, version }));
+      return html(
+        200,
+        adminPage({
+          summary: summarizeUsage(rows, today, days),
+          days,
+          who: session.name,
+          version,
+          ladder: await ladder.summary(),
+          now,
+        }),
+      );
     }
     return html(
       404,
@@ -252,12 +315,6 @@ export async function admin(request: Request, env: AdminEnv, store: UsageStore):
   } catch (error) {
     // A refused code, a provider that is down, a forged state: nothing is said about which.
     console.error('admin', error);
-    return html(
-      502,
-      messagePage('La connexion a échoué', 'Sésame n’a pas pu confirmer qui tu es.', {
-        href: 'login',
-        label: 'Réessayer',
-      }),
-    );
+    return html(502, messagePage('La connexion a échoué', SESAME_FAILURES.failed, { sesame: 'login' }));
   }
 }

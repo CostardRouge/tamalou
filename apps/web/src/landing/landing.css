@@ -98,8 +98,13 @@ body.site {
   color: var(--ink);
 }
 
-/* The other language as a pill: a globe and its name in itself (the owner, 2026-11-27). */
-.site .nav-links a.lang-switch {
+/* The language menu (ADR-0028): a pill, the globe and the page's language named in itself (the owner, 2026-11-27),
+   opening the list of its versions, each named in itself. A <details>, so it opens without a script. */
+.lang-menu {
+  position: relative;
+}
+
+.lang-switch {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -109,10 +114,22 @@ body.site {
   border-radius: var(--r-pill);
   color: var(--ink);
   white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
 }
 
-.site .nav-links a.lang-switch:hover {
+.lang-switch::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switch:hover,
+.lang-menu[open] .lang-switch {
   border-color: var(--muted);
+}
+
+.lang-switch:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
 }
 
 .lang-switch svg {
@@ -121,6 +138,54 @@ body.site {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
+}
+
+.lang-menu ul {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 11rem;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+}
+
+.site .nav-links .lang-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.site .nav-links .lang-menu a:hover {
+  background: var(--bg);
+}
+
+.site .nav-links .lang-menu a[aria-current] {
+  color: var(--a);
+}
+
+/* A home page in another language than the visitor's: its version in theirs, one discreet line under the header. */
+.lang-offer {
+  margin-block: 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.site .lang-offer a {
+  color: var(--a);
+  text-decoration: none;
+}
+
+.legal .translated {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .foot {
@@ -520,6 +585,95 @@ body.site {
   color: var(--a);
 }
 
+/* ------------------------------------------------------------ the way into the game's lessons (lessons.ts, ADR-0030) */
+
+.lessons-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 28px;
+}
+
+.lessons-head .sub {
+  margin-bottom: 0;
+}
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-link {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lesson-link:hover b {
+  color: var(--a);
+}
+
+.lesson-link > span:last-child {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lesson-link b {
+  font-family: var(--f-display);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.lesson-link small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lesson-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good-ink);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .lessons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .lessons-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .lesson-link {
+    padding: 12px 14px;
+  }
+}
+
 /* ------------------------------------------------------------ the hand quiz (quiz.tsx) */
 
 .quiz {
@@ -671,6 +825,34 @@ body.site {
   opacity: 0.85;
 }
 
+/* The day's challenge (ADR-0031): outlined like the game's own tile, the way to it on the right. */
+.daily-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 24px;
+  margin-block: 0 72px;
+  padding: 32px 36px;
+  border: 2px solid var(--a);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.daily-band .kicker {
+  color: var(--a);
+}
+
+.daily-band .h2 {
+  margin-bottom: 8px;
+}
+
+.daily-band p:last-child {
+  max-width: 600px;
+  margin: 0;
+  color: var(--muted);
+}
+
 .site a.btn-light {
   background: var(--bg);
   color: var(--ink);
@@ -731,7 +913,8 @@ body.site {
     --w: 68px;
   }
 
-  .band {
+  .band,
+  .daily-band {
     padding: 28px 22px;
   }
 }

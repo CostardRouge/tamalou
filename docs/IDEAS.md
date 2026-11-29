@@ -53,6 +53,8 @@ Pour lire le tableau : **coût** = travail d'agent + temps du propriétaire (tes
 
 **Question pour toi** : leçons séparées dans le jeu, ou suite du parcours d'accueil ?
 
+**Lancée le 2026-11-29** : huit leçons d'un geste chacune, dans le jeu (« Apprendre »), sur la vraie table avec une mise en évidence, une erreur pardonnée, une fiche à la fin, proposées une fois à un nouveau joueur (ADR-0030). L'accueil y mène : la section « Les leçons » après le quiz, et un bouton à la fin de la première manche. Chaque leçon a un identifiant fixe et sa réussite est gardée sur l'appareil, pour devenir les premières étapes du parcours (2).
+
 ## 4. Identité légère (prérequis du classement)
 
 **Le point dur** : un classement suppose de **reconnaître un joueur d'une partie à l'autre**. Or le projet a refusé jusqu'ici tout compte et tout identifiant d'appareil (ADR-0024, ADR-0025), et ne garde rien à sauvegarder (C18). C'est une décision à rouvrir explicitement.
@@ -64,6 +66,8 @@ Pour lire le tableau : **coût** = travail d'agent + temps du propriétaire (tes
 **Questions pour toi** : accepter un serveur qui garde des joueurs ? pseudo libre ou choisi dans une liste (zéro modération) ?
 
 ## 5. Classement Elo
+
+**Évaluée le 2026-11-27, avec les pistes 4 et 6** : `docs/plans/ranking.md` (identité, stockage, RGPD, OpenSkill, règles classées, pièges, coût, questions, étapes). Décidée le jour même : **ADR-0029** (classement contre les bots d'abord, étapes R0–R3).
 
 **Le choix technique** : l'Elo classique est fait pour le face-à-face ; Tamalou se joue à 2–6. Pour du chacun-pour-soi à plusieurs, **OpenSkill** (Weng-Lin, libre, bibliothèque JS) fait ce que TrueSkill fait, sans ses brevets ; Glicko-2 si on se limite au un-contre-un. Le classement se calcule sur l'ordre final d'une partie.
 
