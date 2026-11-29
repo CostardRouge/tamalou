@@ -82,6 +82,9 @@ describe('generated names', () => {
     expect(nameText('10.0.57', 'es')).toBe('Reina Astuta 057');
     expect(nameText('9.12.3', 'es')).toBe('Jota Juguetona 003');
     expect(nameText('11.12.3', 'es')).toBe('Rey Juguetón 003');
+    expect(nameText('10.0.57', 'it')).toBe('Regina Astuta 057');
+    expect(nameText('10.1.57', 'pt')).toBe('Dama Esperta 057');
+    expect(nameText('10.5.57', 'de')).toBe('Dame Flink 057');
     expect(nameText('11.1.7')).toBe('Roi Malin 007');
     expect(nameText('12.13.999', 'fr')).toBe('As Rêveur 999');
   });

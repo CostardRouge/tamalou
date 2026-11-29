@@ -54,7 +54,7 @@ const es: LandingText = {
   powerOtherTitle: 'Poder: mira una carta de Malo',
   powerOtherText: 'Toca una de sus cartas. Saber lo que esconde ayuda a elegir el momento de cantar Tamalou.',
   quickTitle: '¡Descarte rápido!',
-  quickText: 'Malo acaba de tirar {card}. Tú tienes una del mismo valor y sabes dónde: tócala, rápido.',
+  quickText: 'Malo acaba de tirar {card}. Tú tienes una igual y sabes dónde: tócala, rápido.',
   botTitle: 'Malo juega…',
   botText: 'Roba y luego se la queda o la tira.',
   winTitle: '¡Ganaste, {me} contra {bot}!',

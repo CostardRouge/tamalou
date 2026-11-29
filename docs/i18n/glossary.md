@@ -3,7 +3,7 @@
 Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before every translation, and by whoever reviews one. One row per term of the game; French is the source. A translation uses **these** words and no synonym, so that the rules, the buttons, the journal and the home page speak alike.
 
 - **Never translated**: «Tamalou» (the game's name, a noun) and the call «Tamalou !», which keeps the word and only takes the language's punctuation (`¡Tamalou!` in Spanish, `Tamalou！` in Japanese and Chinese: see the CJK note below). The bots' names are a list per language (`botNames`), never a translation of the French ones. «Malo», the home page's bot, is a name: the same everywhere.
-- **Status**: `es` is settled (step L1, 2026-11-29, reviewed by the skill's back-translation). The other columns are **proposals** written with the plan's defaults (`docs/plans/languages.md` § 4), to confirm when their step (L2, L3) translates them: a step that changes one changes it here first.
+- **Status**: `es` (L1), `it`, `pt` and `de` (L2, 2026-11-29) are settled, each reviewed by the skill's back-translation. The CJK columns are **proposals** written with the plan's defaults (`docs/plans/languages.md` § 4), to confirm when their step (L2, L3) translates them: a step that changes one changes it here first.
 - CJK: the word «Tamalou» stays in Latin letters in Japanese and Chinese (the brand), with the language's full-width punctuation (`Tamalou！`); a katakana transcription (タマルー) may come in support on the home page only, once a native confirms it (plan § 2.6).
 
 ## The table
@@ -31,13 +31,13 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | la donne, distribuer | the deal, deal | el reparto, repartir | la distribuzione, distribuire | a distribuição, distribuir | das Austeilen, austeilen | 配る | 发牌 | 發牌 |
 | mélanger | shuffle | barajar, mezclar | mescolare | embaralhar | mischen | シャッフルする | 洗牌 | 洗牌 |
 | un tour (d'un joueur) | a turn | un turno | un turno | uma vez, um turno | ein Zug | 手番 | 回合 | 回合 |
-| le dernier tour | the last lap | la última vuelta | l'ultimo giro | a última rodada | die letzte Runde | 最後の一巡 | 最后一轮 | 最後一輪 |
-| une manche | a round | una ronda | una mano | uma rodada | eine Runde | ラウンド | 一局 | 一局 |
+| le dernier tour | the last lap | la última vuelta | l'ultimo giro | a última volta | der letzte Zug | 最後の一巡 | 最后一轮 | 最後一輪 |
+| une manche | a round | una ronda | la manche | uma rodada | eine Runde | ラウンド | 一局 | 一局 |
 | une partie | a game | una partida | una partita | uma partida | ein Spiel | ゲーム | 一场游戏 | 一場遊戲 |
 | un coup | a move | una jugada | una mossa | uma jogada | ein Zug | 手 | 一步 | 一步 |
 | la pénalité | the penalty | la penalización | la penalità | a penalidade | die Strafe | ペナルティ | 罚分 | 罰分 |
 | une carte de pénalité | a penalty card | una carta de penalización | una carta di penalità | uma carta de penalidade | eine Strafkarte | ペナルティカード | 罚牌 | 罰牌 |
-| le seuil (d'élimination) | the threshold | el límite | la soglia | o limite | die Grenze | 脱落ライン | 淘汰线 | 淘汰線 |
+| le seuil (d'élimination) | the threshold | el límite | la soglia | o limite | die Punktegrenze | 脱落ライン | 淘汰线 | 淘汰線 |
 | éliminé | out | eliminado | eliminato | eliminado | ausgeschieden | 脱落 | 淘汰 | 淘汰 |
 | le total, les points | the total, points | el total, los puntos | il totale, i punti | o total, os pontos | die Summe, Punkte | 合計、点 | 总分、分 | 總分、分 |
 | le maître de jeu | the game master | el anfitrión | l'host | o anfitrião | der Spielleiter | ホスト | 房主 | 房主 |
@@ -47,10 +47,10 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | un spectateur | a spectator | un espectador | uno spettatore | um espectador | ein Zuschauer | 観戦者 | 观众 | 觀眾 |
 | les règles | the rules | las reglas | le regole | as regras | die Regeln | ルール | 规则 | 規則 |
 | un preset (Classique…) | a preset | un preajuste | un preset | uma predefinição | eine Vorlage | プリセット | 预设 | 預設 |
-| le journal | the journal | el diario | il diario | o diário | das Protokoll | ログ | 记录 | 紀錄 |
+| le journal | the journal | el diario | il diario | o histórico | das Protokoll | ログ | 记录 | 紀錄 |
 | la défausse racontée | the discard's story | la historia del descarte | la storia degli scarti | a história do descarte | der Ablageverlauf | 捨て札の履歴 | 弃牌记录 | 棄牌紀錄 |
 | le timer de tour | the turn timer | el temporizador de turno | il timer del turno | o cronômetro do turno | der Zugtimer | 手番タイマー | 回合计时 | 回合計時 |
-| Classé (le mode) | Ranked | Clasificatoria | Classificata | Ranqueada | Rangliste | ランク戦 | 排位赛 | 排位賽 |
+| Classé (le mode) | Ranked | Clasificatoria | Classificata | Ranqueada | Gewertet | ランク戦 | 排位赛 | 排位賽 |
 | le classement | the leaderboard | la clasificación | la classifica | o ranking | die Rangliste | ランキング | 排行榜 | 排行榜 |
 | le niveau (Deux → As) | the level | el nivel | il livello | o nível | die Stufe | ランク | 段位 | 段位 |
 | en calibrage | calibrating | en calibración | in calibrazione | em calibração | in Einstufung | 判定中 | 定级中 | 定級中 |
@@ -72,7 +72,7 @@ The face letters are those printed on the decks sold in the country (plan § 4):
 | Roi (R) | King (K) | Rey (K) | Re (K) | Rei (K) | König (K) | キング (K) | K | K |
 | Joker | Joker | Comodín | Jolly | Coringa | Joker | ジョーカー | 王牌 | 鬼牌 |
 | pique, cœur, carreau, trèfle | spades, hearts, diamonds, clubs | picas, corazones, diamantes, tréboles | picche, cuori, quadri, fiori | espadas, copas, ouros, paus | Pik, Herz, Karo, Kreuz | スペード、ハート、ダイヤ、クラブ | 黑桃、红心、方块、梅花 | 黑桃、紅心、方塊、梅花 |
-| les têtes / figures | face cards | las figuras | le figure | as figuras | die Bilder | 絵札 | 人头牌 | 人頭牌 |
+| les têtes / figures | face cards | las figuras | le figure | as figuras | die Bildkarten | 絵札 | 人头牌 | 人頭牌 |
 | le Roi rouge | the red King | el Rey rojo | il Re rosso | o Rei vermelho | der rote König | 赤のキング | 红色K | 紅色K |
 | une couleur (♠♥♦♣) | a suit | un palo | un seme | um naipe | eine Farbe | スート | 花色 | 花色 |
 

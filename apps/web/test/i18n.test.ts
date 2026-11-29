@@ -139,7 +139,14 @@ describe('the forms of each language', () => {
   });
 
   it('offers the ready languages, each named in itself', () => {
-    expect(languageChoices().map((l) => l.name)).toEqual(['Français', 'English', 'Español']);
+    expect(languageChoices().map((l) => l.name)).toEqual([
+      'Français',
+      'English',
+      'Español',
+      'Italiano',
+      'Português',
+      'Deutsch',
+    ]);
   });
 });
 
@@ -149,8 +156,10 @@ describe('the language the game opens in', () => {
     expect(pickLang(['ko-KR', 'fr-CA'])).toBe('fr');
     expect(pickLang(['ko'])).toBe('fr');
     expect(pickLang(['es-MX', 'en'])).toBe('es');
-    // A language not ready yet is not offered: Italian opens in the next one the browser knows.
-    expect(pickLang(['it-IT', 'en'])).toBe('en');
+    expect(pickLang(['pt-PT', 'en'])).toBe('pt');
+    expect(pickLang(['de-AT'])).toBe('de');
+    // A language not ready yet is not offered: Japanese opens in the next one the browser knows.
+    expect(pickLang(['ja-JP', 'en'])).toBe('en');
     expect(pickLang([])).toBe('fr');
   });
 
@@ -167,23 +176,23 @@ describe('the language the game opens in', () => {
   it('changes at once for a bundled language, after its file for another, and never to one without a dictionary', async () => {
     await setLang('en', false);
     expect(t('homePlay')).toBe('Play');
-    await setLang('de', false);
+    await setLang('ja', false);
     expect(currentLang()).toBe('en');
-    DICTIONARY_FILES['./de.ts'] = async () => ({ ...fr, homePlay: 'Spielen' });
+    DICTIONARY_FILES['./ja.ts'] = async () => ({ ...fr, homePlay: 'プレイ' });
     const seen: string[] = [];
-    const late = setLang('de', false);
+    const late = setLang('ja', false);
     expect(currentLang()).toBe('en');
     await late;
     seen.push(currentLang(), t('homePlay'), document.documentElement.lang);
-    expect(seen).toEqual(['de', 'Spielen', 'de']);
+    expect(seen).toEqual(['ja', 'プレイ', 'ja']);
     // A slow file that arrives after a later choice does not win.
-    DICTIONARY_FILES['./it.ts'] = () => new Promise((ok) => setTimeout(() => ok({ ...fr, homePlay: 'Gioca' }), 20));
-    const slow = setLang('it', false);
+    DICTIONARY_FILES['./zh-Hant.ts'] = () => new Promise((ok) => setTimeout(() => ok({ ...fr, homePlay: '開始' }), 20));
+    const slow = setLang('zh-Hant', false);
     await setLang('fr', false);
     await slow;
     expect(currentLang()).toBe('fr');
-    delete DICTIONARY_FILES['./de.ts'];
-    delete DICTIONARY_FILES['./it.ts'];
+    delete DICTIONARY_FILES['./ja.ts'];
+    delete DICTIONARY_FILES['./zh-Hant.ts'];
   });
 
   it('links the site’s pages of its language, French’s for one that has none', async () => {

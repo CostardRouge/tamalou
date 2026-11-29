@@ -40,6 +40,13 @@ Read before touching a dictionary, `packages/shared/src/languages.ts`, the langu
 - **A merge from `main` can bring French keys**: the lessons arrived while L1 was open (95 game keys, 6 landing, 2 legal stale); `pnpm i18n:status es` after every merge, and `/translate` before the merge commit, or `pnpm check` fails.
 - Checked in Chromium (build + `vite preview`, iPhone 13, both themes): `/es/` and `/es/legal/` at 390 px with no horizontal scroll, the French home page's «También en español» band for an `es-ES` browser, the game opening in Spanish with `manifest-es.webmanifest`, the 404 page's Spanish line; `pnpm i18n:shots es` clean.
 
-## Next: L2 (Italian, Portuguese, German)
+## Italian, Portuguese, German (L2, 2026-11-29)
 
-The skill as it stands, three languages at once; German is the length test (plan § 2.7, its guide). Each needs what Spanish needed (above).
+- **Done as the skill now says** (its last section): three translators in parallel, then two reviewers per language; round 1 found 6 (it), 9 (pt), 9 (de) gaps, later rounds a handful, the last none. Their findings are in each `docs/i18n/<code>.md`.
+- **Choices a later agent must not undo**: Italian says «la manche» for a round (invariable), because «mano» is the hand of cards; Portuguese «a última volta» for the last lap («rodada» is a round) and «o histórico» for the journal; German «der letzte Zug» for the last lap («Runde» is a round), «Gewertet» for the ranked mode (so «Rangliste» is only the leaderboard), «Stärke» for the bots' level (the ranked «Stufe» stays apart), and ranked names as «{card} {adj}» with the adjective after and uninflected («Dame Flink»): German's neuter «Ass» cannot take a declined adjective with the code's m/f. Italian's bots skip H (no native names): A–I with L.
+- **Layout fixes German and Italian asked for**: a preset card's fact label never hyphenates (`.preset-facts li > span:first-child`); the site's `h1` no longer hyphenates in German (it cut «Tama-lou»); a four-card hand stays on one line in the end-of-round table (`.scores .hand-row`, wraps from the fifth card). German's landing pile label is the short «Ablage» (the demo table is zoomed to 66 %).
+- **Not translated, on purpose**: `sum_deckJokers_*` in French reads «1 jokers» when there is one joker per deck (the plural follows `{n}`, the decks); German wrote «Joker: {jokers}» to avoid it. A French fix (a variant) would change every language: left for whoever touches those keys.
+
+## Next: L3 (Japanese, both Chinese)
+
+The CJK typography (plan § 2.7), Japanese, Simplified, then Traditional by OpenCC; their cards need Noto CJK installed for `scripts/card.mjs`. Each language needs what Spanish needed (above).

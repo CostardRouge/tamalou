@@ -808,6 +808,13 @@ button {
   color: var(--muted);
 }
 
+/* The label is a short word: the value wraps beside it, never the label (German hyphenated «Ende» into «End-e»). */
+.preset-facts li > span:first-child {
+  flex: none;
+  hyphens: manual;
+  overflow-wrap: normal;
+}
+
 .preset-facts strong {
   text-align: right;
 }
@@ -2127,6 +2134,12 @@ html:has(.overlay) body {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
+}
+
+/* A hand of four stays on one line in the scores, whatever the language's column titles: the table narrows the names
+   instead (Italian's «Manche» and «Totale» wrapped it on a phone, 2026-11-29). Penalty cards may still wrap it. */
+.scores .hand-row:not(:has(> :nth-child(5))) {
+  flex-wrap: nowrap;
 }
 
 /* A phone, or any short screen: tighter controls (still 44px targets) leave the room to the cards. */

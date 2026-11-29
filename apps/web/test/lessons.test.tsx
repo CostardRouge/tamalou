@@ -30,7 +30,7 @@ beforeEach(() => {
 const who = { you: 'Moi', malo: 'Malo', avatar: null };
 
 describe('the lessons’ words', () => {
-  it.each(['fr', 'en', 'es'] as const)(
+  it.each(['fr', 'en', 'es', 'it', 'pt', 'de'] as const)(
     'fill every sentence of every lesson in %s, with no value left out',
     async (lang) => {
       await setLang(lang, false);
