@@ -1,6 +1,7 @@
 import { LESSONS } from '@tamalou/lessons';
 import { language, parseRules, RANKS, type ReadyLang } from '@tamalou/shared';
 import { en } from '../i18n/en.ts';
+import { es } from '../i18n/es.ts';
 import { fr, type Messages } from '../i18n/fr.ts';
 import { LANDING } from './text/index.ts';
 
@@ -12,7 +13,7 @@ import { LANDING } from './text/index.ts';
  */
 
 /** The game's dictionary of every language that has pages: a language made ready without one fails the typecheck. */
-const GAME: Record<ReadyLang, Messages> = { fr, en };
+const GAME: Record<ReadyLang, Messages> = { fr, en, es };
 
 const fill = (s: string, values: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
 

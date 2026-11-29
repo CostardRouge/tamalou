@@ -84,6 +84,30 @@ const SAME_IN: Partial<Record<Lang, Partial<Record<Catalog, string[]>>>> = {
     landing: ['navAria', 'navModes'],
     legal: ['cookiesTitle', 'licenceTitle'],
   },
+  // Checked 2026-11-29: «Bot», «Total», «pts», «s», «As», «Fin», «Ocre», «Holo», «Normal» are Spanish words too;
+  // «{rank} de {suit}» («Reina de corazones»), «un as», «un {n}» («un 7») and «Cookies» are written alike.
+  es: {
+    game: [
+      'botName',
+      'heroBots_one',
+      'heroBots_other',
+      'seatAddBot',
+      'lobbyBot',
+      'colTotal',
+      'unitPoints',
+      'unitSeconds',
+      'historyPoints_one',
+      'historyPoints_other',
+      'rank_A',
+      'cardOf',
+      'factEnd',
+      'avatarOchre',
+      'effectHolo',
+      'paceNormal',
+    ],
+    landing: ['cardAce', 'cardNumber'],
+    legal: ['cookiesTitle'],
+  },
 };
 
 const matches = (patterns: readonly string[], key: string) =>

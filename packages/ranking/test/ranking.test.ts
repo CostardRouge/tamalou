@@ -79,6 +79,9 @@ describe('generated names', () => {
   it('writes a stored name in each language, the adjective agreeing with the card', () => {
     expect(nameText('10.0.57', 'fr')).toBe('Dame Rusée 057');
     expect(nameText('10.0.57', 'en')).toBe('Sly Queen 057');
+    expect(nameText('10.0.57', 'es')).toBe('Reina Astuta 057');
+    expect(nameText('9.12.3', 'es')).toBe('Jota Juguetona 003');
+    expect(nameText('11.12.3', 'es')).toBe('Rey Juguetón 003');
     expect(nameText('11.1.7')).toBe('Roi Malin 007');
     expect(nameText('12.13.999', 'fr')).toBe('As Rêveur 999');
   });

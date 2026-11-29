@@ -104,6 +104,12 @@ export const OG_IMAGES: Record<ReadyLang, SocialCard> = {
     height: 630,
     alt: 'Tamalou: four cards, memory and bluff. The card game, solo against bots, around one device or online.',
   },
+  es: {
+    path: 'og-es-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou: cuatro cartas, memoria y farol. El juego de cartas, solo contra bots, varios en un solo dispositivo o en línea.',
+  },
 };
 
 /** What the card says, in the home page's own words (src/landing/text/<code>.ts): three short lines, a sentence, the button and its note. */
@@ -123,6 +129,12 @@ export const CARD_COPY: Record<
     cta: 'Play',
     note: 'Free, no account',
   },
+  es: {
+    lines: ['Cuatro cartas,', 'memoria', 'y farol.'],
+    body: 'Gana el total más bajo. Solo contra bots, varios en un dispositivo, por wifi o en línea.',
+    cta: 'Jugar',
+    note: 'Gratis, sin cuenta',
+  },
 };
 
 /**
@@ -136,33 +148,18 @@ export const THEME = {
   accent: COLORS.a,
 } as const;
 
-/** What the installed app is called and says of itself (the manifest; one language: French is the default). */
-export const APP = {
-  name: 'Tamalou',
-  description: 'Le jeu de cartes Tamalou : quatre cartes, de la mémoire et du bluff.',
-  lang: 'fr',
-} as const;
+/** What the installed app is called: the same name in every language (the word is never translated, ADR-0028). */
+export const APP = { name: 'Tamalou' } as const;
 
 /**
  * Shortcuts on the installed app's icon (a long press on Android, a right click on desktop). Each opens the game
  * with `?shortcut=<key>`, which the app reads once and drops from the address (src/pwa.ts). Their icons are drawn
- * by scripts/icons.mjs from `public/<icon>.svg`; like the other icons, a new drawing gets new file names.
+ * by scripts/icons.mjs from `public/<icon>.svg`; like the other icons, a new drawing gets new file names. Their words
+ * are each language's (`MANIFEST_TEXT`).
  */
 export const SHORTCUTS = [
-  {
-    key: 'solo',
-    name: 'Partie solo',
-    short: 'Solo',
-    description: 'Une partie contre les bots, avec tes derniers réglages',
-    icon: 'shortcut-solo',
-  },
-  {
-    key: 'pass',
-    name: 'À plusieurs, un seul appareil',
-    short: 'À plusieurs',
-    description: 'L’appareil passe de main en main autour de la table',
-    icon: 'shortcut-pass',
-  },
+  { key: 'solo', icon: 'shortcut-solo' },
+  { key: 'pass', icon: 'shortcut-pass' },
 ] as const;
 export type ShortcutKey = (typeof SHORTCUTS)[number]['key'];
 export const SHORTCUT_SIZES = [96, 192] as const;
@@ -171,47 +168,103 @@ export const SHORTCUT_SIZES = [96, 192] as const;
  * Screenshots in the manifest, for the richer install dialog (Chrome on Android shows the narrow ones, desktop the
  * wide ones). Taken from the real game by scripts/screenshots.ts, files committed in public/, never precached; like
  * the icons, new pictures get new file names. Each form factor keeps one size: the browser wants them alike,
- * between 320 and 3840 px, the long side at most 2.3 times the short one.
+ * between 320 and 3840 px, the long side at most 2.3 times the short one. The pictures are French's for every
+ * language (docs/plans/languages.md § 2.8); their labels are each language's.
  */
 export const SCREEN_SIZES = {
   narrow: { width: 390, height: 844, scale: 2 },
   wide: { width: 1280, height: 800, scale: 1 },
 } as const;
 export type ScreenForm = keyof typeof SCREEN_SIZES;
+export type ScreenView = 'home' | 'table' | 'rules';
 export interface Screenshot {
   file: string;
   form: ScreenForm;
   /** What the script puts on screen (scripts/screenshots.ts). */
-  view: 'home' | 'table' | 'rules';
-  label: string;
+  view: ScreenView;
 }
 export const SCREENSHOTS: Screenshot[] = [
-  {
-    file: 'screen-table-narrow.png',
-    form: 'narrow',
-    view: 'table',
-    label: 'La table : tes quatre cartes, la pioche et la défausse',
-  },
-  {
-    file: 'screen-home-narrow.png',
-    form: 'narrow',
-    view: 'home',
-    label: 'Seul contre des bots, à plusieurs sur un seul appareil ou en ligne',
-  },
-  { file: 'screen-rules-narrow.png', form: 'narrow', view: 'rules', label: 'Les règles de la table, à feuilleter' },
-  {
-    file: 'screen-table-wide.png',
-    form: 'wide',
-    view: 'table',
-    label: 'La table : tes quatre cartes, la pioche et la défausse',
-  },
-  {
-    file: 'screen-home-wide.png',
-    form: 'wide',
-    view: 'home',
-    label: 'Seul contre des bots, à plusieurs sur un seul appareil ou en ligne',
-  },
+  { file: 'screen-table-narrow.png', form: 'narrow', view: 'table' },
+  { file: 'screen-home-narrow.png', form: 'narrow', view: 'home' },
+  { file: 'screen-rules-narrow.png', form: 'narrow', view: 'rules' },
+  { file: 'screen-table-wide.png', form: 'wide', view: 'table' },
+  { file: 'screen-home-wide.png', form: 'wide', view: 'home' },
 ];
+
+/** What the installed app says of itself in a language: its manifest (build/pwa.ts, one file per language). */
+export interface ManifestText {
+  description: string;
+  shortcuts: Record<ShortcutKey, { name: string; short: string; description: string }>;
+  /** The screenshots' labels, by what they show. */
+  screens: Record<ScreenView, string>;
+}
+
+/**
+ * The manifest's words per language (docs/plans/languages.md § 2.8): every manifest has the same `id` and start
+ * address, so installing from any language is the same app; each home page links its own, and the game swaps the
+ * link to the language on screen before an install (src/pwa.ts).
+ */
+export const MANIFEST_TEXT: Record<ReadyLang, ManifestText> = {
+  fr: {
+    description: 'Le jeu de cartes Tamalou : quatre cartes, de la mémoire et du bluff.',
+    shortcuts: {
+      solo: {
+        name: 'Partie solo',
+        short: 'Solo',
+        description: 'Une partie contre les bots, avec tes derniers réglages',
+      },
+      pass: {
+        name: 'À plusieurs, un seul appareil',
+        short: 'À plusieurs',
+        description: 'L’appareil passe de main en main autour de la table',
+      },
+    },
+    screens: {
+      table: 'La table : tes quatre cartes, la pioche et la défausse',
+      home: 'Seul contre des bots, à plusieurs sur un seul appareil ou en ligne',
+      rules: 'Les règles de la table, à feuilleter',
+    },
+  },
+  en: {
+    description: 'The Tamalou card game: four cards, memory and bluff.',
+    shortcuts: {
+      solo: { name: 'Solo game', short: 'Solo', description: 'A game against the bots, with your last settings' },
+      pass: {
+        name: 'Several players, one device',
+        short: 'Together',
+        description: 'The device goes from hand to hand around the table',
+      },
+    },
+    screens: {
+      table: 'The table: your four cards, the draw pile and the discard',
+      home: 'Solo against bots, several players on one device, or online',
+      rules: 'The table’s rules, to leaf through',
+    },
+  },
+  es: {
+    description: 'El juego de cartas Tamalou: cuatro cartas, memoria y farol.',
+    shortcuts: {
+      solo: {
+        name: 'Partida en solitario',
+        short: 'Solitario',
+        description: 'Una partida contra los bots, con tus últimos ajustes',
+      },
+      pass: {
+        name: 'Varios, un solo dispositivo',
+        short: 'Varios',
+        description: 'El dispositivo pasa de mano en mano alrededor de la mesa',
+      },
+    },
+    screens: {
+      table: 'La mesa: tus cuatro cartas, el mazo y el descarte',
+      home: 'Solo contra bots, varios en un solo dispositivo o en línea',
+      rules: 'Las reglas de la mesa, para hojear',
+    },
+  },
+};
+
+/** A language's manifest at the site's root (the game reads the same rule to swap it). */
+export { manifestFile } from '@tamalou/shared/languages';
 
 /** The page a file is, from its path relative to apps/web (any separator). */
 export function pageOf(file: string): Page | undefined {

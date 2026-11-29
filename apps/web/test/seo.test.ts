@@ -1,3 +1,4 @@
+import { READY_LANGS } from '@tamalou/shared/languages';
 import { describe, expect, it } from 'vitest';
 import { notFoundHtml, notFoundScript } from '../build/notfound.ts';
 import { pageHead } from '../build/pages.ts';
@@ -21,7 +22,8 @@ describe('findability', () => {
     const xml = sitemapXml(SITE_URL, '2026-10-19');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs).toEqual(indexedPages().map((p) => `${SITE_URL}${p.path}`));
-    expect(locs).toHaveLength(4);
+    // A home page and a legal notice per ready language.
+    expect(locs).toHaveLength(2 * READY_LANGS.length);
     for (const page of PAGES) {
       const listed = locs.includes(`${SITE_URL}${page.path}`);
       expect(listed, page.file).toBe(!pageHead(page, SITE_URL).includes('noindex'));
@@ -29,7 +31,9 @@ describe('findability', () => {
     expect(xml).toContain('<lastmod>2026-10-19</lastmod>');
     // Each address lists its versions in every language, as its page's head does.
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
-    expect(xml.match(/<xhtml:link rel="alternate" hreflang="en" href="[^"]+en\/legal\/" \/>/g)).toHaveLength(2);
+    expect(xml.match(/<xhtml:link rel="alternate" hreflang="en" href="[^"]+en\/legal\/" \/>/g)).toHaveLength(
+      READY_LANGS.length,
+    );
     expect(xml.match(/hreflang="x-default"/g)).toHaveLength(locs.length);
   });
 

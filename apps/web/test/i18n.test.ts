@@ -139,7 +139,7 @@ describe('the forms of each language', () => {
   });
 
   it('offers the ready languages, each named in itself', () => {
-    expect(languageChoices().map((l) => l.name)).toEqual(['Français', 'English']);
+    expect(languageChoices().map((l) => l.name)).toEqual(['Français', 'English', 'Español']);
   });
 });
 
@@ -148,8 +148,9 @@ describe('the language the game opens in', () => {
     expect(pickLang(['en-GB', 'fr'])).toBe('en');
     expect(pickLang(['ko-KR', 'fr-CA'])).toBe('fr');
     expect(pickLang(['ko'])).toBe('fr');
-    // A language not ready yet is not offered: Spanish opens in the next one the browser knows.
-    expect(pickLang(['es-ES', 'en'])).toBe('en');
+    expect(pickLang(['es-MX', 'en'])).toBe('es');
+    // A language not ready yet is not offered: Italian opens in the next one the browser knows.
+    expect(pickLang(['it-IT', 'en'])).toBe('en');
     expect(pickLang([])).toBe('fr');
   });
 
@@ -190,6 +191,24 @@ describe('the language the game opens in', () => {
     expect(sitePaths()).toEqual({ home: '../en/', legal: '../en/legal/' });
     await setLang('fr', false);
     expect(sitePaths()).toEqual({ home: '../', legal: '../mentions-legales/' });
+  });
+
+  it('loads Spanish from its own file, and points the installed app’s manifest at it', async () => {
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.setAttribute('href', '../manifest.webmanifest');
+    document.head.append(link);
+    await setLang('es', false);
+    expect(t('homePlay')).toBe('Jugar');
+    expect(plural('heroPlayers', 1)).toBe('1 jugador');
+    expect(ordinal(2)).toBe('2.º');
+    expect(cardName({ rank: 'Q', suit: 'H' })).toBe('Reina de corazones');
+    expect(rankShort({ rank: 'K' })).toBe('K');
+    expect(sitePaths()).toEqual({ home: '../es/', legal: '../es/legal/' });
+    expect(link.getAttribute('href')).toBe('../manifest-es.webmanifest');
+    await setLang('fr', false);
+    expect(link.getAttribute('href')).toBe('../manifest.webmanifest');
+    link.remove();
   });
 });
 

@@ -22,6 +22,7 @@
     "bots": "node packages/bots/src/cli/duel.ts",
     "i18n:status": "node apps/web/scripts/i18n.ts status",
     "i18n:stamp": "node apps/web/scripts/i18n.ts stamp",
+    "i18n:review": "node apps/web/scripts/i18n.ts review",
     "i18n:shots": "node apps/web/scripts/shots.ts",
     "anchors": "node packages/ranking/src/cli/anchors.ts",
     "dev": "pnpm --filter @tamalou/web dev",

@@ -1,8 +1,20 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
+import { language, READY_LANGS, type ReadyLang } from '@tamalou/shared/languages';
 import type { Plugin, ResolvedConfig } from 'vite';
-import { APP, PAGES, PLAY_PATH, SCREEN_SIZES, SCREENSHOTS, SHORTCUT_SIZES, SHORTCUTS, THEME } from './site.ts';
+import {
+  APP,
+  MANIFEST_TEXT,
+  manifestFile,
+  PAGES,
+  PLAY_PATH,
+  SCREEN_SIZES,
+  SCREENSHOTS,
+  SHORTCUT_SIZES,
+  SHORTCUTS,
+  THEME,
+} from './site.ts';
 
 /**
  * The installable, offline game (ADR-0015, ADR-0020): the web app manifest, the service worker and the hosts' headers
@@ -20,7 +32,8 @@ import { APP, PAGES, PLAY_PATH, SCREEN_SIZES, SCREENSHOTS, SHORTCUT_SIZES, SHORT
 
 export const SW_FILE = 'sw.js';
 const SW_SOURCE = 'src/sw/sw.ts';
-export const MANIFEST_FILE = 'manifest.webmanifest';
+/** French's manifest, the default; the other languages' are `manifest-<code>.webmanifest` (`manifestFile`). */
+export const MANIFEST_FILE = manifestFile('fr');
 
 /** Placeholders in src/sw/sw.ts, replaced in the built worker. */
 export const PRECACHE_MARK = '__PRECACHE__';
@@ -35,7 +48,7 @@ export const VERSION_MARK = '__VERSION__';
 const PRECACHE = [
   /^assets\/[^/]+\.(?:js|css)$/,
   /^assets\/[^/]+-latin(?:-ext)?-[^/]*\.woff2$/,
-  new RegExp(`^${MANIFEST_FILE.replace(/\./g, '\\.')}$`),
+  /^manifest(?:-[A-Za-z-]+)?\.webmanifest$/,
   /^icon\.svg$/,
 ];
 
@@ -83,15 +96,17 @@ export const shortcutUrl = (key: string): string => `./${PLAY_PATH}?shortcut=${k
  * The web app manifest. Every address is relative to the manifest, at the site's root, so the same build installs
  * from a domain's root and from GitHub Pages' /tamalou/. `id` is spelled out as what it already was by default (the
  * start address), so a change of start address later never splits installed copies into another app. Colours are
- * the light palette: a manifest is read once at install and cannot follow the theme.
+ * the light palette: a manifest is read once at install and cannot follow the theme. One per ready language, the
+ * same app in each (same `id`), only the words change (docs/plans/languages.md § 2.8).
  */
-export function manifest(): Record<string, unknown> {
+export function manifest(lang: ReadyLang = 'fr'): Record<string, unknown> {
+  const text = MANIFEST_TEXT[lang];
   return {
     id: `./${PLAY_PATH}`,
     name: APP.name,
     short_name: APP.name,
-    description: APP.description,
-    lang: APP.lang,
+    description: text.description,
+    lang: language(lang).html,
     dir: 'ltr',
     start_url: `./${PLAY_PATH}`,
     scope: './',
@@ -113,13 +128,13 @@ export function manifest(): Record<string, unknown> {
         sizes: `${size.width * size.scale}x${size.height * size.scale}`,
         type: 'image/png',
         form_factor: s.form,
-        label: s.label,
+        label: text.screens[s.view],
       };
     }),
     shortcuts: SHORTCUTS.map((s) => ({
-      name: s.name,
-      short_name: s.short,
-      description: s.description,
+      name: text.shortcuts[s.key].name,
+      short_name: text.shortcuts[s.key].short,
+      description: text.shortcuts[s.key].description,
       url: shortcutUrl(s.key),
       icons: SHORTCUT_SIZES.map((size) => ({
         src: `${s.icon}-${size}.png`,
@@ -149,7 +164,10 @@ export function pwa(): Plugin {
       this.emitFile({ type: 'chunk', id: resolve(config.root, SW_SOURCE), fileName: SW_FILE });
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: MANIFEST_FILE, source: `${JSON.stringify(manifest(), null, 2)}\n` });
+      for (const lang of READY_LANGS) {
+        const source = `${JSON.stringify(manifest(lang), null, 2)}\n`;
+        this.emitFile({ type: 'asset', fileName: manifestFile(lang), source });
+      }
     },
     closeBundle() {
       // Read back from disk once everything is written (the pages after their own transforms, public/ copied): the
