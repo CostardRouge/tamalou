@@ -57,6 +57,12 @@
   font-style: normal;
 }
 
+/* A title's highlighted phrase («今ここで。», «就在這裡。») stays whole: with no spaces to break at, the title
+   otherwise split it after its first character (seen 2026-11-29). */
+:is(:lang(ja), :lang(zh)) :is(h1, h2) em {
+  white-space: nowrap;
+}
+
 /* A word longer than its box (a long compound, a name) breaks rather than overflow it, in every language: it changes
    nothing where words fit. */
 body {
@@ -69,4 +75,10 @@ body {
 :lang(de) :is(button, .btn, label, h2, h3, .mode-words, .tile) {
   hyphens: auto;
   overflow-wrap: break-word;
+}
+
+/* Japanese and Chinese strokes blur under 12 px (plan § 2.7; `pnpm i18n:shots` reports any): the few labels the
+   Latin layout sets smaller (the action bar's captions, a seat's level) take 12 px there. */
+:is(:lang(ja), :lang(zh)) :is(.ibtn small, .seat-sub) {
+  font-size: 12px;
 }

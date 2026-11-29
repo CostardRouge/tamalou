@@ -1,6 +1,6 @@
 import { DEFAULT_RULES, type Power, RANKS, type Rank, type RuleSet, STANDARD_RANKS, type Suit } from '@tamalou/shared';
 import { getSettings } from '../feedback/settings.ts';
-import { type Key, plural, rankName, t } from '../i18n/index.ts';
+import { joinList, type Key, plural, rankName, t } from '../i18n/index.ts';
 
 // The active rules in plain French, short enough to read on a phone (docs/SPEC.md §3): shown under the game master's
 // screen and to every player during the game. One line per idea; a line that differs from "Classique" is flagged so
@@ -49,7 +49,7 @@ export function powerGroups(r: RuleSet): [Power, Rank[]][] {
 }
 
 export const powerLine = (power: Power, ranks: Rank[]) =>
-  t('sum_power', { ranks: ranks.map((rank) => rankName({ rank })).join(', '), power: t(`power_${power}` as Key) });
+  t('sum_power', { ranks: joinList(ranks.map((rank) => rankName({ rank }))), power: t(`power_${power}` as Key) });
 
 function powers(r: RuleSet): string[] {
   const groups = powerGroups(r);
@@ -71,7 +71,7 @@ function peek(r: RuleSet): string {
   if (same([...slots].sort(), bottom)) {
     return plural(getSettings().hand === 'grid' ? 'sum_peekBottom' : 'sum_peekRight', slots.length);
   }
-  return t('sum_peekSlots', { slots: slots.map((s) => s + 1).join(', ') });
+  return t('sum_peekSlots', { slots: joinList(slots.map((s) => s + 1)) });
 }
 
 /** What a player left with no card brings about (`round.emptyHand`). */

@@ -11,7 +11,7 @@ import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { getSettings, useSettings } from '../feedback/settings.ts';
-import { cardName, rankName, t } from '../i18n/index.ts';
+import { cardName, joinList, rankName, t } from '../i18n/index.ts';
 import { powerGroups, powerLine, type SummaryLine, summarize } from './summary.ts';
 
 // The rules during a game, one illustrated card per rule to leaf through (the owner's design B, 2026-10-17). Every
@@ -280,7 +280,7 @@ export function slidesFor(r: RuleSet): Slide[] {
       ? [{ key: 'powers', title: t('rc_noPowers'), lines: powerLines, art: <PaceArt /> }]
       : groups.map(([power, ranks]) => ({
           key: `power-${power}`,
-          title: t('rc_power', { ranks: ranks.map((rank) => rankName({ rank })).join(', ') }),
+          title: t('rc_power', { ranks: joinList(ranks.map((rank) => rankName({ rank }))) }),
           lines: [{ text: powerLine(power, ranks), changed: powersChanged }, ...(activation ? [activation] : [])],
           art: <PowerArt power={power} ranks={ranks} />,
         }))),
