@@ -110,6 +110,24 @@ export const OG_IMAGES: Record<ReadyLang, SocialCard> = {
     height: 630,
     alt: 'Tamalou: cuatro cartas, memoria y farol. El juego de cartas, solo contra bots, varios en un solo dispositivo o en línea.',
   },
+  it: {
+    path: 'og-it-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou: quattro carte, memoria e bluff. Il gioco di carte, da solo contro i bot, in più persone su un solo dispositivo o online.',
+  },
+  pt: {
+    path: 'og-pt-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou: quatro cartas, memória e blefe. O jogo de cartas, sozinho contra bots, em grupo num só aparelho ou on-line.',
+  },
+  de: {
+    path: 'og-de-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou: vier Karten, Gedächtnis und Bluff. Das Kartenspiel, allein gegen Bots, zu mehreren an einem Gerät oder online.',
+  },
 };
 
 /** What the card says, in the home page's own words (src/landing/text/<code>.ts): three short lines, a sentence, the button and its note. */
@@ -134,6 +152,24 @@ export const CARD_COPY: Record<
     body: 'Gana el total más bajo. Solo contra bots, varios en un dispositivo, por wifi o en línea.',
     cta: 'Jugar',
     note: 'Gratis, sin cuenta',
+  },
+  it: {
+    lines: ['Quattro carte,', 'memoria', 'e bluff.'],
+    body: 'Vince il totale più basso. Da solo contro i bot, in più persone su un dispositivo, in Wi-Fi o online.',
+    cta: 'Gioca',
+    note: 'Gratis, senza account',
+  },
+  pt: {
+    lines: ['Quatro cartas,', 'memória', 'e blefe.'],
+    body: 'Ganha o menor total. Sozinho contra bots, em grupo num aparelho, no Wi-Fi ou on-line.',
+    cta: 'Jogar',
+    note: 'Grátis, sem cadastro',
+  },
+  de: {
+    lines: ['Vier Karten,', 'Gedächtnis', 'und Bluff.'],
+    body: 'Die kleinste Summe gewinnt. Gegen Bots, zu mehreren an einem Gerät, im WLAN oder online.',
+    cta: 'Spielen',
+    note: 'Kostenlos, ohne Konto',
   },
 };
 
@@ -259,6 +295,66 @@ export const MANIFEST_TEXT: Record<ReadyLang, ManifestText> = {
       table: 'La mesa: tus cuatro cartas, el mazo y el descarte',
       home: 'Solo contra bots, varios en un solo dispositivo o en línea',
       rules: 'Las reglas de la mesa, para hojear',
+    },
+  },
+  it: {
+    description: 'Il gioco di carte Tamalou: quattro carte, memoria e bluff.',
+    shortcuts: {
+      solo: {
+        name: 'Partita in solitario',
+        short: 'Solitario',
+        description: 'Una partita contro i bot, con le tue ultime impostazioni',
+      },
+      pass: {
+        name: 'In più persone, un solo dispositivo',
+        short: 'In gruppo',
+        description: 'Il dispositivo passa di mano in mano attorno al tavolo',
+      },
+    },
+    screens: {
+      table: 'Il tavolo: le tue quattro carte, il mazzo e gli scarti',
+      home: 'Da solo contro i bot, in più persone su un solo dispositivo o online',
+      rules: 'Le regole del tavolo, da sfogliare',
+    },
+  },
+  pt: {
+    description: 'O jogo de cartas Tamalou: quatro cartas, memória e blefe.',
+    shortcuts: {
+      solo: {
+        name: 'Partida solo',
+        short: 'Solo',
+        description: 'Uma partida contra os bots, com suas últimas configurações',
+      },
+      pass: {
+        name: 'Em grupo, um só aparelho',
+        short: 'Em grupo',
+        description: 'O aparelho passa de mão em mão ao redor da mesa',
+      },
+    },
+    screens: {
+      table: 'A mesa: suas quatro cartas, o monte e o descarte',
+      home: 'Sozinho contra bots, em grupo num só aparelho ou on-line',
+      rules: 'As regras da mesa, para folhear',
+    },
+  },
+  de: {
+    description: 'Das Kartenspiel Tamalou: vier Karten, Gedächtnis und Bluff.',
+    shortcuts: {
+      solo: {
+        name: 'Solospiel',
+        short: 'Solo',
+        description: 'Ein Spiel gegen die Bots, mit deinen letzten Einstellungen',
+      },
+      pass: {
+        name: 'Zu mehreren an einem Gerät',
+        short: 'Zu mehreren',
+        description: 'Das Gerät geht am Tisch von Hand zu Hand',
+      },
+    },
+    screens: {
+      table: 'Der Tisch: deine vier Karten, der Stapel und der Ablagestapel',
+      home: 'Allein gegen Bots, zu mehreren an einem Gerät oder online',
+      rules: 'Die Regeln des Tisches, zum Durchblättern',
     },
   },
 };

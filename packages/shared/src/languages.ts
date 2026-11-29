@@ -49,7 +49,7 @@ export const LANGUAGES = [
     locale: 'it-IT',
     script: 'latin',
     offer: 'Anche in italiano',
-    ready: false,
+    ready: true,
   },
   {
     code: 'pt',
@@ -61,7 +61,7 @@ export const LANGUAGES = [
     locale: 'pt-BR',
     script: 'latin',
     offer: 'Também em português',
-    ready: false,
+    ready: true,
   },
   {
     code: 'de',
@@ -73,7 +73,7 @@ export const LANGUAGES = [
     locale: 'de-DE',
     script: 'latin',
     offer: 'Auch auf Deutsch',
-    ready: false,
+    ready: true,
   },
   {
     code: 'ja',

@@ -64,8 +64,9 @@ body {
 }
 
 /* German is the longest (a third longer than English, with long compound words): those may break, hyphenated, in a
-   button, a tile or a title rather than overflow it. */
-:lang(de) :is(button, .btn, label, h1, h2, h3, .mode-words, .tile) {
+   button, a tile or a title rather than overflow it. Not the pages' big title: it has the width, and hyphenation cut
+   «Tama-lou» there (2026-11-29). */
+:lang(de) :is(button, .btn, label, h2, h3, .mode-words, .tile) {
   hyphens: auto;
   overflow-wrap: break-word;
 }
