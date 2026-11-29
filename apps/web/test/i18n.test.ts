@@ -89,9 +89,12 @@ describe('dictionaries', () => {
       for (const [key, text] of Object.entries(texts)) {
         const where = `${lang} ${catalog} ${key}`;
         const words = text.replace(/\{\w+\}|<[^>]+>|https?:\S+|&#?\w+;/g, '');
-        // Japanese and Chinese punctuate in full width: 、。！？，
-        if (lang === 'ja' || lang.startsWith('zh'))
-          expect(words, where).not.toMatch(/\p{Script=Han}[,.!?]|[,.!?]\p{Script=Han}/u);
+        // Japanese and Chinese punctuate in full width (、。！？，：；), next to kana as next to Han.
+        // (`botNames` is a list split on ASCII commas by the code: data, not a sentence.)
+        if ((lang === 'ja' || lang.startsWith('zh')) && key !== 'botNames')
+          expect(words, where).not.toMatch(
+            /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}][,.!?:;]|[,.!?:;][\p{sc=Han}\p{sc=Hira}\p{sc=Kana}]/u,
+          );
         // German quotes „so“, never «so» nor "so".
         if (lang === 'de') expect(words, where).not.toMatch(/[«»"]/);
         // French and the others keep their no-break spaces as characters, never as an entity a script would print.
@@ -146,6 +149,9 @@ describe('the forms of each language', () => {
       'Italiano',
       'Português',
       'Deutsch',
+      '日本語',
+      '简体中文',
+      '繁體中文',
     ]);
   });
 });
@@ -158,8 +164,10 @@ describe('the language the game opens in', () => {
     expect(pickLang(['es-MX', 'en'])).toBe('es');
     expect(pickLang(['pt-PT', 'en'])).toBe('pt');
     expect(pickLang(['de-AT'])).toBe('de');
-    // A language not ready yet is not offered: Japanese opens in the next one the browser knows.
-    expect(pickLang(['ja-JP', 'en'])).toBe('en');
+    expect(pickLang(['ja-JP', 'en'])).toBe('ja');
+    expect(pickLang(['zh-TW'])).toBe('zh-Hant');
+    expect(pickLang(['zh-HK'])).toBe('zh-Hant');
+    expect(pickLang(['zh-CN', 'en'])).toBe('zh-Hans');
     expect(pickLang([])).toBe('fr');
   });
 
@@ -174,6 +182,10 @@ describe('the language the game opens in', () => {
   });
 
   it('changes at once for a bundled language, after its file for another, and never to one without a dictionary', async () => {
+    // Every language has its file now: take two away for the test, and put them back after.
+    const real = { ja: DICTIONARY_FILES['./ja.ts'], hant: DICTIONARY_FILES['./zh-Hant.ts'] };
+    delete DICTIONARY_FILES['./ja.ts'];
+    delete DICTIONARY_FILES['./zh-Hant.ts'];
     await setLang('en', false);
     expect(t('homePlay')).toBe('Play');
     await setLang('ja', false);
@@ -191,8 +203,8 @@ describe('the language the game opens in', () => {
     await setLang('fr', false);
     await slow;
     expect(currentLang()).toBe('fr');
-    delete DICTIONARY_FILES['./ja.ts'];
-    delete DICTIONARY_FILES['./zh-Hant.ts'];
+    if (real.ja) DICTIONARY_FILES['./ja.ts'] = real.ja;
+    if (real.hant) DICTIONARY_FILES['./zh-Hant.ts'] = real.hant;
   });
 
   it('links the site’s pages of its language, French’s for one that has none', async () => {

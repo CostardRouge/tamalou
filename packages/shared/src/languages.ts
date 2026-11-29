@@ -85,7 +85,7 @@ export const LANGUAGES = [
     locale: 'ja-JP',
     script: 'ja',
     offer: '日本語版もあります',
-    ready: false,
+    ready: true,
   },
   {
     code: 'zh-Hans',
@@ -97,7 +97,7 @@ export const LANGUAGES = [
     locale: 'zh-Hans-CN',
     script: 'zh-Hans',
     offer: '也有简体中文版',
-    ready: false,
+    ready: true,
   },
   {
     code: 'zh-Hant',
@@ -109,7 +109,7 @@ export const LANGUAGES = [
     locale: 'zh-Hant-TW',
     script: 'zh-Hant',
     offer: '也有繁體中文版',
-    ready: false,
+    ready: true,
   },
 ] as const satisfies readonly Language[];
 

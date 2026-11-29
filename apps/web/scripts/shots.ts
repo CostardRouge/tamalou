@@ -65,10 +65,13 @@ const browser = await pw.chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
 );
 
-/** What is wrong on screen: overflowing boxes, a page wider than the window, unbracketed text in the pseudo-language. */
-async function inspect(page: Page, pseudo: boolean): Promise<string[]> {
+/**
+ * What is wrong on screen: overflowing boxes, a page wider than the window, unbracketed text in the pseudo-language,
+ * and in Japanese and Chinese a Han or kana text under 12 px, which their strokes do not survive (plan § 2.7).
+ */
+async function inspect(page: Page, pseudo: boolean, cjk: boolean): Promise<string[]> {
   return page.evaluate(
-    ({ pseudo, allowed }) => {
+    ({ pseudo, cjk, allowed }) => {
       const found: string[] = [];
       const name = (el: Element) =>
         `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).join('.')}` : ''}`;
@@ -98,6 +101,17 @@ async function inspect(page: Page, pseudo: boolean): Promise<string[]> {
         if (r.width && (r.right > b.right + 1 || r.left < b.left - 1))
           found.push(`cut or overflowing ${name(box)}: ${n.textContent.trim().slice(0, 50)}`);
       }
+      if (cjk) {
+        const ideographs = /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}]/u;
+        const small = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = small.nextNode(); n; n = small.nextNode()) {
+          const el = n.parentElement;
+          if (!el || !ideographs.test(n.textContent ?? '') || !el.checkVisibility?.() || el.closest('svg, .card'))
+            continue;
+          const px = Number.parseFloat(getComputedStyle(el).fontSize);
+          if (px < 12) found.push(`text under 12px (${px}px): ${(n.textContent ?? '').trim().slice(0, 40)}`);
+        }
+      }
       if (pseudo) {
         const suspect = (s: string) =>
           s
@@ -123,7 +137,7 @@ async function inspect(page: Page, pseudo: boolean): Promise<string[]> {
       }
       return [...new Set(found)];
     },
-    { pseudo, allowed: [...ALLOWED] },
+    { pseudo, cjk, allowed: [...ALLOWED] },
   );
 }
 
@@ -229,7 +243,12 @@ try {
         await page.waitForTimeout(500);
         await page.screenshot({ path: resolve(out, `${screen}-${formName}-${theme}.png`) });
         if (theme === 'light')
-          for (const issue of await inspect(page, code === PSEUDO)) report.push(`${formName} ${screen}: ${issue}`);
+          for (const issue of await inspect(
+            page,
+            code === PSEUDO,
+            code !== PSEUDO && language(code).script !== 'latin',
+          ))
+            report.push(`${formName} ${screen}: ${issue}`);
       }
       await context.close();
     }

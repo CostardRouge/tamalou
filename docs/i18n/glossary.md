@@ -3,7 +3,7 @@
 Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before every translation, and by whoever reviews one. One row per term of the game; French is the source. A translation uses **these** words and no synonym, so that the rules, the buttons, the journal and the home page speak alike.
 
 - **Never translated**: «Tamalou» (the game's name, a noun) and the call «Tamalou !», which keeps the word and only takes the language's punctuation (`¡Tamalou!` in Spanish, `Tamalou！` in Japanese and Chinese: see the CJK note below). The bots' names are a list per language (`botNames`), never a translation of the French ones. «Malo», the home page's bot, is a name: the same everywhere.
-- **Status**: `es` (L1), `it`, `pt` and `de` (L2, 2026-11-29) are settled, each reviewed by the skill's back-translation. The CJK columns are **proposals** written with the plan's defaults (`docs/plans/languages.md` § 4), to confirm when their step (L2, L3) translates them: a step that changes one changes it here first.
+- **Status**: every column is settled: `es` (L1), `it`, `pt`, `de` (L2), `ja`, `zh-Hans`, `zh-Hant` (L3, 2026-11-29; the Traditional drafted from the Simplified by OpenCC and re-read), each reviewed by the skill's back-translation. A later change goes through `/translate` and is written here first.
 - CJK: the word «Tamalou» stays in Latin letters in Japanese and Chinese (the brand), with the language's full-width punctuation (`Tamalou！`); a katakana transcription (タマルー) may come in support on the home page only, once a native confirms it (plan § 2.6).
 
 ## The table
@@ -12,8 +12,8 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 |---|---|---|---|---|---|---|---|---|
 | Tamalou (le jeu) | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou | Tamalou |
 | Tamalou ! (le cri) | Tamalou! | ¡Tamalou! | Tamalou! | Tamalou! | Tamalou! | Tamalou！ | Tamalou！ | Tamalou！ |
-| annoncer Tamalou | call Tamalou | cantar Tamalou | chiamare Tamalou | pedir Tamalou | Tamalou rufen | Tamalouを宣言する | 宣布 Tamalou | 宣告 Tamalou |
-| Tamalou réussi / raté | Tamalou made / failed | Tamalou acertado / fallido | Tamalou riuscito / fallito | Tamalou certo / errado | Tamalou geschafft / verpatzt | Tamalou成功 / 失敗 | Tamalou 成功 / 失败 | Tamalou 成功 / 失敗 |
+| annoncer Tamalou | call Tamalou | cantar Tamalou | chiamare Tamalou | pedir Tamalou | Tamalou rufen | Tamalouを宣言する | 宣布Tamalou | 宣布Tamalou |
+| Tamalou réussi / raté | Tamalou made / failed | Tamalou acertado / fallido | Tamalou riuscito / fallito | Tamalou certo / errado | Tamalou geschafft / verpatzt | Tamalou成功 / 失敗 | Tamalou成功 / 失败 | Tamalou成功 / 失敗 |
 | la pioche | the draw pile | el mazo | il mazzo | o monte | der Stapel | 山札 | 牌堆 | 牌堆 |
 | piocher | draw | robar | pescare | comprar | ziehen | 引く | 摸牌 | 摸牌 |
 | la défausse | the discard | el descarte | gli scarti | o descarte | der Ablagestapel | 捨て札 | 弃牌堆 | 棄牌堆 |
@@ -70,7 +70,7 @@ The face letters are those printed on the decks sold in the country (plan § 4):
 | Valet (V) | Jack (J) | Jota (J) | Fante (J) | Valete (J) | Bube (B) | ジャック (J) | J | J |
 | Dame (D) | Queen (Q) | Reina (Q) | Regina (Q) | Dama (Q) | Dame (D) | クイーン (Q) | Q | Q |
 | Roi (R) | King (K) | Rey (K) | Re (K) | Rei (K) | König (K) | キング (K) | K | K |
-| Joker | Joker | Comodín | Jolly | Coringa | Joker | ジョーカー | 王牌 | 鬼牌 |
+| Joker | Joker | Comodín | Jolly | Coringa | Joker | ジョーカー | 鬼牌 | 鬼牌 |
 | pique, cœur, carreau, trèfle | spades, hearts, diamonds, clubs | picas, corazones, diamantes, tréboles | picche, cuori, quadri, fiori | espadas, copas, ouros, paus | Pik, Herz, Karo, Kreuz | スペード、ハート、ダイヤ、クラブ | 黑桃、红心、方块、梅花 | 黑桃、紅心、方塊、梅花 |
 | les têtes / figures | face cards | las figuras | le figure | as figuras | die Bildkarten | 絵札 | 人头牌 | 人頭牌 |
 | le Roi rouge | the red King | el Rey rojo | il Re rosso | o Rei vermelho | der rote König | 赤のキング | 红色K | 紅色K |
@@ -84,3 +84,6 @@ The face letters are those printed on the decks sold in the country (plan § 4):
 - **es «Clasificatoria»** names the ranked mode («partida clasificatoria», «perfil de clasificatoria»), «la clasificación» its leaderboard.
 - **es «preajuste»** for a preset, since «modo» already names the game modes (solo, one device, online).
 - **es «Comodín»**, not «Joker»: the Spanish deck's word.
+- **Same rank, not same points** (the quick discard's match, «même valeur» in the game, «de même rang» on the home page): ja «同じ数字» (J Q K are counted 11 12 13 in Japan), zh «点数相同» / «點數相同»; never a word that would match a Jack with a King, which are both worth 10.
+- **ja**: the bots' level is «強さ», never «ランク» (the ranked level); «タップ» to touch, «ドラッグ» to drag a card; one device is «1台で» in short labels and «1台をみんなで» as the mode's title; decks are counted «{n}組».
+- **zh**: no space between Han characters and Latin letters or digits («宣布Tamalou», «30秒»); the launch button is «开局» / «開局», kept apart from the lessons' «开始» / «開始».

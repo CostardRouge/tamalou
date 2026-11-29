@@ -169,6 +169,9 @@ export function ordinal(n: number): string {
   return t((key in fr ? key : 'ordinal_other') as Key, { n });
 }
 
+/** A short list (ranks, places, names) joined as the language writes it: «7, 8», «7、8». */
+export const joinList = (items: readonly (string | number)[]): string => items.join(t('listComma'));
+
 export function rankName(card: Pick<Card, 'rank'>): string {
   return t(`rank_${card.rank}` as Key);
 }

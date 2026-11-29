@@ -822,6 +822,8 @@ export const fr = {
   reportTranslationHint: 'Un mot faux, une phrase bancale ? L’e-mail est prêt, il n’y a qu’à écrire.',
   reportSubject: 'Tamalou : traduction en {lang}',
   reportBody: 'Langue : {lang}\nVersion : {version}\n\nLe texte à corriger :\n\nCe qu’il devrait dire :\n',
+  /** Between the items of a short list (ranks, places, winners): «, », «、» in Japanese and Chinese. */
+  listComma: ', ',
   ordinal_one: '{n}er',
   ordinal_two: '{n}e',
   ordinal_few: '{n}e',

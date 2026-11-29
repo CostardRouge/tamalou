@@ -128,6 +128,24 @@ export const OG_IMAGES: Record<ReadyLang, SocialCard> = {
     height: 630,
     alt: 'Tamalou: vier Karten, Gedächtnis und Bluff. Das Kartenspiel, allein gegen Bots, zu mehreren an einem Gerät oder online.',
   },
+  ja: {
+    path: 'og-ja-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou：4枚のカード、記憶力とブラフ。ひとりでボットと、1台をみんなで、またはオンラインで遊べるトランプゲーム。',
+  },
+  'zh-Hans': {
+    path: 'og-zh-hans-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou：四张牌，靠记忆和虚张声势。这款纸牌游戏可以单人对战机器人，多人共用一台设备，或者在线玩。',
+  },
+  'zh-Hant': {
+    path: 'og-zh-hant-v2.png',
+    width: 1200,
+    height: 630,
+    alt: 'Tamalou：四張牌，靠記憶和虛張聲勢。這款紙牌遊戲可以單人對戰機器人，多人共用一台裝置，或者線上玩。',
+  },
 };
 
 /** What the card says, in the home page's own words (src/landing/text/<code>.ts): three short lines, a sentence, the button and its note. */
@@ -170,6 +188,24 @@ export const CARD_COPY: Record<
     body: 'Die kleinste Summe gewinnt. Gegen Bots, zu mehreren an einem Gerät, im WLAN oder online.',
     cta: 'Spielen',
     note: 'Kostenlos, ohne Konto',
+  },
+  ja: {
+    lines: ['4枚のカード、', '記憶力と', 'ブラフ。'],
+    body: '合計がいちばん少ない人の勝ち。ひとりでボットと、1\u2060台をみんなで、Wi-Fiでもオンラインでも。',
+    cta: 'プレイ',
+    note: '無料、アカウント不要',
+  },
+  'zh-Hans': {
+    lines: ['四张牌，', '靠记忆，', '也靠虚张声势。'],
+    body: '总分最低的人获胜。单人对战机器人，多人共用一台设\u2060备，局域网或在线都能玩。',
+    cta: '开始',
+    note: '免费，无需账号',
+  },
+  'zh-Hant': {
+    lines: ['四張牌，', '靠記憶，', '也靠虛張聲勢。'],
+    body: '總分最低的人獲勝。單人對戰機器人，多人共用一台裝\u2060置，區域網路或線上都能玩。',
+    cta: '開始',
+    note: '免費，不用帳號',
   },
 };
 
@@ -355,6 +391,42 @@ export const MANIFEST_TEXT: Record<ReadyLang, ManifestText> = {
       table: 'Der Tisch: deine vier Karten, der Stapel und der Ablagestapel',
       home: 'Allein gegen Bots, zu mehreren an einem Gerät oder online',
       rules: 'Die Regeln des Tisches, zum Durchblättern',
+    },
+  },
+  ja: {
+    description: 'トランプゲームTamalou：4枚のカード、記憶力とブラフ。',
+    shortcuts: {
+      solo: { name: 'ソロプレイ', short: 'ソロ', description: '前回の設定で、ボットと対戦' },
+      pass: { name: '1台をみんなで', short: 'みんなで', description: 'テーブルを囲んで、端末を順番に手渡して遊ぶ' },
+    },
+    screens: {
+      table: 'テーブル：自分の4枚のカード、山札と捨て札',
+      home: 'ひとりでボットと、1台をみんなで、またはオンラインで',
+      rules: 'めくって読める、テーブルのルール',
+    },
+  },
+  'zh-Hans': {
+    description: 'Tamalou纸牌游戏：四张牌，靠记忆，也靠虚张声势。',
+    shortcuts: {
+      solo: { name: '单人游戏', short: '单人', description: '和机器人打一场，沿用你上次的设置' },
+      pass: { name: '多人，一台设备', short: '多人', description: '设备在牌桌旁的大家手中轮流传递' },
+    },
+    screens: {
+      table: '牌桌：你的四张牌、牌堆和弃牌堆',
+      home: '单人对战机器人，多人共用一台设备，或者在线玩',
+      rules: '牌桌的规则，一张张翻看',
+    },
+  },
+  'zh-Hant': {
+    description: 'Tamalou紙牌遊戲：四張牌，靠記憶，也靠虛張聲勢。',
+    shortcuts: {
+      solo: { name: '單人遊戲', short: '單人', description: '和機器人打一場，沿用你上次的設定' },
+      pass: { name: '多人，一台裝置', short: '多人', description: '裝置在牌桌旁的大家手中輪流傳遞' },
+    },
+    screens: {
+      table: '牌桌：你的四張牌、牌堆和棄牌堆',
+      home: '單人對戰機器人，多人共用一台裝置，或者線上玩',
+      rules: '牌桌的規則，一張張翻看',
     },
   },
 };

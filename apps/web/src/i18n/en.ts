@@ -800,6 +800,7 @@ export const en: Messages = {
   reportTranslationHint: 'A wrong word, a clumsy sentence? The e-mail is ready, just write.',
   reportSubject: 'Tamalou: translation into {lang}',
   reportBody: 'Language: {lang}\nVersion: {version}\n\nThe text to fix:\n\nWhat it should say:\n',
+  listComma: ', ',
   ordinal_one: '{n}st',
   ordinal_two: '{n}nd',
   ordinal_few: '{n}rd',

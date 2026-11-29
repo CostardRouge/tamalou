@@ -5,7 +5,10 @@ import { en } from '../i18n/en.ts';
 import { es } from '../i18n/es.ts';
 import { fr, type Messages } from '../i18n/fr.ts';
 import { it } from '../i18n/it.ts';
+import { ja } from '../i18n/ja.ts';
 import { pt } from '../i18n/pt.ts';
+import { zhHans } from '../i18n/zh-Hans.ts';
+import { zhHant } from '../i18n/zh-Hant.ts';
 import { LANDING } from './text/index.ts';
 
 /**
@@ -16,7 +19,7 @@ import { LANDING } from './text/index.ts';
  */
 
 /** The game's dictionary of every language that has pages: a language made ready without one fails the typecheck. */
-const GAME: Record<ReadyLang, Messages> = { fr, en, es, it, pt, de };
+const GAME: Record<ReadyLang, Messages> = { fr, en, es, it, pt, de, ja, 'zh-Hans': zhHans, 'zh-Hant': zhHant };
 
 const fill = (s: string, values: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
 

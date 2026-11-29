@@ -45,6 +45,7 @@ const SAME_EVERYWHERE: Record<Catalog, string[]> = {
     'rank_9',
     'rank_10',
     'rc_count',
+    'listComma',
     'storyCard',
   ],
   landing: ['bot', 'modes.*.icon'],

@@ -825,6 +825,7 @@ export const es: Messages = {
   reportTranslationHint: '¿Una palabra mal, una frase que chirría? El correo está listo, solo tienes que escribir.',
   reportSubject: 'Tamalou: traducción en {lang}',
   reportBody: 'Idioma: {lang}\nVersión: {version}\n\nEl texto que hay que corregir:\n\nLo que debería decir:\n',
+  listComma: ', ',
   ordinal_one: '{n}.º',
   ordinal_two: '{n}.º',
   ordinal_few: '{n}.º',

@@ -10,6 +10,10 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Added
 
+- Tamalou in Japanese, Simplified Chinese and Traditional Chinese (Taiwan): the whole game, the rules and the
+  lessons, the home page with its guided round and quiz (`/ja/`, `/zh-hans/`, `/zh-hant/`), the legal notice, the link
+  previews and the installed app's shortcuts, set in your phone's own Japanese or Chinese fonts. A phone set to one
+  of them opens the game in it. Tamalou now speaks nine languages.
 - Tamalou in Italian, Brazilian Portuguese and German: the whole game, the rules and the lessons, the home page
   with its guided round and quiz (`/it/`, `/pt/`, `/de/`), the legal notice, the link previews and the installed app's
   shortcuts. A phone set to one of them opens the game in it, and the French home page offers it. The bots have
@@ -43,8 +47,8 @@ code, though the game speaks French first. Codenames are French card words, in a
   before. It is in «Tamalou» when you customise the rules.
 - A rule for a player left with no card: by default they now call Tamalou and the others play their last turn; the
   round can also end at once, or nothing happen, as before.
-- The game opens in your phone's or computer's language the first time, French, English, Spanish, Italian, Portuguese or
-  German for now (French when it speaks none of them); a language you pick by hand is always kept first.
+- The game opens in your phone's or computer's language the first time, any of its nine languages (French when it speaks none
+  of them); a language you pick by hand is always kept first.
 - «Report a translation» in the settings, outside French: an e-mail to the publisher, ready to fill.
 
 ### Changed
