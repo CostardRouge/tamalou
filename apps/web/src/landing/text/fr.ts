@@ -13,6 +13,7 @@ const fr = {
   navAria: 'Sections',
   navRound: 'La manche',
   navValues: 'Les valeurs',
+  navLessons: 'Les leçons',
   navModes: 'Modes',
   navPlay: 'Jouer',
   langMenu: 'Langue : {lang}',
@@ -83,6 +84,7 @@ const fr = {
   actPass: 'Laisser passer',
   actReplay: 'Rejouer cette manche',
   play: 'Jouer une vraie partie',
+  roundLessons: 'Apprendre les pouvoirs',
 
   movesTitle: 'Les gestes du Tamalou\u00a0:',
   moves: ['Regarder', 'Piocher', 'Échanger', 'Défausser', 'Un pouvoir', 'Défausse rapide', 'Tamalou !'],
@@ -108,6 +110,13 @@ const fr = {
   quizWrong: 'Raté : {n}. Les têtes valent 10, l’as vaut 1.',
   quizNext: 'Main suivante',
   quizScore: '{good} sur {tries}',
+
+  // The way into the game's lessons (ADR-0030): their titles and lines are the game's own words.
+  lessonsKicker: 'Et les pouvoirs ?',
+  lessonsTitle: 'Huit petites leçons, sur la vraie table',
+  lessonsSub:
+    'Regarder une carte, échanger à l’aveugle, la défausse rapide, le bon moment pour annoncer : chaque leçon montre un geste, contre Malo. Une erreur est pardonnée.',
+  lessonsGo: 'Commencer la première leçon',
 
   modesTitle: 'Ensuite, joue pour de vrai',
   modesSub:

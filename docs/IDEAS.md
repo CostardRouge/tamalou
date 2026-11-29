@@ -53,7 +53,7 @@ Pour lire le tableau : **coût** = travail d'agent + temps du propriétaire (tes
 
 **Question pour toi** : leçons séparées dans le jeu, ou suite du parcours d'accueil ?
 
-**Lancée le 2026-11-29** : huit leçons d'un geste chacune, dans le jeu (« Apprendre »), sur la vraie table avec une mise en évidence, une erreur pardonnée, une fiche à la fin, proposées une fois à un nouveau joueur (ADR-0030). L'accueil y mènera à l'étape suivante. Chaque leçon a un identifiant fixe et sa réussite est gardée sur l'appareil, pour devenir les premières étapes du parcours (2).
+**Lancée le 2026-11-29** : huit leçons d'un geste chacune, dans le jeu (« Apprendre »), sur la vraie table avec une mise en évidence, une erreur pardonnée, une fiche à la fin, proposées une fois à un nouveau joueur (ADR-0030). L'accueil y mène : la section « Les leçons » après le quiz, et un bouton à la fin de la première manche. Chaque leçon a un identifiant fixe et sa réussite est gardée sur l'appareil, pour devenir les premières étapes du parcours (2).
 
 ## 4. Identité légère (prérequis du classement)
 

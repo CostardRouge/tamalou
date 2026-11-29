@@ -16,6 +16,8 @@ code, though the game speaks French first. Codenames are French card words, in a
   time to call Tamalou. A light shows what to touch, a wrong move is forgiven with the real rule, and each lesson
   ends on a card to keep in mind. «Continuer» picks up where you stopped; a new player is offered them once. The
   lessons passed are kept on the device; the legal notice says so.
+- The home page leads to the lessons: «Les leçons», after the hand quiz, opens any of them straight on the game's
+  table, and the first round ends with «Apprendre les pouvoirs».
 - «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
   name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
   back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and
