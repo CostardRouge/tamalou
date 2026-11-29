@@ -101,6 +101,32 @@ describe('the admin page', () => {
     expect(html).toContain('>En main<');
   });
 
+  it('tells the challenges: played, shared, links opened', () => {
+    const ctx = rows[0]?.report.ctx;
+    if (!ctx) throw new Error('no row');
+    const r = (event: UsageRow['report']['event']): UsageRow => ({ day: '2026-11-22', report: { v: 1, event, ctx } });
+    const base = rows[0]?.report.event;
+    if (base?.kind !== 'gameStarted') throw new Error('no start');
+    const summary = summarizeUsage(
+      [
+        r({ ...base, challenge: 'daily' }),
+        r({ ...base, challenge: 'friend' }),
+        r({ kind: 'challengeShared', what: 'reply' }),
+        r({ kind: 'challengeOpened', played: true }),
+      ],
+      '2026-11-22',
+      7,
+    );
+    const html = adminPage({ summary, days: 7, who: 'S', version: '1' });
+    expect(html).toContain('<h2>Les défis</h2>');
+    expect(html).toContain('Partie du jour');
+    expect(html).toContain('Défi d’un ami');
+    expect(html).toContain('Score renvoyé');
+    expect(html).toContain('1 lien de défi ouvert, dont 1 par quelqu’un qui avait déjà joué la donne.');
+    const none = adminPage({ summary: summarizeUsage([], '2026-11-22', 7), days: 7, who: 'S', version: '1' });
+    expect(none).toContain('Aucun lien de défi ouvert.');
+  });
+
   it('says what went wrong on a page of its own', () => {
     const html = messagePage('Accès refusé', 'Pas pour toi.', { href: 'login', label: 'Réessayer' });
     expect(html).toContain('<h1>Accès refusé</h1>');

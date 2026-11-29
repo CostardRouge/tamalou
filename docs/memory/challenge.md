@@ -22,6 +22,10 @@ The device's local date (`localDay`), numbered from `DAILY_EPOCH` 2026-11-29 = n
 
 `streakOf(days, today)` is one forward pass from the first day played: a played day adds one; a miss with this week's joker unused and a streak running spends it as `pending`, committed when a later day is played, given back if the next day breaks the streak (so the week strip never shows a joker that saved nothing); today unplayed is skipped. Days come from the history lines' `daily` (a friend's link to today's challenge sets it too); `useStreak(day)` adds the day just played, since the end panel draws before `recordGame` keeps the line. **Traps**: a test or a Playwright check whose days are relative to the real clock can fall before `DAILY_EPOCH` and count nothing — pin the date (`vi.setSystemTime`, `page.clock.install`); the joker's line and a week day's state both wanted the class `streak-joker` — the line is `streak-jokerline`.
 
+## The band and the statistics (2026-11-29)
+
+The home page's band (`landing/markup.ts`, `#defi`, texts in `landing/text/`) is static and links `play/#jour`; the game's tile does the rest. Statistics (ADR-0031's last amendment): `ShareButton` takes a `report` (`result` / `invite` / `reply`) and reports only when the share sheet or the clipboard took the text; `opened()` in `App.tsx` reports each `#defi=` link read, at start-up and on `hashchange`. `summarizeUsage`'s room-join branch used to be a bare `else`: a new event kind must get its own branch there, or it is counted as a way into a room.
+
 ## Traps (2026-11-29)
 
 - The challenge's ADR is **0031**: the ranked mode took 0029 and the lessons 0030 in parallel sessions the same week; renumbered at each merge. Check the last ADR number on `main` before writing one.

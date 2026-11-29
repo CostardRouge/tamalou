@@ -229,5 +229,7 @@ function SoloFriendButton({
   const line = lineOf(view, conn, view.me, 'solo', challenge);
   if (!line) return null;
   const c = challengeOf(line, challenge.table, { name: me.name || null, avatar: me.avatar });
-  return <ShareButton text={inviteText(c, line)} className="btn btn-secondary" label="friendChallenge" />;
+  return (
+    <ShareButton text={inviteText(c, line)} className="btn btn-secondary" label="friendChallenge" report="invite" />
+  );
 }

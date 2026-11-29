@@ -22,6 +22,9 @@ code, though the game speaks French first. Codenames are French card words, in a
 - The streak of the «Partie du jour»: the days played in a row and your record on the day's tile, this week's seven
   days, and one joker a week that covers a missed day on its own (it comes back on Monday). From two days on, the
   shared text adds «🔥 5 jours d'affilée». It is read from «Mes parties», so a saved file brings it back.
+- The home page has a «Défi du jour» band that leads straight to the day's challenge in the game.
+- The anonymous game statistics also count the challenges: whether a game is the day's or a friend's, a result,
+  a challenge or a score shared, and a challenge link opened. The legal notice says so.
 - «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
   one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
   discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right

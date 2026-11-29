@@ -825,6 +825,34 @@ body.site {
   opacity: 0.85;
 }
 
+/* The day's challenge (ADR-0031): outlined like the game's own tile, the way to it on the right. */
+.daily-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 24px;
+  margin-block: 0 72px;
+  padding: 32px 36px;
+  border: 2px solid var(--a);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.daily-band .kicker {
+  color: var(--a);
+}
+
+.daily-band .h2 {
+  margin-bottom: 8px;
+}
+
+.daily-band p:last-child {
+  max-width: 600px;
+  margin: 0;
+  color: var(--muted);
+}
+
 .site a.btn-light {
   background: var(--bg);
   color: var(--ink);
@@ -885,7 +913,8 @@ body.site {
     --w: 68px;
   }
 
-  .band {
+  .band,
+  .daily-band {
     padding: 28px 22px;
   }
 }

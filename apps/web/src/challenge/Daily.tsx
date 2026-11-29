@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { currentLocale, type Key, plural, t } from '../i18n/index.ts';
 import { useProfile } from '../profile/avatar.ts';
 import { type PlayedGame, useHistory } from '../profile/history.ts';
+import { reportUsage } from '../usage.ts';
 import {
   challengeOf,
   dayTitle,
@@ -70,11 +71,14 @@ export function ShareButton({
   className,
   label = 'dailyShare',
   params = {},
+  report,
 }: {
   text: string;
   className: string;
   label?: Key;
   params?: Record<string, string | number>;
+  /** What the statistics count when the text went out (ADR-0024). */
+  report: 'result' | 'invite' | 'reply';
 }) {
   const [said, setSaid] = useState<ShareOutcome>('none');
   useEffect(() => {
@@ -83,7 +87,15 @@ export function ShareButton({
     return () => clearTimeout(id);
   }, [said]);
   return (
-    <button type="button" className={className} onClick={async () => setSaid(await shareResult(text))}>
+    <button
+      type="button"
+      className={className}
+      onClick={async () => {
+        const outcome = await shareResult(text);
+        if (outcome !== 'none') reportUsage({ kind: 'challengeShared', what: report });
+        setSaid(outcome);
+      }}
+    >
       {said === 'copied' ? t('dailyCopied') : t(label, params)}
     </button>
   );
@@ -147,7 +159,11 @@ function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: P
       </h2>
       <Strip code={result.strip} />
       <div className="daily-buttons">
-        <ShareButton text={shareText(result, challenge.number, undefined, streak.current)} className="daily-play" />
+        <ShareButton
+          text={shareText(result, challenge.number, undefined, streak.current)}
+          className="daily-play"
+          report="result"
+        />
         <DailyFriendButton challenge={challenge} result={result} className="daily-play daily-secondary" />
       </div>
       <p className="daily-next">{t('dailyNext', { time: until })}</p>
@@ -166,7 +182,7 @@ export function DailyResult({ challenge, result }: { challenge: DailyChallenge; 
       <StreakRow day={challenge.day} played />
       <pre className="daily-preview mono">{text}</pre>
       <p className="muted daily-note">{t('dailyShareNote')}</p>
-      <ShareButton text={text} className="btn btn-primary" />
+      <ShareButton text={text} className="btn btn-primary" report="result" />
       <DailyFriendButton challenge={challenge} result={result} className="btn btn-secondary" />
     </section>
   );
@@ -184,7 +200,7 @@ function DailyFriendButton({
 }) {
   const me = useProfile();
   const c = challengeOf(result, challenge, { name: me.name || null, avatar: me.avatar }, challenge.day);
-  return <ShareButton text={inviteText(c, result)} className={className} label="friendChallenge" />;
+  return <ShareButton text={inviteText(c, result)} className={className} label="friendChallenge" report="invite" />;
 }
 
 // ---------------------------------------------------------------- the streak (the owner's pick B)

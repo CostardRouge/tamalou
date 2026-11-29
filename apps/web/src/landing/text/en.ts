@@ -110,6 +110,12 @@ const en: LandingText = {
     'Look at a card, swap blind, the quick discard, the right time to call: each lesson shows one move, against Malo. A mistake is forgiven.',
   lessonsGo: 'Start the first lesson',
 
+  dailyKicker: 'Today’s challenge',
+  dailyTitle: 'One deal, the same for everyone',
+  dailyText:
+    'Every day at midnight, one round against three bots, the same for all. Share your score and your moves, never your cards, challenge a friend on the same deal and keep your streak.',
+  dailyPlay: 'Take the challenge',
+
   modesTitle: 'Then play for real',
   modesSub: 'Rounds that follow one another up to 100 points, against bots or humans, or both at the same table.',
   modes: [

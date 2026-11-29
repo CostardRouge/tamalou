@@ -7,6 +7,7 @@ import {
   normalizeRoomCode,
   type RulesChoice,
   rulesOf,
+  tableId,
 } from '@tamalou/shared';
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
@@ -28,6 +29,7 @@ import { LessonConnection } from './lessons/connection.ts';
 import { LessonLayer } from './lessons/LessonLayer.tsx';
 import { OnlineScreen } from './online/OnlineScreen.tsx';
 import { rememberedAvatar } from './profile/avatar.ts';
+import { playedGames, resultOn } from './profile/history.ts';
 import { applyUpdate, dismissUpdate, readShortcut, usePwa } from './pwa.ts';
 import { startRanked } from './ranked/play.ts';
 import { reportUsage, setUsageAvailable, startGame } from './usage.ts';
@@ -69,6 +71,12 @@ interface Game {
 /** `#jour` (the link a shared result carries) opens the game on its home screen, where the day's tile is first. */
 function dropDailyLink(): void {
   if (globalThis.location?.hash === '#jour') history.replaceState(null, '', location.pathname + location.search);
+}
+
+/** A friend's challenge just opened, counted (ADR-0024): whether this device had played that table already. */
+function opened(c: FriendChallenge | null): FriendChallenge | null {
+  if (c) reportUsage({ kind: 'challengeOpened', played: resultOn(playedGames(), tableId(c.table)) !== null });
+  return c;
 }
 
 interface LessonGame {
@@ -136,11 +144,11 @@ export function App() {
   const [linked] = useState(rulesFromLink);
   useState(dropDailyLink);
   // A friend's challenge (`#defi=…`): the home screen opens on it.
-  const [friend, setFriend] = useState<FriendChallenge | null>(friendFromLink);
+  const [friend, setFriend] = useState<FriendChallenge | null>(() => opened(friendFromLink()));
   // A link followed while the game is already open (the installed game, a second tap) only changes the fragment.
   useEffect(() => {
     const read = () => {
-      const c = friendFromLink();
+      const c = opened(friendFromLink());
       if (c) setFriend(c);
     };
     addEventListener('hashchange', read);
@@ -237,6 +245,7 @@ export function App() {
           level: table.level,
           preset: table.rules.preset,
           rulesChanged: custom,
+          challenge: challenge.friend ? 'friend' : 'daily',
         },
         true,
       );

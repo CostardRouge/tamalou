@@ -8,8 +8,12 @@ import { RoundOver } from '../src/game/RoundOver.tsx';
 import { HomeScreen } from '../src/home/HomeScreen.tsx';
 import { refreshProfile } from '../src/profile/avatar.ts';
 import { dailyResult, type PlayedGame, playedGames, reloadHistory } from '../src/profile/history.ts';
+import { setUsageAvailable } from '../src/usage.ts';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setUsageAvailable(false);
+});
 beforeEach(() => {
   localStorage.clear();
   reloadHistory();
@@ -88,6 +92,15 @@ describe('the day’s tile', () => {
   });
 
   it('copies the text where the phone has no share sheet', async () => {
+    const beacons: unknown[] = [];
+    Object.defineProperty(navigator, 'sendBeacon', {
+      configurable: true,
+      value: (_url: string, body: Blob) => {
+        void body.text().then((t) => beacons.push(JSON.parse(t)));
+        return true;
+      },
+    });
+    setUsageAvailable(true);
     const day = localDay(new Date());
     localStorage.setItem('tamalou-history', JSON.stringify([played({ daily: day })]));
     reloadHistory();
@@ -96,6 +109,10 @@ describe('the day’s tile', () => {
     render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Partager' }));
     expect(await screen.findByRole('button', { name: 'Copié !' })).toBeTruthy();
+    // Counted for the statistics (ADR-0024): a result went out.
+    await vi.waitFor(() =>
+      expect(beacons).toContainEqual(expect.objectContaining({ event: { kind: 'challengeShared', what: 'result' } })),
+    );
     expect(writeText.mock.calls[0]?.[0]).toContain(`Partie du jour n° ${dailyChallenge(day).number}`);
   });
 });

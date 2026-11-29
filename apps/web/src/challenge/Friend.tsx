@@ -112,6 +112,7 @@ export function FriendCompare({ c, mine }: { c: FriendChallenge; mine: PlayedGam
         className="btn btn-primary"
         label={c.from.name ? 'friendReply' : 'friendReplyNobody'}
         params={{ name }}
+        report="reply"
       />
     </section>
   );
