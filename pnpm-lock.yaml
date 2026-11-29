@@ -227,6 +227,9 @@ importers:
       '@tamalou/lessons':
         specifier: workspace:*
         version: link:../../packages/lessons
+      '@tamalou/path':
+        specifier: workspace:*
+        version: link:../../packages/path
       '@tamalou/ranking':
         specifier: workspace:*
         version: link:../../packages/ranking
@@ -322,6 +325,19 @@ importers:
       '@tamalou/shared':
         specifier: workspace:*
         version: link:../shared
+
+  packages/path:
+    dependencies:
+      '@tamalou/bots':
+        specifier: workspace:*
+        version: link:../bots
+      '@tamalou/shared':
+        specifier: workspace:*
+        version: link:../shared
+    devDependencies:
+      '@tamalou/lessons':
+        specifier: workspace:*
+        version: link:../lessons
 
   packages/ranking:
     dependencies:

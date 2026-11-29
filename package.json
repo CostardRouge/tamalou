@@ -20,6 +20,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "simulate": "node packages/engine/src/cli/simulate.ts",
     "bots": "node packages/bots/src/cli/duel.ts",
+    "path": "node packages/path/src/cli/ladder.ts",
     "i18n:status": "node apps/web/scripts/i18n.ts status",
     "i18n:stamp": "node apps/web/scripts/i18n.ts stamp",
     "i18n:review": "node apps/web/scripts/i18n.ts review",

@@ -729,6 +729,33 @@ button {
   color: var(--muted);
 }
 
+/* «Ou une autre partie» as a bento (the owner's pick on the 2026-11-29 canvas, ADR-0032): the solo tile tall on the
+   left, the others beside and under it, each its icon above its words. */
+.mode-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mode-tile {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 116px;
+  padding: 14px;
+}
+
+.mode-tile .mode-words {
+  flex: none;
+}
+
+.mode-tile .mode-go {
+  display: none;
+}
+
+.mode-tile.mode-solo {
+  grid-row: span 2;
+}
+
 .home-foot {
   display: grid;
   justify-items: center;

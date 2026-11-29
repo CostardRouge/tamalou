@@ -19,6 +19,7 @@ import { Overlay } from '../game/Overlay.tsx';
 import { type Key, plural, presetText, sitePaths, t } from '../i18n/index.ts';
 import { LessonsPanel } from '../lessons/LessonsPanel.tsx';
 import { doneCount, markLessonsOffered, nextLesson, useLessonProgress } from '../lessons/progress.ts';
+import { PathCard, ProfileStats } from '../path/PathCard.tsx';
 import { Avatar } from '../profile/Avatar.tsx';
 import { refreshProfile, useProfile } from '../profile/avatar.ts';
 import { HistoryScreen } from '../profile/HistoryScreen.tsx';
@@ -176,6 +177,8 @@ interface Props {
   onLesson?: (id: string) => void;
   /** Open with the lessons' list (back from a lesson's end card). */
   lessons?: boolean;
+  /** Open the solo path's map (ADR-0032), on a step's sheet when one is named. */
+  onPath?: (step?: string) => void;
 }
 
 export function HomeScreen({
@@ -192,6 +195,7 @@ export function HomeScreen({
   mode,
   onLesson,
   lessons = false,
+  onPath,
 }: Props) {
   const withLink = (c: GameChoice) => (linked ? { ...c, preset: linked.preset, overrides: linked.overrides } : c);
   // The last game, as remembered: what "Rejouer" plays. The panel edits a copy, kept when it is played.
@@ -281,7 +285,10 @@ export function HomeScreen({
             <path d="M9 6l6 6-6 6" />
           </svg>
         </button>
+        {onPath ? <ProfileStats onPath={() => onPath()} /> : null}
       </section>
+
+      {onPath && !offer ? <PathCard onOpen={onPath} /> : null}
 
       {offer ? (
         <section className="lessons-offer" aria-labelledby="lessons-offer-title">
