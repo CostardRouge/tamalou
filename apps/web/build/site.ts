@@ -106,7 +106,7 @@ export const OG_IMAGES: Record<ReadyLang, SocialCard> = {
   },
 };
 
-/** What the card says, in the home page's own words (src/landing/text.ts): three short lines, a sentence, the button and its note. */
+/** What the card says, in the home page's own words (src/landing/text/<code>.ts): three short lines, a sentence, the button and its note. */
 export const CARD_COPY: Record<
   ReadyLang,
   { lines: [string, string, string]; body: string; cta: string; note: string }

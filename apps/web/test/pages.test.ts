@@ -156,7 +156,7 @@ describe('pages', () => {
   });
 
   it('measures only what the legal notice lists', () => {
-    // Every event the code sends. A new one is described in src/legal/text.ts (count2) before it joins this list.
+    // Every event the code sends. A new one is described in every src/legal/text/<code>.ts (count2) before it joins this list.
     const sent = new Set<string>();
     const walk = (dir: string) => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
