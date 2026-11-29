@@ -104,6 +104,8 @@ const SAME_IN: Partial<Record<Lang, Partial<Record<Catalog, string[]>>>> = {
       'avatarOchre',
       'effectHolo',
       'paceNormal',
+      // «7 h 12»: Spanish writes hours and minutes as French does (checked 2026-11-29, the daily challenge).
+      'dailyIn',
     ],
     landing: ['cardAce', 'cardNumber'],
     legal: ['cookiesTitle'],

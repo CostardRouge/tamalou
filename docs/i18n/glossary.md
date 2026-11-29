@@ -56,6 +56,12 @@ Read by the `/translate` skill (`.claude/skills/translate/SKILL.md`) before ever
 | en calibrage | calibrating | en calibración | in calibrazione | em calibração | in Einstufung | 判定中 | 定级中 | 定級中 |
 | le code de récupération | the recovery code | el código de recuperación | il codice di recupero | o código de recuperação | der Wiederherstellungscode | 復元コード | 恢复码 | 復原碼 |
 | Mes parties | My games | Mis partidas | Le mie partite | Minhas partidas | Meine Spiele | 対戦履歴 | 我的对局 | 我的對局 |
+| la Partie du jour | the daily game | la Partida del día | la Partita del giorno | a Partida do dia | das Spiel des Tages | — | — | — |
+| un défi, défier | a challenge, challenge | un reto, retar | una sfida, sfidare | um desafio, desafiar | eine Herausforderung, herausfordern | — | — | — |
+| la donne d'un défi (les cartes telles que distribuées) | the deal | el reparto | la distribuzione | a distribuição | die Kartenverteilung (das Austeilen is the act) | — | — | — |
+| la série, d'affilée | the streak, in a row | la racha, seguidos | la serie, di fila | a sequência, seguidos | die Serie, in Folge | — | — | — |
+| le joker (de la série) | the joker | el comodín | il jolly | o coringa | der Joker | — | — | — |
+| le record | the best | el récord | il record | o recorde | der Rekord | — | — | — |
 | Réglages | Settings | Ajustes | Impostazioni | Configurações | Einstellungen | 設定 | 设置 | 設定 |
 | Affichage | Display | Presentación | Visualizzazione | Exibição | Anzeige | 表示 | 显示 | 顯示 |
 | pass-and-play (un seul appareil) | one device | un solo dispositivo | un solo dispositivo | um só aparelho | ein Gerät | 1台で | 一台设备 | 一台裝置 |

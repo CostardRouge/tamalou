@@ -113,6 +113,13 @@ const pt: LandingText = {
     'Olhar uma carta, trocar às cegas, o descarte rápido, a hora certa de pedir: cada lição mostra um gesto, contra Malo. Um erro é perdoado.',
   lessonsGo: 'Começar a primeira lição',
 
+  // The day's challenge (ADR-0031): the band leads to the game's tile (`#jour`).
+  dailyKicker: 'O desafio do dia',
+  dailyTitle: 'Uma distribuição, a mesma para todo mundo',
+  dailyText:
+    'Todo dia à meia-noite, uma rodada contra três bots, a mesma para todos. Compartilhe sua pontuação e suas jogadas, nunca suas cartas, desafie um amigo na mesma distribuição e mantenha sua sequência.',
+  dailyPlay: 'Aceitar o desafio',
+
   modesTitle: 'Depois, jogue para valer',
   modesSub: 'Rodadas em sequência até os 100 pontos, contra bots ou pessoas, ou os dois na mesma mesa.',
   modes: [

@@ -255,6 +255,11 @@ button {
   font-size: 1.45rem;
 }
 
+/* The result line wraps between its parts, never inside «Tamalou» (German's hyphenation cut «Tama-lou!», 2026-11-29). */
+:lang(de) .daily-tile h2.daily-score {
+  hyphens: manual;
+}
+
 .strip-block {
   display: grid;
   gap: 8px;

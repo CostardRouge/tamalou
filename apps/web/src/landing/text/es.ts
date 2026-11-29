@@ -103,6 +103,13 @@ const es: LandingText = {
   quizNext: 'Siguiente mano',
   quizScore: '{good} de {tries}',
 
+  // The day's challenge (ADR-0031): the band leads to the game's tile (`#jour`).
+  dailyKicker: 'El reto del día',
+  dailyTitle: 'Un reparto, el mismo para todos',
+  dailyText:
+    'Cada día a medianoche, una ronda contra tres bots, la misma para todos. Comparte tu puntuación y tus jugadas, nunca tus cartas, reta a un amigo con el mismo reparto y mantén tu racha.',
+  dailyPlay: 'Aceptar el reto',
+
   modesTitle: 'Después, juega de verdad',
   modesSub: 'Rondas encadenadas hasta los 100 puntos, contra bots o contra personas, o ambos en la misma mesa.',
   modes: [
