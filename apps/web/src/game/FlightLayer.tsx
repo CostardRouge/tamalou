@@ -618,16 +618,47 @@ function CarriedCard({
       }
       await sleep(220);
       if (!alive) return;
-      // The player's turn is over (nothing more in their lane): the hand goes back to their seat before it fades, as a
-      // player sits back, rather than resting on the last card it touched.
-      if ((r.busy.get(by) ?? 0) === 0 && r.current() !== by) {
+      // Nothing more in their lane: the hand goes back to their seat before it fades, as a player sits back, rather than
+      // resting on the last card it touched — once their turn is over, and also when that card is another player's
+      // (2026-11-30): a power that looked at my card left the hand fading on my hand while the bot still weighed up its
+      // swap, and its next gesture set off from there, which read as an action on my cards. A move arriving on the way
+      // takes the hand from where it has got to.
+      const touched = flight.tap ? flight.from : flight.to;
+      const theirs = !touched.startsWith('slot:') || touched.startsWith(`slot:${by}:`);
+      if ((r.busy.get(by) ?? 0) === 0 && (r.current() !== by || !theirs)) {
         const home = boxOf(`[data-seat="${CSS.escape(by)}"]`);
         if (home) {
           const x = home.x + home.w / 2;
           const y = home.y + home.h - 10;
-          await move(x, y);
-          r.at.set(by, { x, y, t: performance.now() });
+          const track = () => r.at.set(by, { x: hx.get(), y: hy.get(), t: performance.now() });
+          const follow = [hx.on('change', track), hy.on('change', track)];
+          const back = move(x, y);
+          // Its next gesture starts from here at once, with a hand of its own: this one gets out of the way.
+          const next = new Promise<void>((resolve) => {
+            const poll = setInterval(() => {
+              if (!alive || (r.busy.get(by) ?? 0) > 0) {
+                clearInterval(poll);
+                resolve();
+              }
+            }, 40);
+            void back.then(() => {
+              clearInterval(poll);
+              resolve();
+            });
+          });
+          await next;
+          for (const stop of follow) stop();
           if (!alive) return;
+          if ((r.busy.get(by) ?? 0) > 0) {
+            hx.stop();
+            hy.stop();
+            track();
+            setHandOn(false);
+            clearTimeout(safety);
+            latest.current.onDone();
+            return;
+          }
+          track();
         }
       }
       setHandOn(false);

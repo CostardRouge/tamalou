@@ -122,6 +122,9 @@ code, though the game speaks French first. Codenames are French card words, in a
 - At the end of a round, a player with no card left gets an empty place in their row, as on the table, instead of a
   shorter row.
 - In the panel where you set up a game, only the middle scrolls now: the title and «Jouer» stay in place.
+- A bot that looks at one of your cards with a power now takes its hand back to its seat while it thinks, instead of
+  leaving it on your cards and setting off from there on its next move, which looked like it was doing something to
+  your cards.
 
 ## [0.16.1] - 2026-11-25 — Piquet
 
