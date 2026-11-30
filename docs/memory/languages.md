@@ -55,3 +55,7 @@ Read before touching a dictionary, `packages/shared/src/languages.ts`, the langu
 - **Typography fixes**: `listComma` + `joinList()` for every list the code joins; CJK text never under 12 px (`.ibtn small`, `.seat-sub` raised in `styles/lang.css`; `i18n:shots` reports any); a title's `em` never broken; `botNames` is the one key allowed ASCII commas (a data list), the typography test skips it.
 - **Social cards**: `fonts-noto-cjk` must be installed to draw them (the container's apt works as root); `card.mjs` names the right Noto CJK variant per language after the site's font, sets a 60 px title and a tighter body for these scripts, and a `\u2060` word joiner keeps «1台», «设备», «裝置» whole.
 - **Not done**: no native has read any of the three; the katakana «タマルー» appears once, in the Japanese home page's description (to confirm). L4 (rules pages per language, install screenshots per language, Weblate) is optional and waits for the owner.
+
+## The quick discard's match (2026-11-30)
+
+- **French said «de même valeur» in six game keys** (`promptQuickAs`, `promptQuick`, `promptQuickOpen`, `rc_quickText`, `rc_same`, `rule_quickEnabled_help`) while the rule is the same **rank** (SPEC § 2; a Jack and a King are both worth 10 and do not match); es, it, pt, de had followed it with «valor», «valore», «Wert». Now «de même rang», as the home page already said; the other languages' words are in the glossary's «Same rank» note. **How to apply**: «valeur» is a card's points, never the quick discard's match; grep a new quick-discard text for «valeur» before translating it.

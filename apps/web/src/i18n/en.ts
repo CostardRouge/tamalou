@@ -138,7 +138,7 @@ export const en: Messages = {
   promptGive: 'Well spotted! Give {name} one of your cards.',
   promptWaitGive: '{name} is picking a card to give.',
   promptRoundEnding: 'End of the round…',
-  promptQuickOpen: 'The discard is open! Same value as the top card? Drag yours onto it.',
+  promptQuickOpen: 'The discard is open! Same rank as the top card? Drag yours onto it.',
   dropHint: 'Throw here',
   dropHintHot: 'Let go to discard',
   promptWaiting: '{name}’s turn.',
@@ -192,7 +192,7 @@ export const en: Messages = {
   rc_noPowers: 'No powers',
   rc_quick: 'The quick discard',
   rc_quickText:
-    'As soon as a card lands face up on the discard, quickly put a card of the same value on it, even out of turn.',
+    'As soon as a card lands face up on the discard, quickly put a card of the same rank on it, even out of turn.',
   rc_tamalou: 'Tamalou!',
   rc_tamalouText:
     'If you think you have the fewest points, call Tamalou: the others play one last turn, then everyone counts.',
@@ -201,7 +201,7 @@ export const en: Messages = {
   rc_seen: 'seen at the start',
   rc_you: 'you',
   rc_other: 'someone',
-  rc_same: 'same value',
+  rc_same: 'same rank',
   rc_penalty: 'missed: penalty',
   rc_lastTurn: 'last turn',
   rc_out: 'out at {n}',
