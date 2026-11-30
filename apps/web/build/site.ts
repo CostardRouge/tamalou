@@ -257,10 +257,10 @@ export interface Screenshot {
 }
 export const SCREENSHOTS: Screenshot[] = [
   { file: 'screen-table-narrow.png', form: 'narrow', view: 'table' },
-  { file: 'screen-home-narrow.png', form: 'narrow', view: 'home' },
+  { file: 'screen-hand-narrow.png', form: 'narrow', view: 'home' },
   { file: 'screen-rules-narrow.png', form: 'narrow', view: 'rules' },
   { file: 'screen-table-wide.png', form: 'wide', view: 'table' },
-  { file: 'screen-home-wide.png', form: 'wide', view: 'home' },
+  { file: 'screen-hand-wide.png', form: 'wide', view: 'home' },
 ];
 
 /** What the installed app says of itself in a language: its manifest (build/pwa.ts, one file per language). */

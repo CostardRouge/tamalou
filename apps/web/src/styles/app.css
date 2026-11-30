@@ -153,10 +153,7 @@ button {
   color: var(--muted);
 }
 
-.icon-btn svg,
-.mode-icon svg,
-.mode-go,
-.last-play svg {
+.icon-btn svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -164,6 +161,576 @@ button {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* The launch screen in tabs (the owner's picks on the 2026-11-30 canvases, ADR-0033): a page per tab, made of sections
+   whose rows sit in one rounded list each, and the tab bar at the bottom (a column at the left on a wide screen). */
+.home-tabbed {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  /* The fan's cards turn out past the screen's right edge: they are cut there, the page never widens. */
+  overflow-x: clip;
+}
+
+.home-page {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.home-hello {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-title {
+  margin: 8px 0 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.home-section {
+  display: grid;
+  gap: 8px;
+}
+
+.home-section h2 {
+  margin: 0 0 0 4px;
+  color: var(--muted);
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.home-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.home-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.home-row:first-child {
+  border-top: 0;
+}
+
+:is(button, a).home-row:hover {
+  background: var(--surface-2);
+}
+
+:is(button, a).home-row:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: -2px;
+}
+
+.row-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  --tone: var(--a);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+}
+
+.tone-pass,
+.tone-ranked {
+  --tone: var(--b-ink);
+}
+
+.tone-online,
+.tone-learn {
+  --tone: var(--good-ink);
+}
+
+.tone-path {
+  --tone: var(--seat-4);
+}
+
+.tone-plain {
+  --tone: var(--muted);
+}
+
+.row-icon svg,
+.row-end,
+.tabbar svg,
+.fan-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.row-words {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.row-words b {
+  font-family: var(--f-display);
+  font-size: 1.02rem;
+}
+
+.row-words small {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.row-value {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.row-end {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.row-locked .row-icon {
+  --tone: var(--muted);
+}
+
+.row-locked .row-words b {
+  color: var(--muted);
+}
+
+.home-note {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--muted);
+}
+
+.me-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 80px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+
+.me-words {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.me-words b {
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me-words small {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.me-edit {
+  flex: none;
+  color: var(--a);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.home-page .version {
+  margin: 0;
+  text-align: center;
+}
+
+/* The tab bar: four tabs, an icon over a word; a coral dot while the day's challenge waits. */
+.tabbar {
+  position: fixed;
+  /* Under every panel (.overlay is 10): a mode's sheet keeps its «Jouer» at the bottom, over the tabs. */
+  z-index: 9;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.tabbar button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 2px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tabbar button.on {
+  color: var(--a);
+  font-weight: 800;
+}
+
+.tabbar button.on svg {
+  stroke-width: 2.4;
+}
+
+.tabbar button:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: -4px;
+}
+
+.tab-dot {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--b);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* The hand (home/Hand.tsx): the games to play now as a fan of cards, cut by a swipe («la coupe»). */
+.fan {
+  --fan-w: min(300px, calc(100% - 70px));
+  --fan-h: clamp(300px, 48dvh, 380px);
+  display: grid;
+  gap: 10px;
+}
+
+.fan-cards {
+  position: relative;
+  /* The cards' z-indexes stay inside the hand: the lists after it paint over a card turned their way. */
+  isolation: isolate;
+  height: var(--fan-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.fan-card {
+  position: absolute;
+  top: 4px;
+  bottom: 8px;
+  left: calc(50% - var(--fan-w) / 2 - 24px);
+  width: var(--fan-w);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 34px -22px rgba(19, 21, 27, 0.55);
+  transform-origin: 50% 150%;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
+    filter 0.3s;
+}
+
+.fan-accent {
+  border-color: transparent;
+  background: var(--a);
+  color: var(--on-accent);
+}
+
+.fan-behind {
+  cursor: pointer;
+  filter: brightness(0.96);
+}
+
+.fan-hidden {
+  visibility: hidden;
+}
+
+.fan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.fan-kicker {
+  order: -1;
+  margin: 4px 0 0;
+  color: var(--a);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.fan-accent .fan-kicker {
+  color: inherit;
+}
+
+.fan-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--a) 12%, transparent);
+  color: var(--a);
+}
+
+.fan-card[data-offer="lessons"] .fan-icon {
+  background: color-mix(in srgb, var(--good) 14%, transparent);
+  color: var(--good-ink);
+}
+
+.fan-card[data-offer="path"] .fan-icon {
+  background: color-mix(in srgb, var(--seat-4) 14%, transparent);
+  color: var(--seat-4);
+}
+
+.fan-card[data-offer="ranked"] .fan-icon {
+  background: color-mix(in srgb, var(--b) 14%, transparent);
+  color: var(--b-ink);
+}
+
+.fan-art {
+  position: relative;
+  flex: none;
+  width: 104px;
+  height: 64px;
+}
+
+.fan-art .card {
+  --w: 40px;
+  position: absolute;
+  top: 2px;
+  transform-origin: 50% 160%;
+}
+
+.fan-art .card:nth-child(1) {
+  left: 12px;
+  rotate: -16deg;
+}
+
+.fan-art .card:nth-child(2) {
+  left: 32px;
+  rotate: -3deg;
+}
+
+.fan-art .card:nth-child(3) {
+  left: 52px;
+  rotate: 11deg;
+}
+
+.fan-title {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 1.6rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.fan-title::first-letter {
+  text-transform: uppercase;
+}
+
+.fan-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.fan-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fan-chips li {
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--on-accent) 16%, transparent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fan-act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 18px;
+  line-height: 1.15;
+  text-align: center;
+  margin-top: auto;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--a);
+  color: var(--on-accent);
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.fan-act svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.fan-accent .fan-act {
+  background: var(--surface);
+  color: var(--a);
+}
+
+.fan-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.fan-dots button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.fan-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+
+.fan-dots button.on::before {
+  width: 18px;
+  background: var(--a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-card,
+  .fan-dots button::before {
+    transition: none;
+  }
+}
+
+/* A wide screen: the tabs become a column at the left; «Jouer» lays the hand beside its list. */
+@media (min-width: 900px) {
+  .home-tabbed {
+    max-width: none;
+    margin: 0;
+    padding: 24px 40px 40px calc(220px + 40px);
+  }
+
+  .home-page {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .page-challenges,
+  .page-progress,
+  .page-me {
+    max-width: 620px;
+  }
+
+  .page-play {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: center;
+  }
+
+  .page-play .home-bar {
+    grid-column: 1 / -1;
+  }
+
+  /* The fan opens to the right: its cards start at the column's left so the turned ones stay clear of the list. */
+  .page-play .fan-card {
+    left: 4%;
+  }
+
+  .tabbar {
+    top: 0;
+    right: auto;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 84px 14px 24px;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .tabbar button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 0.98rem;
+  }
+
+  .tabbar button.on {
+    background: color-mix(in srgb, var(--a) 12%, transparent);
+  }
+
+  .tab-dot {
+    position: static;
+    margin-left: auto;
+  }
 }
 
 /* The day's challenge (challenge/Daily.tsx, the owner's pick C on the 2026-11-27 canvas): a tile above the last game,
@@ -563,216 +1130,6 @@ button {
 
 .streak-jokerline.used b {
   color: var(--muted);
-}
-
-/* The last game: one big card, ready to play again in one touch. */
-.last-game {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  gap: 12px;
-  padding: 22px 20px 20px;
-  border-radius: 28px;
-  background: var(--a);
-  color: var(--on-accent);
-  box-shadow: 0 18px 36px -22px var(--a);
-}
-
-.last-cards {
-  position: absolute;
-  top: 18px;
-  right: 6px;
-  width: 140px;
-  height: 110px;
-  pointer-events: none;
-}
-
-.last-cards .card {
-  --w: 52px;
-  position: absolute;
-  top: 10px;
-  transform-origin: 50% 160%;
-}
-
-.last-cards .card:nth-child(1) {
-  left: 18px;
-  rotate: -18deg;
-}
-
-.last-cards .card:nth-child(2) {
-  left: 40px;
-  rotate: -4deg;
-}
-
-.last-cards .card:nth-child(3) {
-  left: 62px;
-  rotate: 12deg;
-}
-
-.last-kicker {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.last-game h2 {
-  max-width: calc(100% - 128px);
-  font-size: 1.7rem;
-  line-height: 1.05;
-}
-
-.last-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.last-chips li {
-  padding: 5px 10px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--on-accent) 16%, transparent);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.last-play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 56px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--a);
-  font-family: var(--f-display);
-  font-size: 1.2rem;
-  font-weight: 800;
-}
-
-.last-play svg {
-  fill: currentColor;
-  stroke: none;
-}
-
-.home-more {
-  margin: 6px 0 -4px;
-  font-size: 1.1rem;
-}
-
-.mode-tiles {
-  display: grid;
-  gap: 10px;
-}
-
-.mode-tile {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 78px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
-  color: var(--ink);
-  text-align: left;
-}
-
-.mode-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 16px;
-  --tone: var(--a);
-  background: color-mix(in srgb, var(--tone) 14%, transparent);
-  color: var(--tone);
-}
-
-.mode-pass .mode-icon {
-  --tone: var(--b-ink);
-}
-
-.mode-online .mode-icon {
-  --tone: var(--good-ink);
-}
-
-.mode-icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.mode-words {
-  flex: 1;
-  display: grid;
-  gap: 3px;
-}
-
-.mode-words b {
-  font-family: var(--f-display);
-  font-size: 1.05rem;
-}
-
-.mode-words small {
-  color: var(--muted);
-  line-height: 1.35;
-}
-
-.mode-go {
-  flex: none;
-  color: var(--muted);
-}
-
-/* «Ou une autre partie» as a bento (the owner's pick on the 2026-11-29 canvas, ADR-0032): the solo tile tall on the
-   left, the others beside and under it, each its icon above its words. */
-.mode-tiles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.mode-tile {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 116px;
-  padding: 14px;
-}
-
-.mode-tile .mode-words {
-  flex: none;
-}
-
-.mode-tile .mode-go {
-  display: none;
-}
-
-.mode-tile.mode-solo {
-  grid-row: span 2;
-}
-
-.home-foot {
-  display: grid;
-  justify-items: center;
-  gap: 0;
-}
-
-.home-foot a {
-  padding: 10px 4px;
-  color: var(--a);
-  font-weight: 600;
-}
-
-.home-foot a + a {
-  padding-top: 0;
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 0.9rem;
 }
 
 /* The panel a mode opens: from the bottom, nearly the whole screen, its "Jouer" always in reach. */
@@ -5328,83 +5685,6 @@ html:has(.overlay) body {
   align-self: center;
 }
 
-/* The greeting on the launch screen (the owner's pick ProfilB on the 2026-11-24 canvas): the avatar, «Bonjour …»,
-   a touch opens «Mon profil». */
-.hello-card {
-  display: grid;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
-}
-
-.hello-me,
-.hello-games {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  text-align: left;
-}
-
-.hello-me {
-  gap: 12px;
-  min-height: 72px;
-  padding: 10px 14px 10px 10px;
-}
-
-.hello-games {
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 10px 0 14px;
-  border-top: 1px solid var(--line);
-  font-size: 0.9rem;
-}
-
-.hello-games .muted {
-  flex: 1;
-  text-align: right;
-}
-
-.hello-games svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hello-words {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-}
-
-.hello-words b {
-  font-family: var(--f-display);
-  font-size: 1.25rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hello-words small {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.hello-edit {
-  flex: none;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--a);
-}
-
 /* «Mon profil» (ProfilA): the avatar large as it changes, the name, eight colours, twelve icons. */
 .profile {
   display: grid;
@@ -5640,10 +5920,6 @@ html:has(.overlay) body {
 }
 
 /* «Classé» (ranked/RankedScreen.tsx, the owner's pick C on the 2026-11-27 canvas): the ranked profile, step R0. */
-.mode-ranked .mode-icon {
-  --tone: var(--b-ink);
-}
-
 .ranked {
   display: grid;
   gap: 14px;
@@ -6019,44 +6295,6 @@ html:has(.overlay) body {
 /* The lessons (lessons/, the owner's picks on the 2026-11-29 canvas): «Apprendre» on the launch screen and its list (I),
    the game's own table in a spotlight with the guide's bubble (E), and the end card (K). The spotlight and the bubble
    let every touch through to the table: a move the lesson does not want is refused by the lesson, kindly (E1). */
-.mode-learn .mode-icon {
-  --tone: var(--good-ink);
-}
-
-.lessons-offer {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px 14px;
-  align-items: center;
-  padding: 14px;
-  border: 2px solid var(--good);
-  border-radius: 20px;
-  background: var(--surface);
-}
-
-.lessons-offer .mode-icon {
-  --tone: var(--good-ink);
-}
-
-.lessons-offer-words h2 {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: 1.1rem;
-}
-
-.lessons-offer-words p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-.lessons-offer-acts {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .lessons {
   display: grid;
   gap: 12px;

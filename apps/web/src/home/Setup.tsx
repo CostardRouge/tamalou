@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { trackEvent } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
 import { createRoom } from '../connection/remote.ts';
-import { Overlay } from '../game/Overlay.tsx';
+import { focusOnMount, Overlay } from '../game/Overlay.tsx';
 import { currentLocale, type Key, plural, presetText, t } from '../i18n/index.ts';
 import { reportUsage } from '../usage.ts';
 import type { GameChoice } from './HomeScreen.tsx';
@@ -81,16 +81,18 @@ interface Props {
   onPlay: () => void;
   onEdit: () => void;
   onRoom: (code: string, name: string, made?: boolean) => void;
+  /** Online, opened to join a friend's room: the code field takes the focus. */
+  join?: boolean;
 }
 
-export function SetupSheet({ c, set, linked, changes, onClose, onPlay, onEdit, onRoom }: Props) {
+export function SetupSheet({ c, set, linked, changes, onClose, onPlay, onEdit, onRoom, join = false }: Props) {
   const preset = PRESETS.find((p) => p.id === c.preset);
   const fits = c.mode === 'online' || fitsTable(c);
   return (
     <Overlay className="sheet-overlay" labelledBy="setup-title" onClose={onClose}>
       <div className="sheet">
         <div className="panel-head">
-          <h2 id="setup-title">{t(MODE_KEY[c.mode])}</h2>
+          <h2 id="setup-title">{t(c.mode === 'online' && join ? 'homeJoin' : MODE_KEY[c.mode])}</h2>
           <button type="button" className="ghost" onClick={onClose}>
             {t('close')}
           </button>
@@ -98,7 +100,7 @@ export function SetupSheet({ c, set, linked, changes, onClose, onPlay, onEdit, o
         {c.mode === 'online' ? (
           <div className="setup-online sheet-body">
             <p className="muted">{t('onlineHint')}</p>
-            <OnlineForm name={c.name} onName={(name) => set({ name })} onRoom={onRoom} />
+            <OnlineForm name={c.name} onName={(name) => set({ name })} onRoom={onRoom} joining={join} />
           </div>
         ) : (
           <form
@@ -312,10 +314,12 @@ function OnlineForm({
   name,
   onName,
   onRoom,
+  joining,
 }: {
   name: string;
   onName: (name: string) => void;
   onRoom: (code: string, name: string, made?: boolean) => void;
+  joining: boolean;
 }) {
   const [code, setCode] = useState('');
   const [error, setError] = useState<Key | null>(null);
@@ -352,6 +356,7 @@ function OnlineForm({
         <div className="join-row">
           <input
             id="room-code-input"
+            ref={joining ? focusOnMount : undefined}
             className="mono code-input"
             value={code}
             maxLength={7}

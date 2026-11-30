@@ -1,6 +1,6 @@
 # The daily challenge and the friend's challenge
 
-Read before touching `packages/shared/src/challenge.ts`, `packages/room/src/challenge.ts`, `apps/web/src/challenge/`, the day's tile on the launch screen or the challenge's end in `RoundOver.tsx`. The decision and the owner's picks are ADR-0031; the canvas is https://claude.ai/artifact/A7zR26WdcxrCrp62YhWBTK (private to him).
+Read before touching `packages/shared/src/challenge.ts`, `packages/room/src/challenge.ts`, `apps/web/src/challenge/`, the day's tile (on the launch screen's «Défis» tab since 2026-11-30, ADR-0033, and the top card of the hand on «Jouer» while it waits) or the challenge's end in `RoundOver.tsx`. The decision and the owner's picks are ADR-0031; the canvas is https://claude.ai/artifact/A7zR26WdcxrCrp62YhWBTK (private to him).
 
 ## What makes two devices deal the same game (2026-11-29)
 

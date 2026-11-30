@@ -9,6 +9,7 @@ import { HomeScreen } from '../src/home/HomeScreen.tsx';
 import { refreshProfile } from '../src/profile/avatar.ts';
 import { dailyResult, type PlayedGame, playedGames, reloadHistory } from '../src/profile/history.ts';
 import { setUsageAvailable } from '../src/usage.ts';
+import { openTab } from './launch.ts';
 
 afterEach(() => {
   cleanup();
@@ -73,6 +74,7 @@ describe('the day’s tile', () => {
     refreshProfile();
     const onDaily = vi.fn();
     render(<HomeScreen onPlay={() => {}} onDaily={onDaily} />);
+    openTab('Défis');
     const today = todayChallenge();
     expect(screen.getByText(`Partie du jour · n° ${today?.number}`)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Jouer le défi' }));
@@ -84,6 +86,7 @@ describe('the day’s tile', () => {
     localStorage.setItem('tamalou-history', JSON.stringify([played({ daily: day })]));
     reloadHistory();
     render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
+    openTab('Défis');
     expect(screen.getByRole('heading', { name: '4 points · 1er sur 4 · Tamalou ! réussi' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Jouer le défi' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Partager' })).toBeTruthy();
@@ -107,6 +110,7 @@ describe('the day’s tile', () => {
     const writeText = vi.fn(async (_text: string) => {});
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
+    openTab('Défis');
     fireEvent.click(screen.getByRole('button', { name: 'Partager' }));
     expect(await screen.findByRole('button', { name: 'Copié !' })).toBeTruthy();
     // Counted for the statistics (ADR-0024): a result went out.
@@ -181,12 +185,14 @@ describe('the streak', () => {
 
   it('shows nothing before a first day’s challenge', () => {
     render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
+    openTab('Défis');
     expect(screen.queryByText(/d’affilée/)).toBeNull();
   });
 
   it('shows the days in a row, the record, this week and the joker on the tile', () => {
     keep(-1, -2, -3);
     render(<HomeScreen onPlay={() => {}} onDaily={() => {}} />);
+    openTab('Défis');
     expect(screen.getByText('3 jours d’affilée')).toBeTruthy();
     expect(screen.getByText('record : 3')).toBeTruthy();
     expect(screen.getByRole('list', { name: 'Cette semaine' }).children).toHaveLength(7);

@@ -43,6 +43,8 @@ Read with `docs/i18n/glossary.md` before translating into German (the `/translat
 
 The action bar's captions (`bar*`) are **one short word**: `Ablage`, `Schnell`, `Passen`, `Behalten`, `Weiter`, `Abbruch`, `Zurück` (their full words are in the `aria-label`). Buttons keep to the French length where a German word allows («Gemerkt» for «C’est mémorisé», «Alles klar» for «C’est noté», «Ablage nehmen» for «Prendre la défausse»); long compounds are hyphenated by the stylesheet. Check `pnpm i18n:shots de`.
 
+The launch screen's tab bar (2026-11-30, ADR-0033) has room for one short word per tab: «Spielen», «Challenges», «Fortschritt», «Du». **«Challenges» is a deliberate exception to the glossary's «Herausforderung»** (seventeen letters do not fit a phone's tab, and German apps say «Challenges»); everywhere else, the challenge stays «Herausforderung» / «herausfordern». Do not «fix» it back.
+
 ## Names
 
 - Bots (`botNames`): nine old-fashioned, faintly comic German first names, A to I, alternating women and men: Adelheid, Balduin, Clementine, Detlef, Erna, Fridolin, Gertrud, Hubertus, Irmgard.

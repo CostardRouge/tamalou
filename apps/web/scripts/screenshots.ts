@@ -28,9 +28,11 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePa
 
 const open = async (page: Page, view: Screenshot['view']) => {
   await page.goto(new URL('play/', base).href);
-  await page.getByRole('button', { name: 'Jouer' }).waitFor();
+  // The launch screen's hand (ADR-0033): the remembered setup is a card of it, «Rejouer».
+  await page.getByRole('button', { name: 'Rejouer' }).waitFor();
   if (view === 'home') return;
-  await page.getByRole('button', { name: 'Jouer' }).click();
+  // The day's challenge may be the top card: the button of a card behind is pressed as a screen reader would.
+  await page.getByRole('button', { name: 'Rejouer' }).dispatchEvent('click');
   await page.getByRole('button', { name: 'C’est mémorisé' }).click();
   // The deal settles: the bots before me play on the real clock, then the bar offers me the draw, and the "À toi !"
   // greeting leaves the deck in view again.
@@ -40,7 +42,9 @@ const open = async (page: Page, view: Screenshot['view']) => {
     .waitFor({ state: 'hidden', timeout: 8000 })
     .catch(() => {});
   if (view === 'rules') {
-    await page.getByRole('button', { name: 'Règles' }).click();
+    // The rules sit in the top bar's «⋯» menu since 2026-11-24.
+    await page.getByRole('button', { name: 'Plus d’options' }).click();
+    await page.getByRole('menuitem', { name: 'Règles' }).click();
     await page.locator('.rc-slide').first().waitFor();
   }
 };

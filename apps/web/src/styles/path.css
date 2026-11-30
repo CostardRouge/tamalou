@@ -86,20 +86,17 @@
 }
 
 .path-streak svg,
-.hello-stat svg,
 .path-star-icon {
   width: 16px;
   height: 16px;
   flex: none;
 }
 
-.path-streak svg,
-.stat-days svg {
+.path-streak svg {
   fill: var(--b);
 }
 
-.path-star-icon,
-.stat-stars svg {
+.path-star-icon {
   fill: var(--star);
 }
 
@@ -276,7 +273,6 @@
 }
 
 .path-tag small,
-.path-card-kicker,
 .step-label,
 .step-end-kicker {
   font-size: 0.7rem;
@@ -654,134 +650,6 @@
   justify-self: center;
 }
 
-/* ------------------------------------------------------------ the launch screen */
-
-.hello-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 0 10px 10px;
-}
-
-.hello-stat {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border: 0;
-  border-radius: 14px;
-  text-align: center;
-}
-
-.hello-stat b {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--f-display);
-  font-size: 1.15rem;
-}
-
-.hello-stat small {
-  font-size: 0.78rem;
-}
-
-.stat-days {
-  background: var(--streak-soft);
-  color: var(--b-ink);
-}
-
-.stat-stars {
-  background: var(--star-soft);
-  color: var(--star-ink);
-}
-
-.path-card {
-  display: grid;
-  gap: 14px;
-  padding: 18px;
-  border: 1px solid #2a2f3a;
-  border-radius: 20px;
-  background: #13151b;
-  color: #eceef3;
-  box-shadow: var(--shadow);
-}
-
-.path-card .path-card-kicker {
-  margin: 0;
-  color: #9298a8;
-}
-
-.path-card-step {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.path-card-step > span:last-child {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-
-.path-card-num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border: 5px solid #7089ff;
-  border-radius: var(--r-pill);
-  background: #fafbfd;
-  color: #13151b;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: 1.4rem;
-  box-sizing: border-box;
-}
-
-.path-card h2 {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: 1.35rem;
-}
-
-.path-card small {
-  color: #9298a8;
-}
-
-.path-card-bar {
-  display: flex;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.path-card-bar li {
-  flex: 1;
-  height: 6px;
-  border-radius: var(--r-pill);
-  background: #2a2f3a;
-}
-
-.path-card-bar li.won {
-  background: #7089ff;
-}
-
-.path-card-bar li.next {
-  background: color-mix(in srgb, #7089ff 45%, #13151b);
-}
-
-.path-card-go {
-  min-height: 52px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: #7089ff;
-  color: #0e1015;
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
 /* The effects still to win in «Tes cartes». */
 .segmented label.locked {
   color: var(--muted);
@@ -960,13 +828,4 @@
   justify-self: center;
   background: #1f232c;
   color: #eceef3;
-}
-
-.stat-feats {
-  background: color-mix(in srgb, var(--a) 12%, var(--surface));
-  color: var(--a);
-}
-
-.stat-feats svg {
-  fill: var(--a);
 }

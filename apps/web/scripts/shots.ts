@@ -78,7 +78,8 @@ async function inspect(page: Page, pseudo: boolean, cjk: boolean): Promise<strin
       const doc = document.documentElement;
       if (doc.scrollWidth > innerWidth + 1) found.push(`page ${doc.scrollWidth}px wide in a ${innerWidth}px window`);
       for (const el of document.querySelectorAll<HTMLElement>('body *')) {
-        if (!el.checkVisibility?.() || el.closest('svg, .card')) continue;
+        // Screen-reader-only text is clipped to nothing on purpose.
+        if (!el.checkVisibility?.() || el.closest('svg, .card, .sr-only')) continue;
         const cs = getComputedStyle(el);
         if (cs.display === 'inline' || cs.display === 'contents') continue;
         const scrolls = /auto|scroll/.test(cs.overflowX);
@@ -94,7 +95,8 @@ async function inspect(page: Page, pseudo: boolean, cjk: boolean): Promise<strin
       for (let n = texts.nextNode(); n; n = texts.nextNode()) {
         const el = n.parentElement;
         const box = el?.closest<HTMLElement>('button, a, label, li, td, th, summary');
-        if (!el || !box || !n.textContent?.trim() || !el.checkVisibility?.() || el.closest('svg, .card')) continue;
+        if (!el || !box || !n.textContent?.trim() || !el.checkVisibility?.() || el.closest('svg, .card, .sr-only'))
+          continue;
         range.selectNodeContents(n);
         const r = range.getBoundingClientRect();
         const b = box.getBoundingClientRect();
@@ -145,20 +147,28 @@ const button = (page: Page, key: keyof Messages) => page.getByRole('button', { n
 
 /** The screens, in the order a player meets them; each step leaves the page on the next one. */
 const SCREENS: Array<[string, (page: Page) => Promise<void>]> = [
-  ['home', async (page) => void (await page.locator('.mode-tile').first().waitFor())],
-  ['settings', async (page) => void (await page.getByRole('button', { name: dict.settings }).click())],
+  // The launch screen's four tabs (ADR-0033), each a page of its own.
+  ['home', async (page) => void (await page.locator('.fan-card').first().waitFor())],
+  ['challenges', async (page) => void (await page.locator('#tab-challenges').click())],
+  ['progress', async (page) => void (await page.locator('#tab-progress').click())],
+  ['me', async (page) => void (await page.locator('#tab-me').click())],
+  [
+    'settings',
+    async (page) => void (await page.getByRole('button', { name: new RegExp(`^${dict.settings}`) }).click()),
+  ],
   [
     'setup',
     async (page) => {
       await button(page, 'close').click();
-      await page.locator('.mode-tile.mode-solo').click();
+      await page.locator('#tab-play').click();
+      await page.locator('.home-row').first().click();
       await page.locator('.sheet, .setup').first().waitFor();
     },
   ],
   [
     'peek',
     async (page) => {
-      await button(page, 'homePlay').click();
+      await page.getByRole('dialog').getByRole('button', { name: dict.homePlay, exact: true }).click();
       await button(page, 'actReady').waitFor({ timeout: 15000 });
     },
   ],

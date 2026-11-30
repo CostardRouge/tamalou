@@ -5,7 +5,7 @@ import pkg from '../../../package.json' with { type: 'json' };
 import { App } from '../src/App.tsx';
 import { updateSettings } from '../src/feedback/settings.ts';
 import { setLang } from '../src/i18n/index.ts';
-import { openMode, panel, playFromPanel } from './launch.ts';
+import { openMode, openTab, panel, playFromPanel } from './launch.ts';
 
 afterEach(cleanup);
 beforeEach(() => localStorage.clear());
@@ -87,18 +87,21 @@ describe('the app', () => {
 
   it('shows the release it was built from on the home screen', () => {
     render(<App />);
+    openTab('Moi');
     expect(screen.getByText(`v${pkg.version}`)).toBeTruthy();
   });
 
   it('links back to the site’s home page, in the game’s language', () => {
     render(<App />);
+    openTab('Moi');
     const link = screen.getByRole('link', { name: 'Découvrir le jeu et ses règles' });
     expect(link.getAttribute('href')).toBe('../');
   });
 
   it('lists the languages in the settings, each named in itself, and offers to report a translation', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Réglages' }));
+    openTab('Moi');
+    fireEvent.click(screen.getByRole('button', { name: /^Réglages/ }));
     expect(screen.getByRole('radio', { name: 'Français' })).toHaveProperty('checked', true);
     expect(screen.getByText('English').closest('label')?.getAttribute('lang')).toBe('en');
     // French is the source: nothing to report there.
