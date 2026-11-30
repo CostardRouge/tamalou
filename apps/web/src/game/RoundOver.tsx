@@ -1,6 +1,6 @@
 import { type PlayerId, type PlayerView, stripCode, tableId, turnStrip } from '@tamalou/shared';
 import { motion } from 'motion/react';
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { trackEvent } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
 import { DailyResult, ShareButton } from '../challenge/Daily.tsx';
@@ -9,6 +9,8 @@ import { FriendCompare } from '../challenge/Friend.tsx';
 import type { GameConnection } from '../connection/types.ts';
 import { rememberedName } from '../home/name.ts';
 import { cardName, t } from '../i18n/index.ts';
+import { FeatChips } from '../path/Feats.tsx';
+import { earnGameFeats } from '../path/store.ts';
 import { useProfile } from '../profile/avatar.ts';
 import { gameLine, type PlayedGame, type PlayedMode, recordGame } from '../profile/history.ts';
 import { endGame } from '../usage.ts';
@@ -58,6 +60,8 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
   const result = view.lastResult;
   const over = view.phase === 'gameOver';
   const rounds = result?.round ?? 0;
+  // The achievements this game gave (ADR-0032), shown above the scores.
+  const [feats, setFeats] = useState<string[]>([]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, when the game is over
   useEffect(() => {
     if (!over) return;
@@ -69,7 +73,10 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
     const mode: PlayedMode = conn.handoff ? 'pass' : conn.presence ? 'online' : 'solo';
     const owner = rememberedName().toLocaleLowerCase();
     const me = conn.handoff ? view.players.find((p) => p.name.trim().toLocaleLowerCase() === owner)?.id : view.me;
-    if (me) recordGame(lineOf(view, conn, me, mode, challenge), conn.events());
+    if (me) {
+      recordGame(lineOf(view, conn, me, mode, challenge), conn.events());
+      setFeats(earnGameFeats(conn.events(), me));
+    }
   }, [over, rounds]);
   if (!result) return null;
   const waiting = conn.readyForNext().includes(view.me);
@@ -97,6 +104,7 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
                 : t('roundOver', { round: result.round })}
         </h2>
         <p className="headline">{headline}</p>
+        {over ? <FeatChips ids={feats} /> : null}
         {over && challenge && (daily || friend) ? <ChallengeEnd view={view} conn={conn} challenge={challenge} /> : null}
         <table className="scores">
           <thead>

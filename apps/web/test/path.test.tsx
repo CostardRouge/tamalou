@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { STEPS, stepById } from '@tamalou/path';
+import { FEATS, STEPS, stepById } from '@tamalou/path';
 import type { GameEvent } from '@tamalou/shared';
+import { READY_LANGS } from '@tamalou/shared/languages';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { newStepGame } from '../src/App.tsx';
@@ -8,9 +9,10 @@ import type { GameConnection } from '../src/connection/types.ts';
 import { HomeScreen } from '../src/home/HomeScreen.tsx';
 import { setLang } from '../src/i18n/index.ts';
 import { markLessonDone, resetLessonProgressCache } from '../src/lessons/progress.ts';
+import { FeatsScreen, featHow, featName } from '../src/path/Feats.tsx';
 import { PathScreen } from '../src/path/PathScreen.tsx';
 import { StepEnd } from '../src/path/StepEnd.tsx';
-import { pathProgress, recordPathGame, reloadPath, restorePath } from '../src/path/store.ts';
+import { earnGameFeats, pathProgress, recordPathGame, reloadPath, restorePath, syncFeats } from '../src/path/store.ts';
 import { botsLine, goalText, rulePills, stepTitle } from '../src/path/words.ts';
 import { historyFile, reloadHistory } from '../src/profile/history.ts';
 
@@ -156,12 +158,64 @@ describe('the solo path on screen', () => {
 });
 
 describe('the path’s words', () => {
-  it.each(['fr', 'en', 'es', 'it', 'pt', 'de'] as const)('fill every step’s sentence in %s', async (lang) => {
+  it.each(READY_LANGS)('fill every step’s sentence and achievement in %s', async (lang) => {
     await setLang(lang, false);
     for (const s of STEPS) {
       const words = [stepTitle(s), botsLine(s), ...rulePills(s), ...s.goals.map((g) => goalText(g, s))];
+      if (s === STEPS[0]) words.push(...FEATS.flatMap((f) => [featName(f.id), featHow(f.id)]));
       for (const w of words) expect(w, `${lang} ${s.id}`).not.toMatch(/\{|pathStep_|undefined/);
     }
     await setLang('fr', false);
+  });
+});
+
+describe('the achievements on screen', () => {
+  const madeCall: GameEvent[] = [
+    {
+      type: 'roundEnded',
+      result: {
+        round: 1,
+        caller: ME,
+        callerFailed: false,
+        scores: [{ player: ME, hand: 0, scored: 0, total: 0 }],
+        eliminated: [],
+      },
+    },
+    { type: 'gameEnded', winners: [ME], totals: [{ player: ME, total: 0 }] },
+  ];
+
+  it('are won by a game once, with the day, and shown as medals', () => {
+    const fresh = earnGameFeats(madeCall, ME, new Date(2026, 10, 29, 12));
+    expect(fresh).toEqual(['firstCall', 'zero', 'noPower']);
+    expect(earnGameFeats(madeCall, ME)).toBe(fresh);
+    expect(pathProgress().feats).toEqual({ firstCall: '2026-11-29', zero: '2026-11-29', noPower: '2026-11-29' });
+    render(<FeatsScreen onClose={noop} />);
+    expect(screen.getByText('3 sur 13')).toBeTruthy();
+    expect(screen.getByText(/Dernier obtenu · le 29 novembre/)).toBeTruthy();
+    expect(screen.getByText('Réussis deux défausses rapides dans la même manche.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Obtenus' }));
+    expect(screen.getAllByRole('listitem').filter((li) => li.closest('.feats-grid'))).toHaveLength(3);
+    fireEvent.click(screen.getByRole('radio', { name: 'À faire' }));
+    expect(screen.queryByText('Réussis ton premier Tamalou.')).toBeNull();
+  });
+
+  it('count what the device already holds: every lesson passed', () => {
+    for (const id of ['peekOwn', 'peekOther', 'blindSwap', 'peekSwap', 'quickOwn', 'quickOther', 'quickMiss', 'call']) {
+      markLessonDone(id);
+    }
+    expect(syncFeats()).toEqual(['scholar']);
+    expect(syncFeats()).toEqual([]);
+  });
+
+  it('say «Aucun succès» before the first', () => {
+    render(<FeatsScreen onClose={noop} />);
+    expect(screen.getByText(/Aucun succès pour l’instant/)).toBeTruthy();
+  });
+
+  it('are on the launch screen’s counts', () => {
+    earnGameFeats(madeCall, ME);
+    render(<HomeScreen onPlay={noop} onPath={noop} />);
+    fireEvent.click(screen.getByRole('button', { name: /succès sur 13/ }));
+    expect(screen.getByRole('dialog', { name: 'Succès' })).toBeTruthy();
   });
 });

@@ -22,6 +22,9 @@ code, though the game speaks French first. Codenames are French card words, in a
   the stars it won. Winning step 10 gives the Iridescent effect, step 15 the Holo one. It sits first on the launch
   screen, with your days in a row and your stars under your name, and «Mes parties» saves it with your games (and now
   your lessons too).
+- Achievements: thirteen medals, each saying how it is won — a first Tamalou, a quick discard on an opponent's card,
+  a round at zero, a game won without a power, every lesson, seven days in a row, the café chapter… They are won in any
+  game, show up at the end of the game that gave them, and sit on their own screen from the counts under your name.
 
 - The «Partie du jour»: every day one deal, the same for everyone — the same cards and the same three medium bots, one
   round of Classique. Its tile sits first on the launch screen; once played it shows your points and place, the

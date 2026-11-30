@@ -19,6 +19,7 @@ import { Overlay } from '../game/Overlay.tsx';
 import { type Key, plural, presetText, sitePaths, t } from '../i18n/index.ts';
 import { LessonsPanel } from '../lessons/LessonsPanel.tsx';
 import { doneCount, markLessonsOffered, nextLesson, useLessonProgress } from '../lessons/progress.ts';
+import { FeatsScreen } from '../path/Feats.tsx';
 import { PathCard, ProfileStats } from '../path/PathCard.tsx';
 import { Avatar } from '../profile/Avatar.tsx';
 import { refreshProfile, useProfile } from '../profile/avatar.ts';
@@ -211,6 +212,7 @@ export function HomeScreen({
   const [profileOpen, setProfileOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [rankedOpen, setRankedOpen] = useState(false);
+  const [featsOpen, setFeatsOpen] = useState(false);
   const [lessonsOpen, setLessonsOpen] = useState(lessons);
   const profile = useProfile();
   const history = useHistory();
@@ -285,7 +287,7 @@ export function HomeScreen({
             <path d="M9 6l6 6-6 6" />
           </svg>
         </button>
-        {onPath ? <ProfileStats onPath={() => onPath()} /> : null}
+        {onPath ? <ProfileStats onPath={() => onPath()} onFeats={() => setFeatsOpen(true)} /> : null}
       </section>
 
       {onPath && !offer ? <PathCard onOpen={onPath} /> : null}
@@ -460,6 +462,14 @@ export function HomeScreen({
               onClose={() => setRankedOpen(false)}
               onPlay={(code, gameId) => onRanked?.(code, gameId)}
             />
+          </div>
+        </Overlay>
+      ) : null}
+
+      {featsOpen ? (
+        <Overlay labelledBy="feats-title" onClose={() => setFeatsOpen(false)}>
+          <div className="panel feats-panel">
+            <FeatsScreen onClose={() => setFeatsOpen(false)} />
           </div>
         </Overlay>
       ) : null}

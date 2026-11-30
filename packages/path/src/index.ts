@@ -1,3 +1,4 @@
+export { type DeviceFacts, earnFeats, FEATS, type Feat, featById, gameFeats, lastFeat, stateFeats } from './feats.ts';
 export { goalMet, goalsMet, lessonsPassed } from './goals.ts';
 export {
   countStars,

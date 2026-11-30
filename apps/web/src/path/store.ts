@@ -1,5 +1,8 @@
+import { LESSON_IDS } from '@tamalou/lessons';
 import {
+  earnFeats,
   emptyProgress,
+  gameFeats,
   goalsMet,
   keepReward,
   lessonsPassed,
@@ -8,14 +11,16 @@ import {
   readProgress,
   recordStep,
   type StepOutcome,
+  stateFeats,
   stepById,
   unlockedRewards,
 } from '@tamalou/path';
-import { type GameEvent, localDay, type PlayerId } from '@tamalou/shared';
+import { type GameEvent, localDay, type PlayerId, streakOf } from '@tamalou/shared';
 import { useSyncExternalStore } from 'react';
 import type { DeckStyle } from '../cards/deck.ts';
 import { getSettings } from '../feedback/settings.ts';
 import { lessonProgress } from '../lessons/progress.ts';
+import { playedGames } from '../profile/history.ts';
 
 // The solo path's progress on this device (ADR-0032, packages/path): the stars, the days a step was played and the
 // effects kept from before; in localStorage and in «Mes parties»'s saved file, nowhere else.
@@ -114,4 +119,46 @@ export function restorePath(text: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** What the device keeps that achievements are read from: the path, the lessons, the streak, the day's challenge. */
+function deviceFacts(p: PathProgress) {
+  const done = lessonsDone();
+  const history = playedGames();
+  const days = [...history.flatMap((g) => (g.daily ? [g.daily] : [])), ...p.days];
+  return {
+    progress: p,
+    lessonsDone: done,
+    allLessons: LESSON_IDS.every((id) => done.has(id)),
+    bestStreak: streakOf(days, localDay(new Date())).best,
+    dailyDone: history.some((g) => g.daily),
+  };
+}
+
+/** Achievements the device's state already gives, kept with today's date; the new ones. */
+export function syncFeats(now = new Date()): string[] {
+  const p = pathProgress();
+  const { progress, fresh } = earnFeats(p, stateFeats(deviceFacts(p)), localDay(now));
+  if (fresh.length) write(progress);
+  return fresh;
+}
+
+/** The achievements a game gave, by the event that ended it: drawn twice, counted once. */
+const earned = new WeakMap<object, string[]>();
+
+/**
+ * A game just ended: the achievements its events give `me`, and those the device's state now gives (a step won, the
+ * day's challenge kept, a streak); the new ones, to show.
+ */
+export function earnGameFeats(events: readonly GameEvent[], me: PlayerId, now = new Date()): string[] {
+  const end = events.findLast((e) => e.type === 'gameEnded');
+  if (!end) return [];
+  const known = earned.get(end);
+  if (known) return known;
+  const p = pathProgress();
+  const ids = [...gameFeats(events, me), ...stateFeats(deviceFacts(p))];
+  const { progress, fresh } = earnFeats(p, ids, localDay(now));
+  if (fresh.length) write(progress);
+  earned.set(end, fresh);
+  return fresh;
 }

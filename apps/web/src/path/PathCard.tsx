@@ -1,6 +1,8 @@
 import {
   countStars,
   currentStep,
+  FEATS,
+  featById,
   isWon,
   MAX_STARS,
   pathDone,
@@ -19,8 +21,12 @@ import { botsLine, chapterName, stepTitle } from './words.ts';
 // The path on the launch screen (the owner's picks on the 2026-11-29 canvas): first, the step to play next and its
 // chapter's progress, «Continuer» opening its sheet; and on the profile card, the days in a row and the stars (C).
 
-/** The days in a row and the stars won, under «Bonjour». */
-export function ProfileStats({ onPath }: { onPath: () => void }) {
+/** A medal: the achievements' tile. */
+const MEDAL =
+  'M8 2h8l-2 6h-4zM12 9a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 3 1.5 2.8 3 .4-2.2 2.1.6 3L12 18.8l-2.9 1.5.6-3-2.2-2.1 3-.4z';
+
+/** The days in a row, the stars and the achievements won, under «Bonjour». */
+export function ProfileStats({ onPath, onFeats }: { onPath: () => void; onFeats: () => void }) {
   const p = usePathProgress();
   const learned = useLessonProgress();
   const streak = usePlayStreak();
@@ -44,6 +50,15 @@ export function ProfileStats({ onPath }: { onPath: () => void }) {
           {stars}
         </b>
         <small>{plural('statStars', stars, { max: MAX_STARS })}</small>
+      </button>
+      <button type="button" className="hello-stat stat-feats" onClick={onFeats}>
+        <b>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={MEDAL} />
+          </svg>
+          {Object.keys(p.feats).filter((id) => featById(id)).length}
+        </b>
+        <small>{plural('statFeats', FEATS.length, { max: FEATS.length })}</small>
       </button>
     </div>
   );
