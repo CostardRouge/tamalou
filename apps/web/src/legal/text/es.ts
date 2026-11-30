@@ -7,7 +7,7 @@ const es: LegalText = {
     'Quién publica Tamalou, quién lo aloja y qué sabe el juego de ti: casi nada. Sin cuenta, sin cookies, una medición de audiencia anónima.',
   intro:
     'Quién publica Tamalou, quién lo aloja y qué sabe el juego de ti: casi nada. Sin cuenta, sin cookies, sin publicidad.',
-  updated: 'Última actualización: 27 de noviembre de 2026.',
+  updated: 'Última actualización: 30 de noviembre de 2026.',
   tocAria: 'En esta página',
   translated: 'Traducción ofrecida a título informativo; la versión francesa es la que hace fe.',
 
@@ -47,7 +47,7 @@ const es: LegalText = {
   count1:
     'Las visitas se cuentan con <a href="https://umami.is">Umami</a>, autoalojado en un servidor del editor en la dirección <code>insight.steevepommier.com</code>: ningún tercero recibe los datos, y nada se usa para publicidad.',
   count2:
-    '<b>Lo que se cuenta:</b> las páginas vistas (la página de inicio, este aviso, la pantalla de inicio del juego, una partida, una lección, una sala en línea, sin su código); el sitio del que vienes; algunos eventos anónimos (una partida empezada, con su modo, el número y el nivel de los bots, el preajuste y si se han cambiado reglas; una partida terminada y su número de rondas; una sala creada; reglas compartidas y por qué medio; una instalación; una lección superada, con su nombre; en la página de inicio, la ronda de prueba terminada, ganada o no, con el número de gestos probados, y cada respuesta a la prueba de valores, acertada o no); tu navegador, tu sistema, el tipo de dispositivo, el tamaño de pantalla, el idioma y el país.',
+    '<b>Lo que se cuenta:</b> las páginas vistas (la página de inicio, las reglas, este aviso, la pantalla de inicio del juego, una partida, una lección, una sala en línea, sin su código); el sitio del que vienes; algunos eventos anónimos (una partida empezada, con su modo, el número y el nivel de los bots, el preajuste y si se han cambiado reglas; una partida terminada y su número de rondas; una sala creada; reglas compartidas y por qué medio; una instalación; una lección superada, con su nombre; el paso de una página del sitio al juego, y desde cuál; en la página de inicio, la ronda de prueba terminada, ganada o no, con el número de gestos probados, y cada respuesta a la prueba de valores, acertada o no); tu navegador, tu sistema, el tipo de dispositivo, el tamaño de pantalla, el idioma y el país.',
   count3:
     '<b>Lo que nunca se cuenta:</b> los nombres, el código de una sala, el detalle de las reglas, tus jugadas o tus cartas, tu dirección IP (da el país y luego se olvida), ni nada que pueda seguirte de un sitio a otro. No se instala ninguna cookie. La versión para la red local no cuenta nada.',
   count5:

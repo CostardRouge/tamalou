@@ -7,7 +7,7 @@ const en: LegalText = {
     'Who publishes Tamalou, who hosts it, and what the game knows about you: almost nothing. No account, no cookie, anonymous audience measurement.',
   intro:
     'Who publishes Tamalou, who hosts it, and what the game knows about you: almost nothing. No account, no cookie, no ads.',
-  updated: 'Last updated on 27 November 2026.',
+  updated: 'Last updated on 30 November 2026.',
   tocAria: 'On this page',
   translated: 'This translation is given for information; the French version prevails.',
 
@@ -47,7 +47,7 @@ const en: LegalText = {
   count1:
     'Visits are counted with <a href="https://umami.is">Umami</a>, self-hosted on a server of the publisher’s at <code>insight.steevepommier.com</code>: no third party receives the data, and nothing is used for advertising.',
   count2:
-    '<b>What is counted:</b> page views (the home page, this notice, the game’s home screen, a game, a lesson, an online room without its code); the site you came from; a few anonymous events (a game started, with its mode, the number and level of bots, the preset and whether rules were changed; a game finished and its number of rounds; a room created; rules shared and how; an install; a lesson passed, with its name; on the home page, the practice round finished, won or not, with the number of moves tried, and each answer to the values test, right or not); your browser, system, device type, screen size, language and country.',
+    '<b>What is counted:</b> page views (the home page, the rules, this notice, the game’s home screen, a game, a lesson, an online room without its code); the site you came from; a few anonymous events (a game started, with its mode, the number and level of bots, the preset and whether rules were changed; a game finished and its number of rounds; a room created; rules shared and how; an install; a lesson passed, with its name; going from a page of the site to the game, and from which one; on the home page, the practice round finished, won or not, with the number of moves tried, and each answer to the values test, right or not); your browser, system, device type, screen size, language and country.',
   count3:
     '<b>What never is:</b> names, a room’s code, the details of the rules, your moves or your cards, your IP address (it gives the country, then is forgotten), nor anything that could follow you from one site to another. No cookie is set. The local network version counts nothing.',
   count5:

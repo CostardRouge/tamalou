@@ -5,7 +5,7 @@ description: Translate Tamalou's French texts into the other languages and keep 
 
 # /translate — Tamalou's texts in every language
 
-French is the source of every text (ADR-0028). Each language has three files typed against French: the game's `apps/web/src/i18n/<code>.ts`, the home page's `apps/web/src/landing/text/<code>.ts`, the legal notice's `apps/web/src/legal/text/<code>.ts`. `apps/web/src/i18n/lock.json` records the French each key was translated from; a key whose French changed is **stale** and fails `pnpm check`. The plan is `docs/plans/languages.md` (§ 3); what the code already does is `docs/memory/languages.md`.
+French is the source of every text (ADR-0028). Each language has four files typed against French: the game's `apps/web/src/i18n/<code>.ts`, the home page's `apps/web/src/landing/text/<code>.ts`, the legal notice's `apps/web/src/legal/text/<code>.ts`, the rules page's `apps/web/src/rulebook/text/<code>.ts`. `apps/web/src/i18n/lock.json` records the French each key was translated from; a key whose French changed is **stale** and fails `pnpm check`. The plan is `docs/plans/languages.md` (§ 3); what the code already does is `docs/memory/languages.md`.
 
 **Argument**: a language code (`es`, `it`, `pt`, `de`, `ja`, `zh-Hans`, `zh-Hant`, `en`) or nothing for all of them. Never `fr`: French is written by hand, it is the source.
 
@@ -17,7 +17,7 @@ Work in this order, one language at a time, and do not skip a step: the review (
 pnpm i18n:status <code>
 ```
 
-It lists per catalog (game, landing, legal): **missing** keys (in French, not in the language), **stale** ones (French changed since the stamp), **unstamped** ones, and texts **identical to French** that are not on the allowed lists. A language with no file yet: copy the English file's shape (`export default`, typed against `Messages` / `LandingText` / `LegalText`) and translate everything.
+It lists per catalog (game, landing, legal, rulebook): **missing** keys (in French, not in the language), **stale** ones (French changed since the stamp), **unstamped** ones, and texts **identical to French** that are not on the allowed lists. A language with no file yet: copy the English file's shape (`export default`, typed against `Messages` / `LandingText` / `LegalText` / `RulebookText`) and translate everything.
 
 ## 2. Read before writing
 
@@ -78,7 +78,7 @@ A language reaches players only with `ready: true` in `packages/shared/src/langu
 
 When a language reveals something these steps did not foresee (a grammar the templates cannot hold, a check that missed an error), change this file in the same pull request, and the style guide of the language. Spanish (L1, 2026-11-29) added: the `i18n:review` command and the split of a large review; the colon instead of an article before `{card}`; `SAME_IN` reviewed with a comment. Italian, Portuguese and German (L2, 2026-11-29) added:
 
-- **Several languages at once**: one translator sub-agent per language, in parallel in the same checkout, each writing only its three files, its guide, and a scratchpad JSON of what goes into shared files (`NAME_WORDS`, `MANIFEST_TEXT`, `OG_IMAGES` + `CARD_COPY`, its `SAME_IN` list with reasons, glossary changes); the lead applies the shared files and the glossary, then starts the reviewers (two per language for a full catalog: half the game, then the other half with the home page and the legal notice).
+- **Several languages at once**: one translator sub-agent per language, in parallel in the same checkout, each writing only its own files, its guide, and a scratchpad JSON of what goes into shared files (`NAME_WORDS`, `MANIFEST_TEXT`, `OG_IMAGES` + `CARD_COPY`, its `SAME_IN` list with reasons, glossary changes); the lead applies the shared files and the glossary, then starts the reviewers (two per language for a full catalog: half the game, then the other half with the home page and the legal notice).
 - **A review's finding may hold for the languages already shipped**: Italian's reviewer saw that the home page's «de même rang» had become "same value" (a Jack and a King are both worth 10 and do not match); Spanish and Portuguese had the same slip. Check the other languages' line whenever a meaning gap is found, and re-review it there.
 - **The shots do not see everything**: `i18n:shots` checks the game's screens only. Also look at the home page and the legal notice in each language (phone and computer), and read the shots themselves: German's hyphenation cut «Ende» into «End-e» on a preset card and «Tamalou» into «Tama-lou» in the home page's title, and Italian's wider column titles wrapped a hand in the end-of-round table, none of which the report flags.
 - **After adding a language file, clear Vitest's cache** (`rm -rf node_modules/.vitest-cache`): it kept `import.meta.glob`'s old list, and the tests did not see the new dictionaries.

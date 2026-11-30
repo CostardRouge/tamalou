@@ -11,6 +11,7 @@ const en: LandingText = {
   navLessons: 'Lessons',
   navModes: 'Modes',
   navPlay: 'Play',
+  navRules: 'Rules',
   langMenu: 'Language: {lang}',
 
   eyebrow: 'Learn by playing · one minute',
@@ -142,6 +143,8 @@ const en: LandingText = {
   footAria: 'Footer',
   footSource: 'Source code',
   footLegal: 'Legal notice',
+  footRules: 'Tamalou rules',
+  rulesLine: 'Rather read them anyway? <a href="{rules}">How to play Tamalou</a>, clear and illustrated.',
 
   notFoundTitle: 'Page not found — Tamalou',
   notFoundEyebrow: 'Error 404',

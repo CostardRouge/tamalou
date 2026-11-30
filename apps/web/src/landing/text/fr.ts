@@ -16,6 +16,7 @@ const fr = {
   navLessons: 'Les leçons',
   navModes: 'Modes',
   navPlay: 'Jouer',
+  navRules: 'Règles',
   langMenu: 'Langue : {lang}',
 
   eyebrow: 'Apprends en jouant · une minute',
@@ -156,6 +157,9 @@ const fr = {
   footAria: 'Pied de page',
   footSource: 'Code source',
   footLegal: 'Mentions légales',
+  footRules: 'Règles du Tamalou',
+  rulesLine:
+    'Tu préfères les lire quand même\u00a0? <a href="{rules}">Les règles du Tamalou</a>, en clair et illustrées.',
 
   notFoundTitle: 'Page introuvable — Tamalou',
   notFoundEyebrow: 'Erreur 404',

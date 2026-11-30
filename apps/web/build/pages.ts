@@ -5,6 +5,8 @@ import { homeBody } from '../src/landing/markup.ts';
 import { LANDING } from '../src/landing/text/index.ts';
 import { legalBody } from '../src/legal/markup.ts';
 import { LEGAL } from '../src/legal/text/index.ts';
+import { rulebookBody } from '../src/rulebook/markup.ts';
+import { RULEBOOK } from '../src/rulebook/text/index.ts';
 import { type AnalyticsConfig, analyticsConfig, analyticsTag } from './analytics.ts';
 import { notFoundScript } from './notfound.ts';
 import {
@@ -74,6 +76,7 @@ export function inlineScripts(): string[] {
 
 const headText = (page: Page) => {
   if (page.kind === 'home') return LANDING[page.lang];
+  if (page.kind === 'rules') return RULEBOOK[page.lang];
   if (page.kind === 'legal') return { ...LEGAL[page.lang], title: `${LEGAL[page.lang].title} — Tamalou` };
   return PLAY_HEAD;
 };
@@ -147,14 +150,21 @@ export function pageBody(page: Page): string {
   if (page.kind === 'moved') return `<p class="wrap"><a href="${link(page, PLAY_PATH)}">Tamalou</a></p>`;
   const home = PAGES.find((p) => p.kind === 'home' && p.lang === page.lang);
   const legal = PAGES.find((p) => p.kind === 'legal' && p.lang === page.lang);
+  const rules = PAGES.find((p) => p.kind === 'rules' && p.lang === page.lang);
+  const rulesLink = link(page, rules?.path ?? '');
   const links = {
     home: link(page, home?.path ?? ''),
     play: link(page, PLAY_PATH),
+    rules: rulesLink,
     versions: versionsOf(page).map((v) => ({ lang: v.lang, href: link(page, v.path) })),
     source: SOURCE_URL,
     author: AUTHOR,
-    footer: [`<a href="${link(page, legal?.path ?? '')}">${LANDING[page.lang].footLegal}</a>`],
+    footer: [
+      `<a href="${rulesLink}">${LANDING[page.lang].footRules}</a>`,
+      `<a href="${link(page, legal?.path ?? '')}">${LANDING[page.lang].footLegal}</a>`,
+    ],
   };
+  if (page.kind === 'rules') return rulebookBody(page.lang, links);
   if (page.kind === 'legal') return legalBody(page.lang, { ...links, email: CONTACT, license: LICENSE_URL });
   return homeBody(page.lang, links);
 }

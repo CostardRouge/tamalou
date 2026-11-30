@@ -3,6 +3,7 @@ import { language, READY_LANGS, type ReadyLang } from '@tamalou/shared';
 import type { Plugin } from 'vite';
 import { LANDING } from '../src/landing/text/index.ts';
 import { LEGAL } from '../src/legal/text/index.ts';
+import { RULEBOOK } from '../src/rulebook/text/index.ts';
 import { notFoundHtml } from './notfound.ts';
 import { headersFile } from './security.ts';
 import { AUTHOR, PAGES, type Page, PLAY_PATH, SOURCE_URL, siteUrl, versionsOf } from './site.ts';
@@ -20,7 +21,8 @@ import { AUTHOR, PAGES, type Page, PLAY_PATH, SOURCE_URL, siteUrl, versionsOf } 
 export const GENERATED = ['robots.txt', 'sitemap.xml', 'llms.txt', '_headers', '404.html'] as const;
 
 /** The pages a crawler may list: the ones with a canonical address (the game and the old address say noindex). */
-export const indexedPages = (): Page[] => PAGES.filter((p) => p.kind === 'home' || p.kind === 'legal');
+export const indexedPages = (): Page[] =>
+  PAGES.filter((p) => p.kind === 'home' || p.kind === 'rules' || p.kind === 'legal');
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -41,7 +43,7 @@ export function robotsTxt(site: string): string {
 }
 
 /**
- * The home page and the legal notice of each language, each with its versions in every language (`xhtml:link`, the
+ * The home page, the rules and the legal notice of each language, each with its versions in every language (`xhtml:link`, the
  * same list as the pages' hreflang tags, French as `x-default`). The game is left out: it is noindex (a sitemap that
  * submits a noindex address is an error in Search Console), reached from the home pages and llms.txt.
  */
@@ -73,7 +75,7 @@ export function llmsTxt(site: string): string {
     '',
     `> ${LANDING.en.description}`,
     '',
-    `Tamalou is the French card game played at home, a cousin of Cabo and Golf, as a free web game in ${new Intl.ListFormat('en').format(READY_LANGS.map(englishName))}, with no account. Each player keeps four cards face down in a 2×2 grid and looks at two of them at the start; on a turn you draw a card or take the top of the discard, keep it in place of one of yours or throw it, some cards have a power when thrown, a card of the rank just discarded can be thrown out of turn (the quick discard), and you call "Tamalou!" when you believe your total is the lowest. The hands are revealed, the lowest total wins the round, and a game runs until a player reaches 100 points.`,
+    `Tamalou is the French card game played at home, as a free web game in ${new Intl.ListFormat('en').format(READY_LANGS.map(englishName))}, with no account. Each player keeps four cards face down in a 2×2 grid and looks at two of them at the start; on a turn you draw a card or take the top of the discard, keep it in place of one of yours or throw it, some cards have a power when thrown, a card of the rank just discarded can be thrown out of turn (the quick discard), and you call "Tamalou!" when you believe your total is the lowest. The hands are revealed, the lowest total wins the round, and a game runs until a player reaches 100 points.`,
     '',
     '## Modes',
     '',
@@ -93,6 +95,7 @@ export function llmsTxt(site: string): string {
     ...READY_LANGS.filter((l) => l !== 'fr').map(
       (l) => `- [Tamalou in ${englishName(l)}](${pageUrl(site, 'home', l)}): the same page in ${englishName(l)}`,
     ),
+    `- ${READY_LANGS.map((l) => `[${RULEBOOK[l].h1}](${pageUrl(site, 'rules', l)})`).join(' · ')}: the classic rules, illustrated, with the variants and common questions`,
     `- [Play](${site}${PLAY_PATH}): the game, in ${new Intl.ListFormat('en', { type: 'disjunction' }).format(READY_LANGS.map(englishName))}`,
     `- [Source code](${SOURCE_URL}): TypeScript, MIT license`,
     `- ${READY_LANGS.map((l) => `[${LEGAL[l].title}](${pageUrl(site, 'legal', l)})`).join(' · ')}: publisher, hosting, what is stored and counted`,
