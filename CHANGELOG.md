@@ -104,6 +104,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ### Fixed
 
+- On the home page, the language list opens over the demo round: on a tablet or a computer, Malo's cards
+  no longer cover its last languages.
 - A game with a turn timer could stop for good when a player's time ran out at a moment their stand-in would have
   claimed a quick discard: the stand-in now plays the turn.
 
