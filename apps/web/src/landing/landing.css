@@ -45,7 +45,10 @@ body.site {
 
 /* ------------------------------------------------------------ header and footer */
 
+/* Its own layer above the page: the language menu opens over the demo round, whose cards and chips stack up to 90. */
 .nav {
+  position: relative;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
