@@ -40,6 +40,8 @@ describe('findability', () => {
   it('writes llms.txt with the game and every address worth reading', () => {
     const txt = llmsTxt(SITE_URL);
     expect(txt.startsWith('# Tamalou\n')).toBe(true);
+    // The game stands on its own name, never a commercial cousin's (docs/plans/marketing.md, § 2).
+    expect(txt).not.toMatch(/Cabo|Golf/);
     for (const url of [
       SITE_URL,
       `${SITE_URL}en/`,

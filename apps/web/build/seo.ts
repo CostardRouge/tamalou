@@ -75,7 +75,7 @@ export function llmsTxt(site: string): string {
     '',
     `> ${LANDING.en.description}`,
     '',
-    `Tamalou is the French card game played at home, a cousin of Cabo and Golf, as a free web game in ${new Intl.ListFormat('en').format(READY_LANGS.map(englishName))}, with no account. Each player keeps four cards face down in a 2×2 grid and looks at two of them at the start; on a turn you draw a card or take the top of the discard, keep it in place of one of yours or throw it, some cards have a power when thrown, a card of the rank just discarded can be thrown out of turn (the quick discard), and you call "Tamalou!" when you believe your total is the lowest. The hands are revealed, the lowest total wins the round, and a game runs until a player reaches 100 points.`,
+    `Tamalou is the French card game played at home, as a free web game in ${new Intl.ListFormat('en').format(READY_LANGS.map(englishName))}, with no account. Each player keeps four cards face down in a 2×2 grid and looks at two of them at the start; on a turn you draw a card or take the top of the discard, keep it in place of one of yours or throw it, some cards have a power when thrown, a card of the rank just discarded can be thrown out of turn (the quick discard), and you call "Tamalou!" when you believe your total is the lowest. The hands are revealed, the lowest total wins the round, and a game runs until a player reaches 100 points.`,
     '',
     '## Modes',
     '',
