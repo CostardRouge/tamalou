@@ -90,3 +90,9 @@ Japanese and both Chinese (L3, 2026-11-29) added:
 - **CJK checks**: `i18n:shots` now reports Han or kana text under 12 px (`styles/lang.css` raises the few small labels); a highlighted phrase in a title stays whole (`h1 em`, no break inside «今ここで。»); the social cards need `fonts-noto-cjk` (`apt-get install -y fonts-noto-cjk`), `card.mjs` sets a smaller title for these scripts, and a word that must not split takes a word joiner (`\u2060`) in `CARD_COPY`.
 - **Code that joins words** must join them the language's way: `joinList()` (key `listComma`: «, », «、») replaced the `join(', ')` of ranks, places and winners.
 - **The lowest total wins**: «faire mieux», «battre» a score is never «go above» («超过», «超える»): say «win against» («赢过», «勝てる»). Found by the zh-Hant review of the daily challenge.
+
+The launch screen in tabs (2026-11-30, ADR-0033) added:
+
+- **`i18n:shots` follows the launch screen**: it shoots the four tabs (`home`, `challenges`, `progress`, `me`) before the settings and a mode's sheet, and skips screen-reader-only text (`.sr-only`, clipped on purpose). It also caught a real bug there: the tab bar covered a sheet's «Jouer» on a phone.
+- **A tab is one short word**: when the glossary's word does not fit a phone's tab (German «Herausforderungen»), the tab may take the word the language's apps use («Challenges»), written as an exception in the glossary and the style guide so a later review does not «fix» it.
+- **Counting games in Chinese**: «局» is a round, «场» / «場» a game; «{n} parties» is «{n}场».

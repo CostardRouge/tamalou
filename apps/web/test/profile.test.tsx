@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { newGame } from '../src/App.tsx';
 import { HomeScreen, loadChoice } from '../src/home/HomeScreen.tsx';
 import { refreshProfile, rememberedAvatar } from '../src/profile/avatar.ts';
+import { openTab } from './launch.ts';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -14,6 +15,7 @@ beforeEach(() => {
 describe('the profile', () => {
   it('is picked from the greeting and kept on the device', () => {
     render(<HomeScreen onPlay={() => {}} />);
+    openTab('Moi');
     fireEvent.click(screen.getByRole('button', { name: /Bienvenue/ }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Ton prénom' }), { target: { value: 'Steeve' } });
     fireEvent.click(screen.getByRole('radio', { name: 'Vermillon' }));
@@ -23,6 +25,7 @@ describe('the profile', () => {
     expect(localStorage.getItem('tamalou-name')).toBe('Steeve');
     expect(screen.getByRole('button', { name: /Bonjour Steeve/ })).toBeTruthy();
     // The last game plays under the new name.
+    openTab('Jouer');
     expect(screen.getByRole('heading', { name: /Steeve contre/ })).toBeTruthy();
   });
 

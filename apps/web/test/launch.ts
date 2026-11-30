@@ -15,3 +15,8 @@ export const panel = () => screen.getByRole('dialog');
 export function playFromPanel() {
   fireEvent.click(within(panel()).getByRole('button', { name: 'Jouer' }));
 }
+
+/** Opens a tab of the launch screen ("Jouer", "Défis", "Progrès", "Moi"). */
+export function openTab(name: string) {
+  fireEvent.click(screen.getByRole('tab', { name: new RegExp(`^${name}`) }));
+}

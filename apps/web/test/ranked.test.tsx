@@ -11,6 +11,7 @@ import { LevelCard } from '../src/ranked/LevelCard.tsx';
 import { RankedResult } from '../src/ranked/RankedResult.tsx';
 import { RankedScreen } from '../src/ranked/RankedScreen.tsx';
 import { rankedFromFile, rankedSecret, reloadRanked, saveRankedSecret } from '../src/ranked/store.ts';
+import { openTab } from './launch.ts';
 
 // The «Classé» screen against the real ladder: fetch answers through packages/ranking over an in-memory SQLite, as the
 // Worker's LadderObject does over its own.
@@ -61,11 +62,35 @@ const screenFor = () => render(<RankedScreen avatar={AVATAR} onClose={() => {}} 
 
 describe('the ranked profile', () => {
   it('is offered from the launch screen on the online server only', () => {
-    const { unmount } = render(<HomeScreen onPlay={() => {}} online />);
-    expect(screen.queryByRole('button', { name: /Classé/ })).toBeNull();
-    unmount();
+    const first = render(<HomeScreen onPlay={() => {}} online />);
+    openTab('Progrès');
+    expect(screen.queryByText('Classé')).toBeNull();
+    first.unmount();
+    // Greyed on «Progrès» until ten games are played here (ADR-0033).
+    const second = render(<HomeScreen onPlay={() => {}} online ranked />);
+    openTab('Progrès');
+    expect(screen.getByText('S’ouvre après 10 parties (0/10)')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Classé/ })).toBeNull();
+    second.unmount();
+    const game = {
+      mode: 'solo',
+      place: 1,
+      players: 2,
+      others: ['Ada'],
+      total: 4,
+      rounds: 1,
+      won: true,
+      called: 0,
+      made: 0,
+    };
+    localStorage.setItem('tamalou-history', JSON.stringify([...Array(10).keys()].map((at) => ({ ...game, at }))));
+    reloadHistory();
     render(<HomeScreen onPlay={() => {}} online ranked />);
-    fireEvent.click(screen.getByRole('button', { name: /Classé/ }));
+    // On top of the hand, behind the last game…
+    expect(screen.getByRole('button', { name: 'Partie classée' })).toBeTruthy();
+    // …and open on «Progrès».
+    openTab('Progrès');
+    fireEvent.click(screen.getByRole('button', { name: /^Classé/ }));
     expect(screen.getByRole('button', { name: 'Créer mon profil classé' })).toBeTruthy();
   });
 

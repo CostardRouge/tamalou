@@ -21,17 +21,17 @@ code, though the game speaks French first. Codenames are French card words, in a
   own rules and three stars to win (win the game, make your Tamalou, finish a round under a few points…); the first
   chapter asks for the gesture each lesson teaches, and its lessons are a star of their own. The map shows your stars
   and the next step; a step's sheet says who you meet, the goals, the rules and what it gives; the end of a game shows
-  the stars it won. Winning step 10 gives the Iridescent effect, step 15 the Holo one. It sits first on the launch
-  screen, with your days in a row and your stars under your name, and «Mes parties» saves it with your games (and now
-  your lessons too).
+  the stars it won. Winning step 10 gives the Iridescent effect, step 15 the Holo one. It opens once the lessons
+  are done or after three games, its next step then comes up in your hand on the launch screen, and «Mes parties»
+  saves it with your games (and now your lessons too).
 - Achievements: thirteen medals, each saying how it is won — a first Tamalou, a quick discard on an opponent's card,
   a round at zero, a game won without a power, every lesson, seven days in a row, the café chapter… They are won in any
-  game, show up at the end of the game that gave them, and sit on their own screen from the counts under your name.
+  game, show up at the end of the game that gave them, and sit on their own screen, under «Progrès».
 
 - The «Partie du jour»: every day one deal, the same for everyone — the same cards and the same three medium bots, one
-  round of Classique. Its tile sits first on the launch screen; once played it shows your points and place, the
-  strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a short text
-  with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
+  round of Classique. It waits on top of your hand on the launch screen; once played, «Défis» shows your points and
+  place, the strip of your moves (kept, thrown, power, quick discard, penalty, Tamalou) and «Partager», which sends a
+  short text with your score, your moves as coloured squares and the link, never a card. A new challenge comes at your phone's
   midnight, and «Mes parties» keeps each one with its day.
 - «Défier un ami»: after the day's challenge or any solo game, send a friend a link that deals the very same game,
   with your name, your avatar and your score. The link opens on who challenges you and their score; once you have
@@ -51,11 +51,11 @@ code, though the game speaks French first. Codenames are French card words, in a
   legal notice, the link preview and the installed app's shortcuts. A phone set to Spanish opens the game in
   Spanish, and the French home page offers «También en español». The bots have Spanish names (Anacleto,
   Filomena…), and the names drawn for ranked players read in Spanish too.
-- «Apprendre», on the game's launch screen: eight short lessons played on the real table against Malo — look at
+- «Apprendre», under «Progrès» on the game's launch screen: eight short lessons played on the real table against Malo — look at
   one of your cards, look at someone else's, the blind swap of the Jack, the Queen's look-then-swap, the quick
   discard on your card, on an opponent's (and the card you then give), a missed one and its penalty, and the right
   time to call Tamalou. A light shows what to touch, a wrong move is forgiven with the real rule, and each lesson
-  ends on a card to keep in mind. «Continuer» picks up where you stopped; a new player is offered them once. The
+  ends on a card to keep in mind. «Continuer» picks up where you stopped; they are the first card a new player holds. The
   lessons passed are kept on the device; the legal notice says so.
 - The home page leads to the lessons: «Les leçons», after the hand quiz, opens any of them straight on the game's
   table, and the first round ends with «Apprendre les pouvoirs».
@@ -65,9 +65,9 @@ code, though the game speaks French first. Codenames are French card words, in a
   server, with fixed rules (Classique, 5 rounds, 30 s a turn). The end of the game shows your place and your level,
   a card from the Deux to the As (after ten games of calibration), and offers another ranked game. Leaving a ranked
   game counts it as lost.
-- «Classé», on the online game's launch screen: create a ranked profile with no account and no e-mail. You get a
-  name drawn at random (the one strangers will see, never your own) and a recovery code that brings the profile
-  back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and
+- «Classé», under «Progrès» on the online game's launch screen once you have played ten games: create a ranked
+  profile with no account and no e-mail. You get a name drawn at random (the one strangers will see, never your own)
+  and a recovery code that brings the profile back on another phone, also saved in «Mes parties»'s file. «Mes données» downloads what the server keeps, and
   «Supprimer mon profil» erases it. Ranked games against bots come next; the legal notice says what is kept.
 - «Reconnaître cet appareil» in the settings: the game statistics may carry a number your device drew at random,
   so the publisher sees how many devices come back to play. It says nothing about you, is renewed every 13 months,
@@ -84,7 +84,15 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 - The Iridescent and Holo card effects are now the journey's rewards: «Tes cartes» shows them locked, with the step
   that gives them. A phone that already used one keeps it. The streak counts a day as soon as you finished the day's
-  challenge or a step of the journey, and the launch screen's other modes sit in a grid, the solo one tall on the left.
+  challenge or a step of the journey.
+
+- A new launch screen, in four tabs at the bottom: «Jouer», «Défis», «Progrès» and «Moi» (a column at the left on a
+  computer). «Jouer» opens on your hand: the games to play right now as a fan of cards — the day's challenge while it
+  waits, your last game, the journey's next step, a ranked game — that you cut with a swipe, the top card flying off
+  and slipping under the others. Below it, «Nouvelle partie» lists the ways to play, and «Rejoindre une salle» goes
+  straight to a friend's code. «Défis» holds the day's challenge, your streak and your past days; «Progrès» the
+  lessons, the journey, the medals and «Classé»; «Moi» your profile, «Mes parties», the settings and the rules. What
+  is not open yet shows greyed, with what opens it.
 
 - The admin page's sign-in and sign-out pages now carry « Se connecter avec Sésame », the button every app of the
   house shows, and say what went wrong in plainer words when the sign-in through Sésame fails.

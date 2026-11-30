@@ -15,6 +15,7 @@ import { StepEnd } from '../src/path/StepEnd.tsx';
 import { earnGameFeats, pathProgress, recordPathGame, reloadPath, restorePath, syncFeats } from '../src/path/store.ts';
 import { botsLine, goalText, rulePills, stepTitle } from '../src/path/words.ts';
 import { historyFile, reloadHistory } from '../src/profile/history.ts';
+import { openTab } from './launch.ts';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -126,13 +127,34 @@ describe('the solo path on screen', () => {
     expect(again).toBe(true);
   });
 
-  it('shows the step to play and the counts on the launch screen', () => {
+  it('opens after a few games, then offers its next step in the hand and on «Progrès»', () => {
     let opened: string | undefined = 'none';
+    const { unmount } = render(<HomeScreen onPlay={noop} onPath={(s) => (opened = s)} />);
+    // A fresh device: greyed on «Progrès», with what opens it; not in the hand.
+    openTab('Progrès');
+    expect(screen.getByText('S’ouvre une fois les leçons finies, ou après 3 parties (0/3)')).toBeTruthy();
+    openTab('Jouer');
+    expect(screen.queryByRole('heading', { name: 'Regarder' })).toBeNull();
+    unmount();
+    const game = {
+      mode: 'solo',
+      place: 1,
+      players: 2,
+      others: ['Ada'],
+      total: 4,
+      rounds: 1,
+      won: true,
+      called: 0,
+      made: 0,
+    };
+    localStorage.setItem('tamalou-history', JSON.stringify([1, 2, 3].map((at) => ({ ...game, at }))));
+    reloadHistory();
     render(<HomeScreen onPlay={noop} onPath={(s) => (opened = s)} />);
     expect(screen.getByRole('heading', { name: 'Regarder' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Commencer' }));
     expect(opened).toBe('look');
-    expect(screen.getByText('étoile sur 45')).toBeTruthy();
+    openTab('Progrès');
+    expect(screen.getByRole('button', { name: /^Regarder.*★ 0\/45/ })).toBeTruthy();
   });
 
   it('goes into «Mes parties»’s file and comes back from it', () => {
@@ -215,7 +237,8 @@ describe('the achievements on screen', () => {
   it('are on the launch screen’s counts', () => {
     earnGameFeats(madeCall, ME);
     render(<HomeScreen onPlay={noop} onPath={noop} />);
-    fireEvent.click(screen.getByRole('button', { name: /succès sur 13/ }));
+    openTab('Progrès');
+    fireEvent.click(screen.getByRole('button', { name: /^Succès/ }));
     expect(screen.getByRole('dialog', { name: 'Succès' })).toBeTruthy();
   });
 });

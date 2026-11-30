@@ -19,6 +19,7 @@ import {
 } from '../src/lessons/progress.ts';
 import { lessonFiche, lessonSay, lessonSub, lessonTitle, sayKey } from '../src/lessons/words.ts';
 import { reloadHistory } from '../src/profile/history.ts';
+import { openTab } from './launch.ts';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -146,23 +147,25 @@ describe('a lesson on the table', () => {
 });
 
 describe('the launch screen', () => {
-  it('offers the lessons to a new player once, and lists them under «Apprendre»', () => {
+  it('offers the lessons on top of a new player’s hand, and lists them on «Progrès»', () => {
     const opened: string[] = [];
     render(<HomeScreen onPlay={() => {}} onLesson={(id) => opened.push(id)} />);
-    expect(screen.getByText('Nouveau à Tamalou ?')).toBeTruthy();
-    fireEvent.click(screen.getByText('Plus tard'));
-    expect(screen.queryByText('Nouveau à Tamalou ?')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Nouveau à Tamalou ?' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer' }));
+    expect(opened).toEqual(['peekOwn']);
     expect(lessonProgress().offered).toBe(true);
-    fireEvent.click(screen.getByText('Apprendre'));
+    openTab('Progrès');
+    fireEvent.click(screen.getByRole('button', { name: /^Les huit leçons/ }));
     expect(screen.getByText('Commencer : Regarder une de tes cartes')).toBeTruthy();
     fireEvent.click(screen.getByText('La défausse ratée'));
-    expect(opened).toEqual(['quickMiss']);
+    expect(opened).toEqual(['peekOwn', 'quickMiss']);
   });
 
   it('carries on from the next lesson not passed', () => {
     markLessonDone('peekOwn');
     render(<HomeScreen onPlay={() => {}} onLesson={() => {}} lessons />);
     expect(screen.queryByText('Nouveau à Tamalou ?')).toBeNull();
+    expect(screen.getByRole('tab', { name: 'Progrès', selected: true })).toBeTruthy();
     expect(screen.getByText('Continuer : Regarder la carte d’un autre')).toBeTruthy();
     expect(screen.getByLabelText('Réussie')).toBeTruthy();
   });

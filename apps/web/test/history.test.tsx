@@ -17,6 +17,7 @@ import {
   restoreHistory,
   summarize,
 } from '../src/profile/history.ts';
+import { openTab } from './launch.ts';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -111,6 +112,7 @@ describe('the history', () => {
     );
     reloadHistory();
     render(<HomeScreen onPlay={() => {}} />);
+    openTab('Moi');
     fireEvent.click(screen.getByRole('button', { name: /Mes parties.*2 parties · 1 gagnée/ }));
     expect(screen.getByRole('heading', { name: 'Mes parties' })).toBeTruthy();
     const items = [...document.querySelectorAll('.history-list li')];
