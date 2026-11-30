@@ -11,7 +11,7 @@ import { createRoot } from 'react-dom/client';
 import { startAnalytics, trackPage } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
 import { setLang } from '../i18n/index.ts';
-import { pageLang, startLanguageMenu } from '../landing/menu.ts';
+import { pageLang, startLanguageMenu, trackPlayLinks } from '../landing/menu.ts';
 
 // The rules page's script: the page's view, the header's language menu, and the cards. The words are already in the
 // page (markup.ts); each card box, named there in words, is drawn here by the card theme (ADR-0007).
@@ -21,6 +21,7 @@ trackPage();
 
 const lang = pageLang();
 startLanguageMenu(lang);
+trackPlayLinks('rules');
 // The cards' letters follow the page (V D R, J Q K, B D K…), without changing the language the game remembers.
 await setLang(lang, false);
 

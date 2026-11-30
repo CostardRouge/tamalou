@@ -7,7 +7,7 @@ const it: LegalText = {
     'Chi pubblica Tamalou, chi lo ospita, e che cosa sa di te il gioco: quasi niente. Niente account, niente cookie, una misurazione anonima del pubblico.',
   intro:
     'Chi pubblica Tamalou, chi lo ospita, e che cosa sa di te il gioco: quasi niente. Niente account, niente cookie, niente pubblicità.',
-  updated: 'Ultimo aggiornamento: 27 novembre 2026.',
+  updated: 'Ultimo aggiornamento: 30 novembre 2026.',
   tocAria: 'In questa pagina',
   translated: 'Traduzione fornita a titolo informativo; fa fede la versione francese.',
 
@@ -48,7 +48,7 @@ const it: LegalText = {
   count1:
     'Le visite sono contate con <a href="https://umami.is">Umami</a>, ospitato in proprio su un server dell’editore all’indirizzo <code>insight.steevepommier.com</code>: nessun terzo riceve i dati, e niente serve alla pubblicità.',
   count2:
-    '<b>Che cosa viene contato:</b> le pagine viste (la home, queste note, la schermata iniziale del gioco, una partita, una lezione, una stanza online, senza il suo codice); il sito da cui arrivi; alcuni eventi anonimi (una partita avviata, con la sua modalità, il numero e il livello dei bot, il preset e se le regole sono state cambiate; una partita finita e il suo numero di manche; una stanza creata; regole condivise e con quale mezzo; un’installazione; una lezione superata, con il suo nome; sulla home, la manche di prova finita, vinta o no, con il numero di gesti provati, e ogni risposta al test dei valori, giusta o no); il tuo browser, il tuo sistema, il tipo di dispositivo, le dimensioni dello schermo, la lingua e il paese.',
+    '<b>Che cosa viene contato:</b> le pagine viste (la home, le regole, queste note, la schermata iniziale del gioco, una partita, una lezione, una stanza online, senza il suo codice); il sito da cui arrivi; alcuni eventi anonimi (una partita avviata, con la sua modalità, il numero e il livello dei bot, il preset e se le regole sono state cambiate; una partita finita e il suo numero di manche; una stanza creata; regole condivise e con quale mezzo; un’installazione; una lezione superata, con il suo nome; il passaggio da una pagina del sito al gioco, e da quale; sulla home, la manche di prova finita, vinta o no, con il numero di gesti provati, e ogni risposta al test dei valori, giusta o no); il tuo browser, il tuo sistema, il tipo di dispositivo, le dimensioni dello schermo, la lingua e il paese.',
   count3:
     '<b>Che cosa non lo è mai:</b> i nomi, il codice di una stanza, il dettaglio delle regole, le tue mosse o le tue carte, il tuo indirizzo IP (dà il paese, poi viene dimenticato), né niente che possa seguirti da un sito all’altro. Non viene salvato nessun cookie. La versione per la rete locale non conta niente.',
   count5:

@@ -1,4 +1,5 @@
 import { detectLang, isReadyLang, LANGUAGES, type ReadyLang } from '@tamalou/shared/languages';
+import { trackEvent } from '../audience.ts';
 import { rememberLang, storedLang } from '../i18n/remember.ts';
 
 // What the site's static pages (the home pages, the legal notices) do with languages, besides their words: the
@@ -42,6 +43,19 @@ export function startLanguageMenu(page: ReadyLang, onPick?: (lang: ReadyLang) =>
       menu.open = false;
       menu.querySelector('summary')?.focus();
     }
+  });
+}
+
+/**
+ * Counts a visitor going from this static page to the game — a game, a lesson, the day's challenge
+ * (docs/plans/marketing.md § 3): a page load on our own origin reports no referrer, so without it the audience counter
+ * could not say whether the rules page brings players. Umami's tracker posts with keepalive: the event survives the
+ * navigation. The legal notice lists it.
+ */
+export function trackPlayLinks(from: 'home' | 'rules' | 'legal'): void {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (a && /(^|\/)play\/(#[\w=-]*)?$/.test(a.getAttribute('href') ?? '')) trackEvent('play-opened', { from });
   });
 }
 
