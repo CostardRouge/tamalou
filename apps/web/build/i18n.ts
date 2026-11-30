@@ -5,9 +5,9 @@ import { pathToFileURL } from 'node:url';
 import { LANGUAGES, type Lang } from '@tamalou/shared/languages';
 
 /**
- * The translations kept in step with French (ADR-0028, docs/plans/languages.md § 3): three catalogs, each a French
+ * The translations kept in step with French (ADR-0028, docs/plans/languages.md § 3): four catalogs, each a French
  * source and one file per language typed against it — the game's dictionary, the home page's texts, the legal
- * notice's. `src/i18n/lock.json` records, for each language and key, a fingerprint of the French it was translated
+ * notice's, the rules page's. `src/i18n/lock.json` records, for each language and key, a fingerprint of the French it was translated
  * from: when the French changes, the key is stale until translated again and stamped (`pnpm i18n:stamp <code>`).
  * The tests fail on a stale, missing or unstamped key, and on a key identical to French that is not on the lists
  * below. Read by `pnpm i18n:status` / `i18n:stamp` (scripts/i18n.ts) and test/i18n.test.ts.
@@ -19,6 +19,7 @@ export const CATALOGS = {
   game: 'src/i18n',
   landing: 'src/landing/text',
   legal: 'src/legal/text',
+  rulebook: 'src/rulebook/text',
 } as const;
 export type Catalog = keyof typeof CATALOGS;
 
@@ -52,6 +53,8 @@ const SAME_EVERYWHERE: Record<Catalog, string[]> = {
   ],
   landing: ['bot', 'modes.*.icon'],
   legal: [],
+  // The cards a power row shows (`K-S`): data, the same in every language.
+  rulebook: ['powers.*.cards.*'],
 };
 
 /** Keys a language writes as French does, checked one by one («Total», «Menu», «Bot» are English words too). */
@@ -186,6 +189,8 @@ const SAME_IN: Partial<Record<Lang, Partial<Record<Catalog, string[]>>>> = {
     ],
     landing: [],
     legal: ['cookiesTitle'],
+    // The Queen's power row on the rules page: the German card is «Dame» too (checked 2026-11-30).
+    rulebook: ['powers.3.t'],
   },
 };
 

@@ -11,6 +11,7 @@ const zhHant: LandingText = {
   navLessons: '課程',
   navModes: '玩法',
   navPlay: '開始',
+  navRules: '規則',
   langMenu: '語言：{lang}',
 
   eyebrow: '邊玩邊學 · 一分鐘',
@@ -143,6 +144,8 @@ const zhHant: LandingText = {
   footAria: '頁尾',
   footSource: '原始碼',
   footLegal: '法律聲明',
+  footRules: 'Tamalou規則',
+  rulesLine: '還是想讀一讀？<a href="{rules}">Tamalou規則</a>講得清清楚楚，還配有圖解。',
 
   notFoundTitle: '頁面不存在 — Tamalou',
   notFoundEyebrow: '404錯誤',

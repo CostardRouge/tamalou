@@ -43,7 +43,7 @@ export const COLORS = {
 } as const;
 
 /** `moved`: an old address that sends its visitor on (the game was at jouer/ before play/). */
-export type PageKind = 'home' | 'play' | 'legal' | 'moved';
+export type PageKind = 'home' | 'rules' | 'play' | 'legal' | 'moved';
 
 export interface Page {
   /** The HTML file, relative to apps/web (Vite's root). */
@@ -56,13 +56,33 @@ export interface Page {
 }
 
 /**
+ * The rules page's folder in each language (docs/plans/marketing.md, A2): the language's own word where it is written
+ * in Latin letters, `rules/` otherwise (an address stays ASCII). A word changed later breaks shared links: keep them.
+ */
+const RULES_WORD: Record<ReadyLang, string> = {
+  fr: 'regles',
+  en: 'rules',
+  es: 'reglas',
+  it: 'regole',
+  pt: 'regras',
+  de: 'regeln',
+  ja: 'rules',
+  'zh-Hans': 'rules',
+  'zh-Hant': 'rules',
+};
+export const rulesDir = (lang: ReadyLang): string => `${language(lang).dir}${RULES_WORD[lang]}/`;
+
+/**
  * A home page and a legal notice per ready language (`/`, `/en/`, `/es/`…; `/mentions-legales/`, `/en/legal/`,
  * `/es/legal/`…), each with its shell (`<dir>index.html`, whose `lang` the build sets), the one game and the old
- * address. A language made ready needs its two shells, copies of English's.
+ * address. A language made ready needs its three shells (home, rules, legal notice), copies of English's.
  */
 export const PAGES: Page[] = [
   ...READY_LANGS.map(
     (lang): Page => ({ file: `${language(lang).dir}index.html`, path: language(lang).dir, lang, kind: 'home' }),
+  ),
+  ...READY_LANGS.map(
+    (lang): Page => ({ file: `${rulesDir(lang)}index.html`, path: rulesDir(lang), lang, kind: 'rules' }),
   ),
   { file: 'play/index.html', path: 'play/', lang: 'fr', kind: 'play' },
   ...READY_LANGS.map(
@@ -71,9 +91,11 @@ export const PAGES: Page[] = [
   { file: 'jouer/index.html', path: 'jouer/', lang: 'fr', kind: 'moved' },
 ];
 
-/** The same page in every language (hreflang): the home pages, the legal notices; none for the game. */
+/** The same page in every language (hreflang): the home pages, the rules, the legal notices; none for the game. */
 export const versionsOf = (page: Page): Page[] =>
-  page.kind === 'home' || page.kind === 'legal' ? PAGES.filter((p) => p.kind === page.kind) : [];
+  page.kind === 'home' || page.kind === 'rules' || page.kind === 'legal'
+    ? PAGES.filter((p) => p.kind === page.kind)
+    : [];
 
 /** The game's address from the root. */
 export const PLAY_PATH = 'play/';

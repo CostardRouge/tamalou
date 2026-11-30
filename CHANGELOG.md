@@ -8,6 +8,14 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+### Added
+
+- A page with the rules of Tamalou in each of the nine languages («Règles du Tamalou» at `/regles/`, then
+  `/en/rules/`, `/es/reglas/`, `/it/regole/`, `/pt/regras/`, `/de/regeln/`, `/ja/rules/`, `/zh-hans/rules/`,
+  `/zh-hant/rules/`): the setup, the card values, a turn, the powers, the quick discard, the call, scoring, the
+  variants and common questions, illustrated with the game's cards, with «Jouer maintenant» at the top and the
+  bottom. Linked from the home page and every page's footer.
+
 ## [0.17.0] - 2026-11-29 — Quinte
 
 ### Added
