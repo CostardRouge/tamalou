@@ -8,6 +8,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-11-29 — Quinte
+
 ### Added
 
 - Tamalou in Japanese, Simplified Chinese and Traditional Chinese (Taiwan): the whole game, the rules and the
