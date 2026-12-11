@@ -10,7 +10,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { startAnalytics, trackPage } from '../audience.ts';
 import { setLang } from '../i18n/index.ts';
-import { offerLanguage, pageLang, startLanguageMenu } from './menu.ts';
+import { offerLanguage, pageLang, startLanguageMenu, trackPlayLinks } from './menu.ts';
 import { Quiz } from './quiz.tsx';
 import type { LandingText } from './text/fr.ts';
 import { Tutorial } from './tutorial.tsx';
@@ -25,6 +25,7 @@ const lang = pageLang();
 // The cards' letters follow the page (V D R or J Q K), without changing the language the game remembers.
 const letters = setLang(lang, false);
 startLanguageMenu(lang);
+trackPlayLinks('home');
 offerLanguage(lang);
 
 /** Each language's words are a file of their own: this page fetches its own only (ADR-0028). */

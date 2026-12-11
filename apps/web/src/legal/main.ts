@@ -5,7 +5,7 @@ import '../styles/tokens.css';
 import '../styles/lang.css';
 import '../landing/landing.css';
 import { measurement, setOptOut, startAnalytics, trackPage } from '../audience.ts';
-import { pageLang, startLanguageMenu } from '../landing/menu.ts';
+import { pageLang, startLanguageMenu, trackPlayLinks } from '../landing/menu.ts';
 
 // The legal notice's script (ADR-0018): the measurement switch, the page's own view, and the header's language menu,
 // as on the home page.
@@ -34,3 +34,4 @@ function mountCount(): void {
 mountCount();
 
 startLanguageMenu(pageLang());
+trackPlayLinks('legal');

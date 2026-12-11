@@ -12,7 +12,7 @@ const fr = {
     'Qui publie Tamalou, qui l’héberge, et ce que le jeu sait de toi : presque rien. Pas de compte, pas de cookie, une mesure d’audience anonyme.',
   intro:
     'Qui publie Tamalou, qui l’héberge, et ce que le jeu sait de toi&#160;: presque rien. Pas de compte, pas de cookie, pas de publicité.',
-  updated: 'Dernière mise à jour le 27 novembre 2026.',
+  updated: 'Dernière mise à jour le 30 novembre 2026.',
   tocAria: 'Sur cette page',
   /** Above a translation (docs/plans/languages.md § 2.8): the French version prevails. Empty in French. */
   translated: '',
@@ -54,7 +54,7 @@ const fr = {
   count1:
     'Les visites sont comptées avec <a href="https://umami.is">Umami</a>, auto-hébergé sur un serveur de l’éditeur à l’adresse <code>insight.steevepommier.com</code>&#160;: aucun tiers ne reçoit les données, et rien ne sert à la publicité.',
   count2:
-    '<b>Ce qui est compté&#160;:</b> les pages vues (l’accueil, ces mentions, l’écran d’accueil du jeu, une partie, une leçon, une salle en ligne, sans son code)&#160;; le site d’où tu viens&#160;; quelques événements anonymes (une partie lancée, avec son mode, le nombre et le niveau des bots, le préréglage et si des règles ont été changées&#160;; une partie terminée et son nombre de manches&#160;; une salle créée&#160;; des règles partagées et par quel moyen&#160;; une installation&#160;; une leçon réussie, avec son nom&#160;; sur l’accueil, la manche d’essai finie, gagnée ou non, avec le nombre de gestes essayés, et chaque réponse au test des valeurs, juste ou non)&#160;; ton navigateur, ton système, le type d’appareil, la taille d’écran, la langue et le pays.',
+    '<b>Ce qui est compté&#160;:</b> les pages vues (l’accueil, les règles, ces mentions, l’écran d’accueil du jeu, une partie, une leçon, une salle en ligne, sans son code)&#160;; le site d’où tu viens&#160;; quelques événements anonymes (une partie lancée, avec son mode, le nombre et le niveau des bots, le préréglage et si des règles ont été changées&#160;; une partie terminée et son nombre de manches&#160;; une salle créée&#160;; des règles partagées et par quel moyen&#160;; une installation&#160;; une leçon réussie, avec son nom&#160;; le passage d’une page du site au jeu, et de laquelle&#160;; sur l’accueil, la manche d’essai finie, gagnée ou non, avec le nombre de gestes essayés, et chaque réponse au test des valeurs, juste ou non)&#160;; ton navigateur, ton système, le type d’appareil, la taille d’écran, la langue et le pays.',
   count3:
     '<b>Ce qui ne l’est jamais&#160;:</b> les prénoms, le code d’une salle, le détail des règles, tes coups ou tes cartes, ton adresse IP (elle donne le pays, puis est oubliée), ni rien qui puisse te suivre d’un site à l’autre. Aucun cookie n’est déposé. La version pour le réseau local ne compte rien.',
   count5:

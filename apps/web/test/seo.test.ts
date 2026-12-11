@@ -23,7 +23,7 @@ describe('findability', () => {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs).toEqual(indexedPages().map((p) => `${SITE_URL}${p.path}`));
     // A home page and a legal notice per ready language.
-    expect(locs).toHaveLength(2 * READY_LANGS.length);
+    expect(locs).toHaveLength(3 * READY_LANGS.length);
     for (const page of PAGES) {
       const listed = locs.includes(`${SITE_URL}${page.path}`);
       expect(listed, page.file).toBe(!pageHead(page, SITE_URL).includes('noindex'));
@@ -40,12 +40,17 @@ describe('findability', () => {
   it('writes llms.txt with the game and every address worth reading', () => {
     const txt = llmsTxt(SITE_URL);
     expect(txt.startsWith('# Tamalou\n')).toBe(true);
+    // The game stands on its own name, never a commercial cousin's (docs/plans/marketing.md, § 2).
+    expect(txt).not.toMatch(/Cabo|Golf/);
     for (const url of [
       SITE_URL,
       `${SITE_URL}en/`,
       `${SITE_URL}${PLAY_PATH}`,
       `${SITE_URL}mentions-legales/`,
       `${SITE_URL}en/legal/`,
+      `${SITE_URL}regles/`,
+      `${SITE_URL}de/regeln/`,
+      `${SITE_URL}zh-hant/rules/`,
       SOURCE_URL,
     ])
       expect(txt).toContain(`](${url})`);

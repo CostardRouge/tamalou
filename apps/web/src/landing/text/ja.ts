@@ -11,6 +11,7 @@ const ja: LandingText = {
   navLessons: 'レッスン',
   navModes: 'モード',
   navPlay: 'プレイ',
+  navRules: 'ルール',
   langMenu: '言語：{lang}',
 
   eyebrow: '遊びながら覚える · 1分',
@@ -152,6 +153,9 @@ const ja: LandingText = {
   footAria: 'フッター',
   footSource: 'ソースコード',
   footLegal: '法的情報',
+  footRules: 'Tamalouのルール',
+  rulesLine:
+    'やっぱり読んでおきたいですか？<a href="{rules}">Tamalouのルール</a>を、図つきでわかりやすくまとめています。',
 
   notFoundTitle: 'ページが見つかりません — Tamalou',
   notFoundEyebrow: 'エラー404',

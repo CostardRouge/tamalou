@@ -60,12 +60,12 @@ describe('pages', () => {
     }
   });
 
-  it('gives every ready language its home page and legal notice, each declaring all its versions both ways', () => {
-    for (const kind of ['home', 'legal'] as const)
+  it('gives every ready language its home page, rules and legal notice, each declaring all its versions both ways', () => {
+    for (const kind of ['home', 'rules', 'legal'] as const)
       expect(PAGES.filter((p) => p.kind === kind).map((p) => p.lang)).toEqual(READY_LANGS);
     const declared = (head: string) =>
       [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map((m) => `${m[1]} ${m[2]}`);
-    for (const page of PAGES.filter((p) => p.kind === 'home' || p.kind === 'legal')) {
+    for (const page of PAGES.filter((p) => p.kind === 'home' || p.kind === 'rules' || p.kind === 'legal')) {
       const head = pageHead(page, SITE_URL);
       const versions = versionsOf(page);
       const fr = versions.find((v) => v.lang === 'fr');
@@ -149,7 +149,7 @@ describe('pages', () => {
       for (const state of ['on', 'off', 'signal', 'none']) expect(body).toContain(`data-when="${state}"`);
       expect(pageHead(page, SITE_URL)).toContain(`<link rel="canonical" href="${SITE_URL}${page.path}" />`);
     }
-    for (const page of PAGES.filter((p) => p.kind === 'home' || p.kind === 'legal')) {
+    for (const page of PAGES.filter((p) => p.kind === 'home' || p.kind === 'rules' || p.kind === 'legal')) {
       const legal = PAGES.find((p) => p.kind === 'legal' && p.lang === page.lang);
       expect(pageBody(page)).toContain(`href="${link(page, legal?.path ?? '')}">${LANDING[page.lang].footLegal}</a>`);
     }
@@ -171,6 +171,7 @@ describe('pages', () => {
       'game-over',
       'game-started',
       'lesson-finished',
+      'play-opened',
       'quiz-answered',
       'room-created',
       'rules-shared',
@@ -178,6 +179,7 @@ describe('pages', () => {
     ]);
     expect(LEGAL.fr.count2).toContain('une installation');
     expect(LEGAL.fr.count2).toContain('une leçon réussie');
+    expect(LEGAL.fr.count2).toContain('le passage d’une page du site au jeu');
     expect(LEGAL.en.count2).toContain('a lesson passed');
     expect(LEGAL.en.count3).toContain('a room’s code');
   });

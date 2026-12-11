@@ -26,6 +26,8 @@ const icon = (name: string) =>
 export interface HomeLinks {
   /** The game. */
   play: string;
+  /** The rules page, from every static page but itself. */
+  rules?: string | undefined;
   /** The same page in every language, this one included (build/site.ts `versionsOf`). */
   versions: Array<{ lang: Lang; href: string }>;
   source: string;
@@ -60,7 +62,7 @@ export function languageMenu(lang: Lang, versions: HomeLinks['versions']): strin
 /** The brand and the navigation, shared by the home page and the other static pages. */
 export function header(
   lang: Lang,
-  links: { home: string; play: string; versions: HomeLinks['versions'] },
+  links: { home: string; play: string; versions: HomeLinks['versions']; rules?: string | undefined },
   sections = true,
 ): string {
   const t = LANDING[lang];
@@ -78,7 +80,7 @@ ${
         .map(([id, label]) => `<a class="hide-s" href="#${id}">${label}</a>\n`)
         .join('')
     : ''
-}${languageMenu(lang, links.versions)}
+}${links.rules ? `<a class="hide-s nav-rules" href="${links.rules}">${t.navRules}</a>\n` : ''}${languageMenu(lang, links.versions)}
 <a class="btn btn-a btn-sm" href="${links.play}">${t.navPlay}</a>
 </nav>
 </header>`;
@@ -104,7 +106,7 @@ export function homeBody(lang: Lang, links: HomeLinks & { home: string }): strin
 <p class="eyebrow">${t.eyebrow}</p>
 <h1 class="h1">${t.heroTitle}</h1>
 <p class="lead">${t.heroLead}</p>
-</section>
+${links.rules ? `<p class="head-more">${t.rulesLine.replace('{rules}', links.rules)}</p>\n` : ''}</section>
 
 <section class="game wrap" id="manche" aria-label="${t.roundAria}" data-play="${links.play}" data-lessons="${lessonHref(links.play, LESSONS[0]?.id ?? '')}">
 <div class="coach">

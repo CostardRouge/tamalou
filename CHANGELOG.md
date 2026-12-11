@@ -8,6 +8,14 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+### Added
+
+- A page with the rules of Tamalou in each of the nine languages («Règles du Tamalou» at `/regles/`, then
+  `/en/rules/`, `/es/reglas/`, `/it/regole/`, `/pt/regras/`, `/de/regeln/`, `/ja/rules/`, `/zh-hans/rules/`,
+  `/zh-hant/rules/`): the setup, the card values, a turn, the powers, the quick discard, the call, scoring, the
+  variants and common questions, illustrated with the game's cards, with «Jouer maintenant» at the top and the
+  bottom. Linked from the home page and every page's footer.
+
 ### Fixed
 
 - The quick discard's prompts, its rules card and its help in the rules screen now say a card of the same rank, not

@@ -7,7 +7,7 @@ const de: LegalText = {
     'Wer Tamalou herausgibt, wer es hostet und was das Spiel über dich weiß: fast nichts. Kein Konto, kein Cookie, eine anonyme Reichweitenmessung.',
   intro:
     'Wer Tamalou herausgibt, wer es hostet und was das Spiel über dich weiß: fast nichts. Kein Konto, kein Cookie, keine Werbung.',
-  updated: 'Zuletzt aktualisiert am 27. November 2026.',
+  updated: 'Zuletzt aktualisiert am 30. November 2026.',
   tocAria: 'Auf dieser Seite',
   translated: 'Diese Übersetzung dient nur der Information; maßgeblich ist die französische Fassung.',
 
@@ -48,7 +48,7 @@ const de: LegalText = {
   count1:
     'Besuche werden mit <a href="https://umami.is">Umami</a> gezählt, selbst gehostet auf einem Server des Herausgebers unter <code>insight.steevepommier.com</code>: Kein Dritter erhält die Daten, und nichts dient der Werbung.',
   count2:
-    '<b>Was gezählt wird:</b> die aufgerufenen Seiten (die Startseite, dieses Impressum, der Startbildschirm des Spiels, ein Spiel, eine Lektion, ein Online-Raum, ohne seinen Code); die Website, von der du kommst; einige anonyme Ereignisse (ein gestartetes Spiel, mit seinem Modus, der Anzahl und Stärke der Bots, der Vorlage und ob Regeln geändert wurden; ein beendetes Spiel und seine Anzahl an Runden; ein erstellter Raum; geteilte Regeln und auf welchem Weg; eine Installation; eine geschaffte Lektion, mit ihrem Namen; auf der Startseite die beendete Proberunde, gewonnen oder nicht, mit der Anzahl der ausprobierten Gesten, und jede Antwort im Wertetest, richtig oder nicht); dein Browser, dein System, die Geräteart, die Bildschirmgröße, die Sprache und das Land.',
+    '<b>Was gezählt wird:</b> die aufgerufenen Seiten (die Startseite, die Regeln, dieses Impressum, der Startbildschirm des Spiels, ein Spiel, eine Lektion, ein Online-Raum, ohne seinen Code); die Website, von der du kommst; einige anonyme Ereignisse (ein gestartetes Spiel, mit seinem Modus, der Anzahl und Stärke der Bots, der Vorlage und ob Regeln geändert wurden; ein beendetes Spiel und seine Anzahl an Runden; ein erstellter Raum; geteilte Regeln und auf welchem Weg; eine Installation; eine geschaffte Lektion, mit ihrem Namen; der Wechsel von einer Seite der Website ins Spiel, und von welcher; auf der Startseite die beendete Proberunde, gewonnen oder nicht, mit der Anzahl der ausprobierten Gesten, und jede Antwort im Wertetest, richtig oder nicht); dein Browser, dein System, die Geräteart, die Bildschirmgröße, die Sprache und das Land.',
   count3:
     '<b>Was nie gezählt wird:</b> die Vornamen, der Code eines Raums, die Einzelheiten der Regeln, deine Züge oder deine Karten, deine IP-Adresse (sie ergibt das Land und wird dann vergessen) oder irgendetwas, das dich von einer Website zur nächsten verfolgen könnte. Es wird kein Cookie gesetzt. Die Version für das lokale Netz zählt nichts.',
   count5:

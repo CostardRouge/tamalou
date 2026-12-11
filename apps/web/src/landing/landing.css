@@ -528,6 +528,20 @@ body.site {
   color: var(--on-accent);
 }
 
+/* The header's link to the rules page waits for room: below 900px German and Italian would push the header wider
+   than the window, and the hero's line and the footer lead there anyway. */
+@media (max-width: 900px) {
+  .nav-links .nav-rules {
+    display: none;
+  }
+}
+
+/* The way to the rules page, under the hero's lead. */
+.head-more {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
 /* ------------------------------------------------------------ sections */
 
 .sec {

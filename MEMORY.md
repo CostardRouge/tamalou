@@ -29,6 +29,7 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 - Online rooms are ephemeral: no account, no persisted data, gone after 2 h idle or at the end of the game.
 - Later, out of scope for now: advanced variants, the owner's own card designs. (A profile and «Mes parties» on the device came 2026-11-24, ADR-0025.)
 - 2026-11-27 — **Beyond the friends' table** (the owner, after his friends played; his friends had floated ranking, servers, a leaderboard — «un délire»): ranking/Elo, public matchmaking, international, gamification (tutorial, a solo path, something viral), marketing, store apps as a bonus only (he holds the PWA enough and Apple's 99 €/yr not worth it). Listed and weighed in `docs/IDEAS.md`, nothing decided; each topic gets its own session from its section. A live view of the rooms in progress on the admin page would come with a real multiplayer game. **How to apply**: favour what works with no population first (daily challenge from the seeded engine, solo path), since an empty queue kills a small game; a public ranking needs a durable player identity, which reopens ADR-0024 (only a random device number for the statistics), ADR-0025 (no account) and C18 (nothing to back up) — say so and write an ADR before building it.
+- 2026-11-29 — **Marketing (track 9)**: the plan is `docs/plans/marketing.md`. The owner gives it **30 min a week**, posts from his own TikTok, YouTube and Reddit, **never ads** (itch.io and CrazyGames' basic launch only, no Poki, no SDK), never appears (videos are replayed games recorded by the agent), **no money**. **How to apply**: an agent prepares every text and picture; nothing goes out without his go, post by post; no fake review, no rating in JSON-LD, no commercial cousin's name; no budget figure or account id in this public repo.
 
 ## Decisions at a glance (details in `docs/DECISIONS.md` and the topic files)
 
@@ -79,7 +80,6 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 
 ## Open items
 
-- 2026-10-16 — GitHub Pages must be switched on once by the owner (Settings → Pages → Source: GitHub Actions) for `deploy.yml` to publish https://costardrouge.github.io/tamalou/.
 - 2026-10-16 — Owner to judge M4 on his phone: change a rule, play, see it applied; share a rules link.
 - 2026-10-16 — Owner to judge M5 at the table with 2 or 3 people: the cover between players, the table view while bots play.
 - 2026-10-16 — Owner to judge on his phone (M3's acceptance): the easy bot never wins against a thinking bot (`bots.md`), card sizes with five opponents, the quick-discard armed mode.
@@ -87,7 +87,6 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 - 2026-10-16 — Confirm with the owner: penalty cards the empty pile cannot give are skipped (`rules.md`, provisional default).
 
 - 2026-10-16 — `bin/registry-setup.sh tamalou` must be run by the owner (from his machine) so `registry.yml`'s `send` job can report; until then it says so and stays green.
-- 2026-10-16 — Online play ships as soon as the owner sets the repository variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` (the Versus ones work) and picks a domain in the dashboard (suggestion: tamalou.steevepommier.com); until then `deploy.yml` skips the Worker (ADR-0014).
 
 - 2026-10-16 — Owner to check once `deploy.yml` has pushed the image: make the `tamalou` package public on GitHub (Packages → Package settings), or `docker login ghcr.io` on the Optiplex; otherwise compose builds from the repository. Then judge M7 on the home network: `docker compose up -d`, scan the QR code in the logs, play.
 
@@ -95,7 +94,8 @@ This file is the **always-loaded index**. The detail lives in `docs/memory/<topi
 - 2026-10-19 — Owner to judge the PWA on his phone once deployed: the install dialog's screenshots (Chrome, Android), a long press on the icon (Partie solo, À plusieurs), the «Une nouvelle version est prête» bar after the next deploy, the home-screen words in Safari; on iPhone, that the installed app shows the status bar in the page's colour.
 
 - 2026-10-19 — **The content security policy is Report-Only** (`build/security.ts`): clean on the LAN server's build in headless Chromium (home pages, legal notices, the game, a room); once a tour of the deployed site (Cloudflare, the tracker on) shows a clean console, rename the header to `Content-Security-Policy` there and in `test/security.test.ts`, nothing else — `site.md`.
-- 2026-10-17 — Once deployed, check the first views and events in Umami (Tamalou's site on insight.steevepommier.com): both hosts, clean paths, no room code — ADR-0018.
+- 2026-10-17 — Check the first views and events in Umami (Tamalou's site on insight.steevepommier.com): both hosts, clean paths, no room code — ADR-0018. The site is live (verified 2026-11-29: the tracker loads and sends from the domain); only the dashboard says they arrive.
+- 2026-11-29 — Owner to declare the site to Google Search Console and Bing Webmaster Tools and submit the sitemap: a web search for the domain found no page of it (`docs/plans/marketing.md` § 1).
 - 2026-11-24 — Owner to judge the profile on his phone: «Bonjour …» on the home screen, «Mon profil» (name, colour, icon), his avatar on his seat and in a room's tiles as the others see it; «Mes parties» after a few games, «Sauvegarder» then «Restaurer» on another phone.
 - 2026-11-24 — Owner to judge «Tes cartes» on his phone (Réglages, or «Affichage» at the table): each colour, pattern and effect, an emoji as the mark; whether Holo follows the tilt on his phone (Android yes, iPhone only drifts) and stays smooth with ten players.
 - 2026-11-30 — Owner to judge the launch screen in tabs on his phone and his computer: the hand (swipe both ways, a touch on a card behind, «la coupe»), a new device (lessons then a first game; «Progrès» greyed with its conditions), «Défis» and its dot, «Rejoindre une salle» opening on the code, «Moi» and the settings; whether the path's three games and «Classé»'s ten are the right thresholds (`home/offers.ts`).
