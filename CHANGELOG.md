@@ -16,6 +16,12 @@ code, though the game speaks French first. Codenames are French card words, in a
   variants and common questions, illustrated with the game's cards, with «Jouer maintenant» at the top and the
   bottom. Linked from the home page and every page's footer.
 
+### Fixed
+
+- The quick discard's prompts, its rules card and its help in the rules screen now say a card of the same rank, not
+  of the same value: a Jack, a Queen and a King are all worth 10 but do not match one another. French, English,
+  Spanish, Italian, Portuguese and German said it wrong in places; Japanese and Chinese already said it right.
+
 ## [0.17.0] - 2026-11-29 — Quinte
 
 ### Added

@@ -87,7 +87,7 @@ export const it: Messages = {
   handoffReveal: 'Sono io, {name}',
   quickWho: 'Chi scarta?',
   promptQuickWho: 'Scarto rapido: chi lo reclama?',
-  promptQuickAs: 'Scarto rapido di {name}: tocca la sua carta dello stesso valore.',
+  promptQuickAs: 'Scarto rapido di {name}: tocca la sua carta dello stesso rango.',
   table: 'Tavolo',
 
   // Table
@@ -141,11 +141,11 @@ export const it: Messages = {
   promptReveal: 'Ricordala bene.',
   promptQueen: 'Scambiala con una carta dell’altra parte, o tieni tutto.',
   promptCallDecision: 'Chiamare Tamalou adesso?',
-  promptQuick: 'Scarto rapido: tocca una carta dello stesso valore di quella in cima agli scarti.',
+  promptQuick: 'Scarto rapido: tocca una carta dello stesso rango di quella in cima agli scarti.',
   promptGive: 'Bel colpo! Dai una delle tue carte a {name}.',
   promptWaitGive: '{name} sceglie una carta da dare.',
   promptRoundEnding: 'Fine della manche…',
-  promptQuickOpen: 'Scarto rapido aperto! Stesso valore di quella in cima? Trascina sopra la tua carta.',
+  promptQuickOpen: 'Scarto rapido aperto! Stesso rango di quella in cima? Trascinaci sopra la tua carta.',
   dropHint: 'Scarta qui',
   dropHintHot: 'Rilascia per scartare',
   promptWaiting: 'Tocca a {name}.',
@@ -204,7 +204,7 @@ export const it: Messages = {
   rc_noPowers: 'Nessun potere',
   rc_quick: 'Lo scarto rapido',
   rc_quickText:
-    'Appena una carta arriva scoperta sugli scarti, posa svelto una carta dello stesso valore, anche fuori dal tuo turno.',
+    'Appena una carta arriva scoperta sugli scarti, posa svelto una carta dello stesso rango, anche fuori dal tuo turno.',
   rc_tamalou: 'Tamalou!',
   rc_tamalouText:
     'Se pensi di avere meno punti di tutti, chiama Tamalou: gli altri giocano un ultimo giro, poi si contano i punti.',
@@ -213,7 +213,7 @@ export const it: Messages = {
   rc_seen: 'viste all’inizio',
   rc_you: 'tu',
   rc_other: 'un altro',
-  rc_same: 'stesso valore',
+  rc_same: 'stesso rango',
   rc_penalty: 'errore: penalità',
   rc_lastTurn: 'ultimo giro',
   rc_out: 'eliminato a {n}',
@@ -356,7 +356,7 @@ export const it: Messages = {
   rule_mustSwap_help: 'Una carta presa dagli scarti va scambiata con una delle proprie.',
   rule_quickEnabled: 'Scarto rapido',
   rule_quickEnabled_help:
-    'Posare, anche fuori dal proprio turno, una carta dello stesso valore di quella in cima agli scarti.',
+    'Posare, anche fuori dal proprio turno, una carta dello stesso rango di quella in cima agli scarti.',
   rule_penaltyCards: 'Penalità in caso di errore',
   rule_penaltyCards_help: 'Carte pescate senza guardarle quando la carta non corrisponde.',
   rule_opponentCards: 'Carte avversarie',

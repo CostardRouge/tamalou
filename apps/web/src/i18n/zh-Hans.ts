@@ -86,7 +86,7 @@ export const zhHans: Messages = {
   handoffReveal: '我是{name}',
   quickWho: '谁来弃牌？',
   promptQuickWho: '快速弃牌：谁要出牌？',
-  promptQuickAs: '{name}快速弃牌：点一张点数相同的牌。',
+  promptQuickAs: '快速弃牌：点{name}那张点数相同的牌。',
   table: '牌桌',
 
   // Table

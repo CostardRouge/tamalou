@@ -87,7 +87,7 @@ export const de: Messages = {
   handoffReveal: 'Ich bin’s, {name}',
   quickWho: 'Wer legt ab?',
   promptQuickWho: 'Schnelles Ablegen: Wer will ablegen?',
-  promptQuickAs: 'Schnelles Ablegen für {name}: Tippe die eigene Karte mit gleichem Wert an.',
+  promptQuickAs: 'Schnelles Ablegen für {name}: Tippe die Karte dieser Person mit gleichem Rang an.',
   table: 'Tisch',
 
   // Table
@@ -141,11 +141,11 @@ export const de: Messages = {
   promptReveal: 'Merk sie dir gut.',
   promptQueen: 'Tausch sie gegen eine Karte der anderen Seite oder behalte alles.',
   promptCallDecision: 'Jetzt Tamalou rufen?',
-  promptQuick: 'Schnelles Ablegen: Tippe eine Karte mit dem gleichen Wert wie die oberste Ablagekarte an.',
+  promptQuick: 'Schnelles Ablegen: Tippe eine Karte mit dem gleichen Rang wie die oberste Ablagekarte an.',
   promptGive: 'Gut gesehen! Gib {name} eine deiner Karten.',
   promptWaitGive: '{name} wählt eine Karte zum Abgeben.',
   promptRoundEnding: 'Ende der Runde…',
-  promptQuickOpen: 'Ablage offen! Gleicher Wert wie oben? Schieb deine Karte darauf.',
+  promptQuickOpen: 'Ablage offen! Gleicher Rang wie oben? Schieb deine Karte darauf.',
   dropHint: 'Hier ablegen',
   dropHintHot: 'Loslassen zum Ablegen',
   promptWaiting: '{name} ist dran.',
@@ -204,7 +204,7 @@ export const de: Messages = {
   rc_noPowers: 'Keine Fähigkeiten',
   rc_quick: 'Schnelles Ablegen',
   rc_quickText:
-    'Sobald eine Karte offen auf dem Ablagestapel landet, leg schnell eine Karte mit gleichem Wert darauf, auch wenn du nicht dran bist.',
+    'Sobald eine Karte offen auf dem Ablagestapel landet, leg schnell eine Karte mit gleichem Rang darauf, auch wenn du nicht dran bist.',
   rc_tamalou: 'Tamalou!',
   rc_tamalouText:
     'Glaubst du, die wenigsten Punkte zu haben, ruf Tamalou: Die anderen haben noch einen letzten Zug, dann wird gezählt.',
@@ -213,7 +213,7 @@ export const de: Messages = {
   rc_seen: 'zu Beginn gesehen',
   rc_you: 'du',
   rc_other: 'ein anderer',
-  rc_same: 'gleicher Wert',
+  rc_same: 'gleicher Rang',
   rc_penalty: 'falsch: Strafe',
   rc_lastTurn: 'letzter Zug',
   rc_out: 'raus bei {n}',
@@ -355,7 +355,8 @@ export const de: Messages = {
   rule_mustSwap: 'Tauschpflicht',
   rule_mustSwap_help: 'Eine Karte vom Ablagestapel muss gegen eine eigene getauscht werden.',
   rule_quickEnabled: 'Schnelles Ablegen',
-  rule_quickEnabled_help: 'Auch außerhalb des eigenen Zugs eine Karte mit dem Wert der obersten Ablagekarte ablegen.',
+  rule_quickEnabled_help:
+    'Auch außerhalb des eigenen Zugs eine Karte mit gleichem Rang wie die oberste Ablagekarte ablegen.',
   rule_penaltyCards: 'Strafe bei Fehler',
   rule_penaltyCards_help: 'Karten, die ungesehen gezogen werden, wenn die Karte nicht passt.',
   rule_opponentCards: 'Gegnerische Karten',
