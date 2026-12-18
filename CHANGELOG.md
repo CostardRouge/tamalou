@@ -8,6 +8,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-18 — Rami
+
 ### Added
 
 - A page with the rules of Tamalou in each of the nine languages («Règles du Tamalou» at `/regles/`, then
