@@ -160,6 +160,8 @@ describe('the end of a friend’s challenge', () => {
       />,
     );
     expect(screen.getByRole('heading', { name: 'Le défi de Steeve' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Comparer nos scores' }));
+    expect(screen.getByRole('heading', { name: 'Le défi de Steeve' })).toBeTruthy();
     expect(screen.getByText('Steeve gagne de 3 points')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Renvoyer à Steeve' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Rejouer' })).toBeNull();
@@ -179,6 +181,7 @@ describe('the end of a friend’s challenge', () => {
         challenge={{ table: today, friend: { ...steeve, table: today, day: today.day } }}
       />,
     );
+    fireEvent.click(screen.getByRole('button', { name: 'Comparer nos scores' }));
     expect(screen.getByText('Tu gagnes de 2 points')).toBeTruthy();
     expect(playedGames()[0]?.daily).toBe(today.day);
   });

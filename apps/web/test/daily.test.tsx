@@ -158,12 +158,29 @@ describe('the day’s game', () => {
     render(
       <RoundOver view={view} conn={conn} nameOf={(id) => id} onQuit={() => {}} challenge={{ table: daily, daily }} />,
     );
+    // First the round's panel (the owner's «fin B»): the hands and the points, and the way to the result.
     expect(screen.getByRole('heading', { name: 'Partie du jour · n° 3' })).toBeTruthy();
-    expect(screen.getByText('3 points · 1er sur 2 · Tamalou ! réussi', { selector: 'p' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Partager' })).toBeTruthy();
-    // No «Rejouer»: the day's deal counts once.
+    expect(screen.queryByRole('button', { name: 'Partager' })).toBeNull();
+    // No «Rejouer»: the day's deal counts once. One round: no «Manche» column beside the total.
     expect(screen.queryByRole('button', { name: 'Rejouer' })).toBeNull();
+    expect(screen.queryByRole('columnheader', { name: 'Manche' })).toBeNull();
     expect(playedGames()[0]).toMatchObject({ daily: '2026-12-01', strip: 'kc', total: 3 });
+    // Then the result, on a screen of its own: points, place, strip, sharing; no shared text shown.
+    fireEvent.click(screen.getByRole('button', { name: 'Voir mon résultat du jour' }));
+    expect(screen.getByText('3 points')).toBeTruthy();
+    expect(screen.getByText('1er sur 2 · Tamalou ! réussi')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Partager' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Défier un ami' })).toBeTruthy();
+    expect(document.querySelector('pre')).toBeNull();
+    // The strip's legend only on demand.
+    expect(document.querySelector('.strip-legend')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ce que veulent dire les couleurs' }));
+    expect(document.querySelector('.strip-legend')?.textContent).toContain('Carte gardée');
+    // And back to the round.
+    fireEvent.click(screen.getByRole('button', { name: 'Revenir à la manche' }));
+    expect(screen.getByRole('button', { name: 'Voir mon résultat du jour' })).toBeTruthy();
+    // Each step keeps the game once in «Mes parties».
+    expect(playedGames()).toHaveLength(1);
   });
 });
 

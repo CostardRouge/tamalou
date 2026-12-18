@@ -16,6 +16,14 @@ code, though the game speaks French first. Codenames are French card words, in a
   variants and common questions, illustrated with the game's cards, with «Jouer maintenant» at the top and the
   bottom. Linked from the home page and every page's footer.
 
+### Changed
+
+- The end of the «Partie du jour» comes in two steps: first the round's panel as for any game (the hands turned
+  over, the points, a single «Total» column for one round), then «Voir mon résultat du jour» opens a screen of its
+  own with your points in large, your place, the strip of your moves (its colours explained behind «?»), your
+  streak and «Partager», «Défier un ami» and «Menu». The text you share is no longer printed on screen: your
+  phone's share sheet shows it. A friend's challenge ends the same way, with «Comparer nos scores».
+
 ### Fixed
 
 - The quick discard's prompts, its rules card and its help in the rules screen now say a card of the same rank, not

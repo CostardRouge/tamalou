@@ -3,7 +3,7 @@ import { type Key, ordinal, plural, presetText, t } from '../i18n/index.ts';
 import { Avatar } from '../profile/Avatar.tsx';
 import { useProfile } from '../profile/avatar.ts';
 import { type PlayedGame, resultOn, useHistory } from '../profile/history.ts';
-import { ShareButton } from './Daily.tsx';
+import { ResultScreen, ShareButton } from './Daily.tsx';
 import { challengeOf, dayTitle, inviteText, resultLine } from './daily.ts';
 
 // «Défie un ami» (the owner's pick A on the 2026-11-27 canvas): a link opens on who sent it and their score, before
@@ -115,5 +115,26 @@ export function FriendCompare({ c, mine }: { c: FriendChallenge; mine: PlayedGam
         report="reply"
       />
     </section>
+  );
+}
+
+/** A friend's challenge, once played: both results on a screen of their own after the round's panel («fin B»). */
+export function FriendResultScreen({
+  c,
+  mine,
+  onBack,
+  onQuit,
+}: {
+  c: FriendChallenge;
+  mine: PlayedGame;
+  onBack: () => void;
+  onQuit: () => void;
+}) {
+  const title = c.from.name ? t('friendTitle', { name: c.from.name }) : t('friendTitleNobody');
+  return (
+    <ResultScreen title={title} onBack={onBack} onQuit={onQuit}>
+      <p className="muted result-sub">{tableLine(c)}</p>
+      <FriendCompare c={c} mine={mine} />
+    </ResultScreen>
   );
 }
