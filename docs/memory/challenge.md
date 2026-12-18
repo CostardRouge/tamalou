@@ -26,6 +26,10 @@ The device's local date (`localDay`), numbered from `DAILY_EPOCH` 2026-11-29 = n
 
 The home page's band (`landing/markup.ts`, `#defi`, texts in `landing/text/`) is static and links `play/#jour`; the game's tile does the rest. Statistics (ADR-0031's last amendment): `ShareButton` takes a `report` (`result` / `invite` / `reply`) and reports only when the share sheet or the clipboard took the text; `opened()` in `App.tsx` reports each `#defi=` link read, at start-up and on `hashchange`. `summarizeUsage`'s room-join branch used to be a bare `else`: a new event kind must get its own branch there, or it is counted as a way into a room.
 
+## The end in two steps (2026-12-18)
+
+The owner found the end of the daily game too crowded (result, strip with legend, streak and week, the shared text, two buttons, then the table) and picked «fin B» on the canvas's fifth row: `RoundOver` keeps its panel for a challenge (the hands, the points; `oneRound` drops the «Manche» column and shows a penalty beside the total) with one primary button, and `resultOpen` swaps it for `ChallengeEnd` → `DailyResultScreen` / `FriendResultScreen`, both inside `ResultScreen` (`challenge/Daily.tsx`, a fixed full-screen `.result-screen` over the table, z-index above the round's overlay, a back arrow). «Mes parties» still records once, from `RoundOver`'s effect. **How to apply**: keep this screen to the points, the place, the strip, the streak and the three ways out; anything more goes behind a tap (the strip's legend is behind «?»). **Trap**: CSS added after an anchor comment that no longer existed was silently dropped by the script — check `grep -c` on the stylesheet and the built CSS after such an insert.
+
 ## Traps (2026-11-29)
 
 - The challenge's ADR is **0031**: the ranked mode took 0029 and the lessons 0030 in parallel sessions the same week; renumbered at each merge. Check the last ADR number on `main` before writing one.

@@ -56,7 +56,12 @@ export function dailyLink(): string {
 
 /** «4 points · 1er sur 4», and how my Tamalou went if I called one. */
 export function resultLine(g: PlayedGame): string {
-  const parts = [plural('points', g.total), t('dailyPlace', { place: ordinal(g.place), players: g.players })];
+  return [plural('points', g.total), resultDetail(g)].join(' · ');
+}
+
+/** The result line but the points: «1er sur 4 · Tamalou ! réussi», under the points the result screen shows large. */
+export function resultDetail(g: PlayedGame): string {
+  const parts = [t('dailyPlace', { place: ordinal(g.place), players: g.players })];
   if (g.called > 0) parts.push(t(g.made > 0 ? 'dailyMade' : 'dailyFailed'));
   return parts.join(' · ');
 }

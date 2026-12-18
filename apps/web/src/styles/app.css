@@ -893,28 +893,6 @@ button {
   gap: 6px;
 }
 
-.daily-result {
-  display: grid;
-  gap: 10px;
-  margin: 4px 0 12px;
-}
-
-.daily-preview {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.daily-note {
-  margin: -4px 0 0;
-  font-size: 0.8rem;
-}
-
 .daily-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1129,6 +1107,110 @@ button {
 }
 
 .streak-jokerline.used b {
+  color: var(--muted);
+}
+
+/* A challenge's result, on a screen of its own after the round's panel (the owner's pick «fin B», 2026-12-18): over the
+   table, a column that holds the points large, the strip, the streak and the ways out, nothing else. */
+.result-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+}
+
+.result-inner {
+  min-height: 100%;
+  box-sizing: border-box;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.result-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+}
+
+.result-head h2 {
+  margin: 0;
+  text-align: center;
+  color: var(--a);
+  font-family: var(--f-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.result-sub {
+  margin: -12px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.result-score {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 4vh;
+  text-align: center;
+}
+
+.result-score b {
+  font-family: var(--f-display);
+  font-size: clamp(2.6rem, 14vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.result-score span {
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.result-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+
+.strip-help {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.result-screen .streak {
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.result-acts {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.result-home {
+  align-self: center;
+  margin-top: -8px;
+  border-color: transparent;
+  background: none;
   color: var(--muted);
 }
 

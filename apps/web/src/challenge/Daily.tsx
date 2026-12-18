@@ -7,7 +7,8 @@ import {
   type StripMark,
   streakOf,
 } from '@tamalou/shared';
-import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { currentLocale, type Key, plural, t } from '../i18n/index.ts';
 import { usePathProgress } from '../path/store.ts';
 import { useProfile } from '../profile/avatar.ts';
@@ -17,6 +18,7 @@ import {
   challengeOf,
   dayTitle,
   inviteText,
+  resultDetail,
   resultLine,
   type ShareOutcome,
   shareResult,
@@ -172,20 +174,89 @@ function DailyDone({ challenge, result }: { challenge: DailyChallenge; result: P
   );
 }
 
-/** The end of the day's game: my result, my moves with their legend, and what «Partager» sends. */
-export function DailyResult({ challenge, result }: { challenge: DailyChallenge; result: PlayedGame }) {
+/**
+ * The day's result, on a screen of its own after the round's panel (the owner's pick «fin B», 2026-12-18: the panel
+ * was too crowded): my points large, my place, the strip (its legend behind «?»), the streak, then «Partager»,
+ * «Défier un ami» and the way home. The shared text is not shown: the phone's share sheet shows it.
+ */
+export function DailyResultScreen({
+  challenge,
+  result,
+  onBack,
+  onQuit,
+}: {
+  challenge: DailyChallenge;
+  result: PlayedGame;
+  onBack: () => void;
+  onQuit: () => void;
+}) {
   const streak = useStreak(challenge.day);
-  const text = shareText(result, challenge.number, undefined, streak.current);
+  const [legend, setLegend] = useState(false);
   return (
-    <section className="daily-result" aria-label={t('dailyKicker', { n: challenge.number })}>
-      <p className="daily-score">{resultLine(result)}</p>
-      <Strip code={result.strip} legend />
+    <ResultScreen title={t('dailyKicker', { n: challenge.number })} onBack={onBack} onQuit={onQuit}>
+      <div className="result-score">
+        <b>{plural('points', result.total)}</b>
+        <span>{resultDetail(result)}</span>
+      </div>
+      <div className="result-strip">
+        <Strip code={result.strip} legend={legend} />
+        <button
+          type="button"
+          className="strip-help"
+          aria-label={t('stripLegend')}
+          aria-expanded={legend}
+          onClick={() => setLegend((on) => !on)}
+        >
+          ?
+        </button>
+      </div>
       <StreakRow day={challenge.day} played />
-      <pre className="daily-preview mono">{text}</pre>
-      <p className="muted daily-note">{t('dailyShareNote')}</p>
-      <ShareButton text={text} className="btn btn-primary" report="result" />
-      <DailyFriendButton challenge={challenge} result={result} className="btn btn-secondary" />
-    </section>
+      <div className="result-acts">
+        <ShareButton
+          text={shareText(result, challenge.number, undefined, streak.current)}
+          className="btn btn-primary"
+          report="result"
+        />
+        <DailyFriendButton challenge={challenge} result={result} className="btn btn-secondary" />
+      </div>
+    </ResultScreen>
+  );
+}
+
+/** A challenge's result screen: over the table, the way back to the round's panel, the content, the way home. */
+export function ResultScreen({
+  title,
+  onBack,
+  onQuit,
+  children,
+}: {
+  title: string;
+  onBack: () => void;
+  onQuit: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="result-screen" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <motion.div
+        className="result-inner"
+        initial={{ y: 24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 240, damping: 26 }}
+      >
+        <header className="result-head">
+          <button type="button" className="icon-btn" aria-label={t('resultBack')} onClick={onBack}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <h2 id="result-title">{title}</h2>
+        </header>
+        {children}
+        <button type="button" className="btn result-home" onClick={onQuit}>
+          {t('actHome')}
+        </button>
+      </motion.div>
+    </div>
   );
 }
 

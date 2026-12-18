@@ -3,9 +3,9 @@ import { motion } from 'motion/react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { trackEvent } from '../audience.ts';
 import { CardView } from '../cards/CardView.tsx';
-import { DailyResult, ShareButton } from '../challenge/Daily.tsx';
+import { DailyResultScreen, ShareButton } from '../challenge/Daily.tsx';
 import { challengeOf, countsForDay, type GameChallenge, inviteText } from '../challenge/daily.ts';
-import { FriendCompare } from '../challenge/Friend.tsx';
+import { FriendResultScreen } from '../challenge/Friend.tsx';
 import type { GameConnection } from '../connection/types.ts';
 import { rememberedName } from '../home/name.ts';
 import { cardName, t } from '../i18n/index.ts';
@@ -62,6 +62,8 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
   const rounds = result?.round ?? 0;
   // The achievements this game gave (ADR-0032), shown above the scores.
   const [feats, setFeats] = useState<string[]>([]);
+  // A challenge's end comes in two steps (the owner's pick «fin B», 2026-12-18): this panel, then its result screen.
+  const [resultOpen, setResultOpen] = useState(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, when the game is over
   useEffect(() => {
     if (!over) return;
@@ -83,6 +85,20 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
   const seats: Seats = { me: view.me, nameOf, shared: !!conn.handoff };
   const winners = view.winners ?? [];
   const headline = roundHeadline(view, seats);
+  const challengeEnd = over && challenge && (daily || friend) ? challenge : null;
+  if (challengeEnd && resultOpen) {
+    return (
+      <ChallengeEnd
+        view={view}
+        conn={conn}
+        challenge={challengeEnd}
+        onBack={() => setResultOpen(false)}
+        onQuit={onQuit}
+      />
+    );
+  }
+  // One round played: the round is the total, one column says it (a penalty shows beside the total).
+  const oneRound = over && result.round === 1;
 
   return (
     <div className="overlay overlay-round" role="dialog" aria-modal="true" aria-labelledby="round-title">
@@ -105,15 +121,16 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
         </h2>
         <p className="headline">{headline}</p>
         {over ? <FeatChips ids={feats} /> : null}
-        {over && challenge && (daily || friend) ? <ChallengeEnd view={view} conn={conn} challenge={challenge} /> : null}
         <table className="scores">
           <thead>
             <tr>
               <th scope="col">{t('colPlayer')}</th>
               <th scope="col">{t('colHand')}</th>
-              <th scope="col" className="num">
-                {t('colRound')}
-              </th>
+              {oneRound ? null : (
+                <th scope="col" className="num">
+                  {t('colRound')}
+                </th>
+              )}
               <th scope="col" className="num">
                 {t('colTotal')}
               </th>
@@ -153,16 +170,21 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
                         ))}
                     </div>
                   </td>
-                  <td className="num mono">
-                    {s.scored > s.hand ? (
-                      <>
-                        {s.hand} <span className="bad">+{s.scored - s.hand}</span>
-                      </>
-                    ) : (
-                      s.scored
-                    )}
+                  {oneRound ? null : (
+                    <td className="num mono">
+                      {s.scored > s.hand ? (
+                        <>
+                          {s.hand} <span className="bad">+{s.scored - s.hand}</span>
+                        </>
+                      ) : (
+                        s.scored
+                      )}
+                    </td>
+                  )}
+                  <td className="num mono strong">
+                    {oneRound && s.scored > s.hand ? <span className="bad">+{s.scored - s.hand} </span> : null}
+                    {s.total}
                   </td>
-                  <td className="num mono strong">{s.total}</td>
                 </tr>
               );
             })}
@@ -170,10 +192,15 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
         </table>
         {over && ending ? ending : null}
         <div className="buttons">
-          {over && (daily || friend) ? (
-            <button type="button" className="btn btn-secondary" onClick={onQuit}>
-              {t('actHome')}
-            </button>
+          {challengeEnd ? (
+            <>
+              <button type="button" className="btn btn-primary" ref={focusOnMount} onClick={() => setResultOpen(true)}>
+                {t(friend ? 'friendSeeResult' : 'dailySeeResult')}
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={onQuit}>
+                {t('actHome')}
+              </button>
+            </>
           ) : over ? (
             <>
               {onReplay ? (
@@ -215,12 +242,26 @@ export function RoundOver({ view, conn, nameOf, onQuit, onLeave, onReplay, repla
   );
 }
 
-/** A challenge, once over: a friend's, my result beside theirs; the day's, what it gave and what to share. */
-function ChallengeEnd({ view, conn, challenge }: { view: PlayerView; conn: GameConnection; challenge: GameChallenge }) {
+/** A challenge's result screen, once over: a friend's, my result beside theirs; the day's, what it gave to share. */
+function ChallengeEnd({
+  view,
+  conn,
+  challenge,
+  onBack,
+  onQuit,
+}: {
+  view: PlayerView;
+  conn: GameConnection;
+  challenge: GameChallenge;
+  onBack: () => void;
+  onQuit: () => void;
+}) {
   const line = lineOf(view, conn, view.me, 'solo', challenge);
   if (!line) return null;
-  if (challenge.friend) return <FriendCompare c={challenge.friend} mine={line} />;
-  return challenge.daily ? <DailyResult challenge={challenge.daily} result={line} /> : null;
+  if (challenge.friend) return <FriendResultScreen c={challenge.friend} mine={line} onBack={onBack} onQuit={onQuit} />;
+  return challenge.daily ? (
+    <DailyResultScreen challenge={challenge.daily} result={line} onBack={onBack} onQuit={onQuit} />
+  ) : null;
 }
 
 /** «Défier un ami» at the end of a solo game: the same deal, with my result, to a friend. */
