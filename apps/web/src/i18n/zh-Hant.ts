@@ -1076,6 +1076,8 @@ export const zhHant: Messages = {
   pathChapterKicker: '第{n}章 · {name}',
   pathBots_easy_one: '{names}，簡單機器人',
   pathBots_easy_other: '{names}，簡單機器人',
+  pathBots_novice_one: '{names}，學徒機器人',
+  pathBots_novice_other: '{names}，學徒機器人',
   pathBots_medium_one: '{names}，中等機器人',
   pathBots_medium_other: '{names}，中等機器人',
   pathBots_hard_one: '{names}，困難機器人',

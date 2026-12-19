@@ -180,6 +180,14 @@ describe('the solo path on screen', () => {
 });
 
 describe('the path’s words', () => {
+  it('names each bot’s level when a step mixes them (step P3)', () => {
+    const two = STEPS.find((s) => s.id === 'cafeTwo');
+    const first = STEPS.find((s) => s.id === 'cafe');
+    if (!two || !first) throw new Error('no café step');
+    expect(botsLine(two)).toBe('Basile, bot apprenti et Cosette, bot moyen');
+    expect(botsLine(first)).toBe('Basile, bot apprenti');
+  });
+
   it.each(READY_LANGS)('fill every step’s sentence and achievement in %s', async (lang) => {
     await setLang(lang, false);
     for (const s of STEPS) {

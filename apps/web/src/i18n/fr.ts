@@ -1116,6 +1116,8 @@ export const fr = {
   pathChapterKicker: 'Chapitre {n} · {name}',
   pathBots_easy_one: '{names}, bot facile',
   pathBots_easy_other: '{names}, bots faciles',
+  pathBots_novice_one: '{names}, bot apprenti',
+  pathBots_novice_other: '{names}, bots apprentis',
   pathBots_medium_one: '{names}, bot moyen',
   pathBots_medium_other: '{names}, bots moyens',
   pathBots_hard_one: '{names}, bot difficile',

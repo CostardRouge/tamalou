@@ -34,13 +34,20 @@ export function goalText(g: Goal, s: Step): string {
   return t(GOAL_KEY[g.kind]);
 }
 
-/** «Basile et Cosette, bots moyens», with the language's own bot names. */
+/**
+ * «Basile et Cosette, bots moyens», with the language's own bot names; bots of different levels each say theirs
+ * («Basile, bot apprenti et Cosette, bot moyen»: the café's fourth step, since P3).
+ */
 export function botsLine(s: Step): string {
   const names = t('botNames').split(',');
-  const who = s.bots.map((b) => names[b.name] ?? t('botName', { n: b.name + 1 }));
-  const list = new Intl.ListFormat(currentLocale(), { type: 'conjunction' }).format(who);
+  const nameOf = (b: Step['bots'][number]) => names[b.name] ?? t('botName', { n: b.name + 1 });
+  const list = (items: string[]) => new Intl.ListFormat(currentLocale(), { type: 'conjunction' }).format(items);
+  const levels = new Set(s.bots.map((b) => b.level));
+  if (levels.size > 1) {
+    return list(s.bots.map((b) => plural(`pathBots_${b.level}` as 'pathBots_easy', 1, { names: nameOf(b) })));
+  }
   const level = s.bots[0]?.level ?? 'medium';
-  return plural(`pathBots_${level}` as 'pathBots_easy', s.bots.length, { names: list });
+  return plural(`pathBots_${level}` as 'pathBots_easy', s.bots.length, { names: list(s.bots.map(nameOf)) });
 }
 
 /** The step's rules in a few pills: the preset, the bots, the rounds, what the diff adds, the time it takes. */

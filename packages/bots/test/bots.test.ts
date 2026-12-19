@@ -142,6 +142,23 @@ describe('bots', () => {
     expect(duel('hard', 'medium')).toBeGreaterThan(0.55);
   }, 60_000);
 
+  it('puts the path’s novice bot between easy and medium, over one round as the path plays it (step P3)', () => {
+    const oneRound = parseRules({ gameEnd: { mode: 'rounds', rounds: 1 } });
+    const wins = (a: 'medium' | 'novice', b: 'novice' | 'easy') => {
+      let won = 0;
+      for (let g = 0; g < 120; g++) {
+        if (playMatch({ seed: 500 + g * 13, rules: oneRound, levels: [a, b] }).winners.includes('s0')) won++;
+      }
+      return won / 120;
+    };
+    // A medium player beats a medium bot about half the time; the novice gives way more often, the easy bot nearly always.
+    const novice = wins('medium', 'novice');
+    expect(novice).toBeGreaterThan(0.6);
+    expect(novice).toBeLessThan(0.9);
+    expect(wins('novice', 'easy')).toBeGreaterThan(0.85);
+    expect(BOT_LEVELS).not.toContain('novice');
+  }, 60_000);
+
   it('let an easy bot call only from its fourth turn of a round (the owner, 2026-11-27)', () => {
     let calls = 0;
     for (let seed = 1; seed <= 30; seed++) {

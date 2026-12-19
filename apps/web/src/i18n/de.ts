@@ -1118,6 +1118,8 @@ export const de: Messages = {
   pathChapterKicker: 'Kapitel {n} · {name}',
   pathBots_easy_one: '{names}, leichter Bot',
   pathBots_easy_other: '{names}, leichte Bots',
+  pathBots_novice_one: '{names}, Lehrlings-Bot',
+  pathBots_novice_other: '{names}, Lehrlings-Bots',
   pathBots_medium_one: '{names}, mittlerer Bot',
   pathBots_medium_other: '{names}, mittlere Bots',
   pathBots_hard_one: '{names}, schwerer Bot',

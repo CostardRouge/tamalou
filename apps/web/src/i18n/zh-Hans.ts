@@ -1080,6 +1080,8 @@ export const zhHans: Messages = {
   pathChapterKicker: '第{n}章 · {name}',
   pathBots_easy_one: '{names}，简单机器人',
   pathBots_easy_other: '{names}，简单机器人',
+  pathBots_novice_one: '{names}，学徒机器人',
+  pathBots_novice_other: '{names}，学徒机器人',
   pathBots_medium_one: '{names}，中等机器人',
   pathBots_medium_other: '{names}，中等机器人',
   pathBots_hard_one: '{names}，困难机器人',

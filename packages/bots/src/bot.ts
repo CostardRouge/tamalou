@@ -9,8 +9,19 @@ import { BotMemory, type MemoryProfile } from './memory.ts';
 export const BOT_LEVELS = ['easy', 'medium', 'hard'] as const;
 export type BotLevel = (typeof BOT_LEVELS)[number];
 
+/**
+ * Every tuning a bot plays at: the three levels anyone picks (`BOT_LEVELS`: setups, rooms, the ranked ladder's anchors,
+ * the protocol), and «novice», seated by the solo path only (ADR-0032, step P3): it thinks, unlike the easy bot, which
+ * plays at random, but is a medium bot that remembers less (60 % of what it sees, forgetting 15 % a turn) and claims
+ * a quick discard more slowly — a step between chapter 1's easy bot and chapter 2's medium ones (a medium player beats
+ * it 74 % of the time in one round, against 49 % for a medium bot). It never travels in a room, so the protocol keeps
+ * three levels.
+ */
+export const BOT_TUNINGS = ['easy', 'novice', 'medium', 'hard'] as const;
+export type BotTuning = (typeof BOT_TUNINGS)[number];
+
 export interface BotProfile {
-  level: BotLevel;
+  level: BotTuning;
   /** easy plays at random among legal moves; the others think. */
   smart: boolean;
   memory: MemoryProfile;
@@ -36,7 +47,7 @@ export interface BotProfile {
   delays: { turn: [number, number]; quickDiscard: [number, number] };
 }
 
-export const PROFILES: Record<BotLevel, BotProfile> = {
+export const PROFILES: Record<BotTuning, BotProfile> = {
   easy: {
     level: 'easy',
     smart: false,
@@ -50,6 +61,20 @@ export const PROFILES: Record<BotLevel, BotProfile> = {
     quickDiscard: false,
     tactics: false,
     delays: { turn: [700, 1400], quickDiscard: [1500, 3000] },
+  },
+  novice: {
+    level: 'novice',
+    smart: true,
+    memory: { retain: 0.6, forget: 0.15 },
+    swapMargin: 2,
+    callAt: 6,
+    callLead: 0,
+    unknownRisk: 3,
+    callFrom: 0,
+    callChance: 0,
+    quickDiscard: true,
+    tactics: false,
+    delays: { turn: [700, 1400], quickDiscard: [1300, 2400] },
   },
   medium: {
     level: 'medium',
@@ -92,7 +117,7 @@ export class Bot {
   private readonly rngHolder: { rng: number };
   private lastTick = '';
 
-  constructor(me: PlayerId, level: BotLevel, rules: RuleSet, seed: number) {
+  constructor(me: PlayerId, level: BotTuning, rules: RuleSet, seed: number) {
     this.me = me;
     this.profile = PROFILES[level];
     this.rules = rules;
