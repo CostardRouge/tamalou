@@ -1,4 +1,4 @@
-import { Bot, type BotLevel, PROFILES } from '@tamalou/bots';
+import { Bot, type BotLevel, type BotTuning, PROFILES } from '@tamalou/bots';
 import { apply, createGame, type GameState, hostAction, legalActions, nextRandom, viewFor } from '@tamalou/engine';
 import {
   type Action,
@@ -37,7 +37,8 @@ export interface SeatSpec {
   name: string;
   kind: 'human' | 'bot';
   /** For a bot. */
-  level?: BotLevel;
+  /** A bot's tuning: one of the three levels, or the solo path's «novice». */
+  level?: BotTuning;
 }
 
 export interface TableOptions {

@@ -1,3 +1,4 @@
+import type { BotTuning } from '@tamalou/bots';
 import type { BOT_LEVEL_NAMES, RulesChoice } from '@tamalou/shared';
 
 // The solo path (docs/IDEAS.md §2, ADR-0032): fifteen steps in three chapters, each a short game against bots that grow
@@ -31,7 +32,8 @@ export type Goal =
 export type Reward = 'iris' | 'holo';
 
 export interface PathBot {
-  level: BotLevelName;
+  /** A level, or «novice», the bot between easy and medium only the path seats (step P3). */
+  level: BotTuning;
   /** Which of the language's bot names it takes (`botNames`), so a chapter keeps its characters in every language. */
   name: number;
 }
@@ -121,7 +123,7 @@ export const STEPS: readonly Step[] = [
     id: 'cafe',
     chapter: 2,
     rules: { preset: 'classic', overrides: rounds(1) },
-    bots: [{ level: 'medium', name: 1 }],
+    bots: [{ level: 'novice', name: 1 }],
     goals: [WIN, CALL, under(5)],
     lessons: [],
     minutes: 4,
@@ -130,7 +132,7 @@ export const STEPS: readonly Step[] = [
     id: 'cafeJokers',
     chapter: 2,
     rules: { preset: 'classic', overrides: { ...rounds(2), deck: { jokers: true } } },
-    bots: [{ level: 'medium', name: 2 }],
+    bots: [{ level: 'novice', name: 2 }],
     goals: [WIN, CALL, under(1)],
     lessons: [],
     minutes: 7,
@@ -149,7 +151,7 @@ export const STEPS: readonly Step[] = [
     chapter: 2,
     rules: { preset: 'classic', overrides: rounds(1) },
     bots: [
-      { level: 'medium', name: 1 },
+      { level: 'novice', name: 1 },
       { level: 'medium', name: 2 },
     ],
     goals: [WIN, CALL, under(5)],

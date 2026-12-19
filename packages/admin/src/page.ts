@@ -17,6 +17,7 @@ const NAMES: Record<string, string> = {
   humans: 'Entre humains',
   mixed: 'Humains et bots',
   easy: 'Facile',
+  novice: 'Apprenti (parcours)',
   medium: 'Moyen',
   hard: 'Fort',
   qr: 'QR code',

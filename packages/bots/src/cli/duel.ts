@@ -7,7 +7,7 @@
 
 import { parseArgs } from 'node:util';
 import { rulesFromPreset } from '@tamalou/shared';
-import { BOT_LEVELS, type BotLevel } from '../bot.ts';
+import { BOT_TUNINGS, type BotTuning } from '../bot.ts';
 import { tournament } from '../match.ts';
 
 const { values } = parseArgs({
@@ -19,13 +19,13 @@ const { values } = parseArgs({
   },
 });
 
-const parseLevels = (text: string): BotLevel[] =>
+const parseLevels = (text: string): BotTuning[] =>
   text.split(',').map((l) => {
-    if (!(BOT_LEVELS as readonly string[]).includes(l)) throw new Error(`unknown level ${l}`);
-    return l as BotLevel;
+    if (!(BOT_TUNINGS as readonly string[]).includes(l)) throw new Error(`unknown level ${l}`);
+    return l as BotTuning;
   });
 
-const tables: BotLevel[][] = values.levels
+const tables: BotTuning[][] = values.levels
   ? [parseLevels(values.levels)]
   : [
       ['hard', 'easy'],

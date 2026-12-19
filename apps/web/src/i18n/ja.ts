@@ -1106,6 +1106,8 @@ export const ja: Messages = {
   pathChapterKicker: '第{n}章 · {name}',
   pathBots_easy_one: '{names}（強さ：かんたん）',
   pathBots_easy_other: '{names}（強さ：かんたん）',
+  pathBots_novice_one: '{names}（強さ：見習い）',
+  pathBots_novice_other: '{names}（強さ：見習い）',
   pathBots_medium_one: '{names}（強さ：ふつう）',
   pathBots_medium_other: '{names}（強さ：ふつう）',
   pathBots_hard_one: '{names}（強さ：むずかしい）',

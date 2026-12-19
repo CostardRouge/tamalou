@@ -1083,6 +1083,8 @@ export const en: Messages = {
   pathChapterKicker: 'Chapter {n} · {name}',
   pathBots_easy_one: '{names}, easy bot',
   pathBots_easy_other: '{names}, easy bots',
+  pathBots_novice_one: '{names}, apprentice bot',
+  pathBots_novice_other: '{names}, apprentice bots',
   pathBots_medium_one: '{names}, medium bot',
   pathBots_medium_other: '{names}, medium bots',
   pathBots_hard_one: '{names}, hard bot',

@@ -57,7 +57,8 @@ export const UsageEventSchema = z.discriminatedUnion('kind', [
     players: count,
     humans: count,
     bots: count,
-    level: z.enum(['easy', 'medium', 'hard']).nullable(),
+    /** The bots' level; «novice» is the solo path's bot between easy and medium (ADR-0032, P3). */
+    level: z.enum(['easy', 'novice', 'medium', 'hard']).nullable(),
     preset: word,
     rulesChanged: z.boolean(),
     /** The day's challenge, or a friend's from a link (ADR-0031); absent for any other game. */

@@ -1,4 +1,4 @@
-import type { BotLevel } from '@tamalou/bots';
+import type { BotTuning } from '@tamalou/bots';
 import { Handoff, type Scheduler, systemClock, Table } from '@tamalou/room';
 import { type Action, type Avatar, avatarsFor, type PlayerId, type RuleSet } from '@tamalou/shared';
 import type { GameConnection, SendResult } from './types.ts';
@@ -11,7 +11,7 @@ export interface LocalSetup {
   humans: string[];
   /** The avatars the humans chose, by place in `humans` (this device's profile); the others are given one. */
   avatars?: (Avatar | null)[];
-  bots: { name: string; level: BotLevel }[];
+  bots: { name: string; level: BotTuning }[];
   rules: RuleSet;
   seed?: number;
   /** The bots' pace from the first move (Table.setBotPace). */

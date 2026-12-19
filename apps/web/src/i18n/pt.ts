@@ -1112,6 +1112,8 @@ export const pt: Messages = {
   pathChapterKicker: 'Capítulo {n} · {name}',
   pathBots_easy_one: '{names}, bot fácil',
   pathBots_easy_other: '{names}, bots fáceis',
+  pathBots_novice_one: '{names}, bot aprendiz',
+  pathBots_novice_other: '{names}, bots aprendizes',
   pathBots_medium_one: '{names}, bot médio',
   pathBots_medium_other: '{names}, bots médios',
   pathBots_hard_one: '{names}, bot difícil',

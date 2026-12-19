@@ -1,6 +1,6 @@
 import { apply, createGame, type GameState, hostAction, nextRandom, viewFor } from '@tamalou/engine';
 import { type Action, type GameEvent, isVisibleTo, type PlayerId, type RuleSet } from '@tamalou/shared';
-import { Bot, type BotLevel } from './bot.ts';
+import { Bot, type BotTuning } from './bot.ts';
 
 // Bot against bot, with no clock: a stand-in for the host. After each accepted action every bot is handed the events
 // its player receives; then any bot that wants to claim a quick discard gets to (in a random order: the first claim
@@ -10,7 +10,7 @@ export interface MatchOptions {
   seed: number;
   rules: RuleSet;
   /** One level per seat, in seat order. */
-  levels: BotLevel[];
+  levels: BotTuning[];
   maxActions?: number;
 }
 
@@ -73,7 +73,7 @@ export function playMatch({ seed, rules, levels, maxActions = 20_000 }: MatchOpt
 }
 
 export interface LevelStats {
-  level: BotLevel;
+  level: BotTuning;
   seats: number;
   /** Wins, a shared win counting 1/k. */
   wins: number;
@@ -82,8 +82,8 @@ export interface LevelStats {
 }
 
 /** Plays `games` matches, rotating seats so no level keeps the first move, and sums up by level. */
-export function tournament(opts: { games: number; rules: RuleSet; levels: BotLevel[]; seed?: number }) {
-  const stats = new Map<BotLevel, { seats: number; wins: number; total: number }>();
+export function tournament(opts: { games: number; rules: RuleSet; levels: BotTuning[]; seed?: number }) {
+  const stats = new Map<BotTuning, { seats: number; wins: number; total: number }>();
   const problems: string[] = [];
   for (let g = 0; g < opts.games; g++) {
     const shift = g % opts.levels.length;

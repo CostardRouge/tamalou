@@ -65,9 +65,13 @@ describe('the steps', () => {
     }
   });
 
-  it('grow stronger: easy bots, then medium, then hard', () => {
+  it('grow stronger: easy bots, then novice and medium ones, then hard', () => {
     const levels = CHAPTERS.map((c) => new Set(stepsOf(c.id).flatMap((s) => s.bots.map((b) => b.level))));
-    expect(levels.map((l) => [...l])).toEqual([['easy'], ['medium'], ['hard']]);
+    expect(levels.map((l) => [...l].sort())).toEqual([['easy'], ['medium', 'novice'], ['hard']]);
+    // Step P3: the café opens on the novice bot, which no other chapter seats, and ends on medium bots only.
+    const cafe = stepsOf(2);
+    expect(cafe[0]?.bots.map((b) => b.level)).toEqual(['novice']);
+    expect(cafe.at(-1)?.bots.map((b) => b.level)).toEqual(['medium', 'medium']);
   });
 
   it('give Irisé at the end of chapter 2 and Holo at the end of the path', () => {

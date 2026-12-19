@@ -8,6 +8,13 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+### Changed
+
+- The solo path climbs more gently into chapter 2: its first steps now seat an apprentice bot, between the easy bot
+  of chapter 1 (which plays at random) and the medium ones — it thinks, but remembers less and claims a quick
+  discard more slowly. The café's fourth step pairs an apprentice with a medium bot, and the chapter still ends on
+  two medium bots. The step's sheet names each bot's level.
+
 ## [0.18.0] - 2026-12-18 — Rami
 
 ### Added
