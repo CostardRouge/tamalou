@@ -70,7 +70,7 @@ const pt: RulebookText = {
   quick1:
     'Assim que uma carta cai virada para cima no descarte, qualquer jogador, mesmo fora da sua vez, pode descartar ali uma carta sua <b>igual a ela</b>: o mesmo número ou a mesma figura, de qualquer naipe. Fica com uma carta a menos, e portanto com menos pontos. Quem fizer isso primeiro leva; os outros ficam com a carta, sem penalidade.',
   quick2:
-    'Se a carta descartada não for igual, ela volta para o lugar e o jogador leva uma carta de penalidade, virada para baixo, sem olhar.',
+    'Se a carta descartada não for igual, ela volta para o lugar e o jogador leva uma carta de penalidade, virada para baixo, sem olhar. Ele não pode tentar de novo até outra carta chegar ao descarte.',
   quick3:
     'Também dá para descartar a carta de um adversário quando você sabe que ela é igual. Aí você dá a ele uma das suas próprias cartas, a que quiser.',
   quick4:

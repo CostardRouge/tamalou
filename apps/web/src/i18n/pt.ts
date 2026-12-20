@@ -361,6 +361,9 @@ export const pt: Messages = {
   rule_opponentCards: 'Cartas adversárias',
   rule_opponentCards_help:
     'Descartar a carta de um adversário se ela bater e depois dar a ele uma das suas cartas, escolhida depois de acertar a jogada.',
+  rule_oneMiss: 'Um só erro por carta',
+  rule_oneMiss_help:
+    'Quem erra não pode tentar de novo até outra carta chegar ao descarte. Desativado, dá para errar sem limite, até esvaziar o monte.',
   rule_minWindow: 'Duração mínima',
   rule_minWindow_help: 'O tempo que todos têm para reagir antes da próxima compra.',
   rule_dealtCard: 'Na carta da distribuição',
@@ -487,6 +490,8 @@ export const pt: Messages = {
   sum_quickOwn: 'Só as próprias cartas.',
   sum_quickOpponents: 'Também as cartas adversárias: se acertar, você dá a ele uma das suas cartas.',
   sum_quickWindow: 'Pelo menos {s} s para reagir.',
+  sum_quickOneMiss: 'Um só erro por jogador em cada carta.',
+  sum_quickMissFree: 'Quantos erros quiser em cada carta.',
   sum_quickDealt: 'Também na carta virada na distribuição.',
   sum_quickNotDealt: 'Não na carta virada na distribuição: espera-se a primeira jogada.',
   sum_quickOff: 'Sem descarte rápido.',

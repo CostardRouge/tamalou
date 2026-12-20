@@ -1,4 +1,4 @@
-import type { Card, CardId, Phase, PlayerId, Power, RoundResult, SlotRef, Step } from '@tamalou/shared';
+import type { Card, CardId, Phase, PlayerId, Power, RoundResult, RuleSet, SlotRef, Step } from '@tamalou/shared';
 
 // The full game state. It is the authority's alone: nothing outside the engine reads it except through viewFor().
 // Plain JSON (no Map, no Set, no class) so a Durable Object can store it and a test can deep-compare it.
@@ -36,6 +36,11 @@ export interface GameState {
   window: boolean;
   /** After a matching claim on an opponent's card: who owes a card, and the slot it goes into. Blocks every move. */
   owedGive: { player: PlayerId; to: SlotRef } | null;
+  /**
+   * Who missed a claim on the discard's current top (quickDiscard.oneMissPerCard). Optional: a state saved before it
+   * existed reads as nobody.
+   */
+  missed?: { top: CardId; players: PlayerId[] } | null;
   caller: PlayerId | null;
   lastTurns: PlayerId[];
   /** Own turns completed this round, by player. */
@@ -69,6 +74,7 @@ export type EngineError =
   | 'windowClosed'
   | 'staleTop'
   | 'opponentCardsDisabled'
+  | 'alreadyMissed'
   | 'badGive'
   | 'giveOwed'
   | 'noGiveOwed'
@@ -85,6 +91,14 @@ export const cardOf = (s: GameState, id: CardId): Card => {
 };
 
 export const topOfDiscard = (s: GameState): CardId | null => s.discard[s.discard.length - 1] ?? null;
+
+/** Whether `player` missed a claim on the discard's current top and may not try again (quickDiscard.oneMissPerCard). */
+export const missedTop = (s: GameState, rules: RuleSet, player: PlayerId): boolean => {
+  const top = topOfDiscard(s);
+  return (
+    rules.quickDiscard.oneMissPerCard && top !== null && s.missed?.top === top && s.missed.players.includes(player)
+  );
+};
 
 export const slotCard = (s: GameState, ref: SlotRef): CardId | null => s.hands[ref.player]?.[ref.slot] ?? null;
 

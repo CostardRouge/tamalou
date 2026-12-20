@@ -360,6 +360,9 @@ export const fr = {
   rule_opponentCards: 'Cartes adverses',
   rule_opponentCards_help:
     'Défausser la carte d’un adversaire si elle correspond, puis lui donner une de ses cartes, choisie une fois le coup réussi.',
+  rule_oneMiss: 'Une seule erreur par carte',
+  rule_oneMiss_help:
+    'Qui se trompe ne peut plus retenter sa chance avant qu’une autre carte arrive sur la défausse. Désactivé, on peut se tromper sans limite, jusqu’à vider la pioche.',
   rule_minWindow: 'Durée minimale',
   rule_minWindow_help: 'Le temps laissé à tous pour réagir avant la pioche suivante.',
   rule_dealtCard: 'Sur la carte de la donne',
@@ -487,6 +490,8 @@ export const fr = {
   sum_quickOwn: 'Seulement ses propres cartes.',
   sum_quickOpponents: 'Aussi les cartes adverses : réussi, on lui donne une de ses cartes.',
   sum_quickWindow: 'Au moins {s} s pour réagir.',
+  sum_quickOneMiss: 'Une seule erreur par joueur sur chaque carte.',
+  sum_quickMissFree: 'Autant d’erreurs qu’on veut sur chaque carte.',
   sum_quickDealt: 'Aussi sur la carte retournée à la donne.',
   sum_quickNotDealt: 'Pas sur la carte retournée à la donne : on attend le premier coup.',
   sum_quickOff: 'Pas de défausse rapide.',

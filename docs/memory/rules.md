@@ -14,6 +14,7 @@ Each is a `RuleSet` field; the value below is the default (ADR-0006). The owner 
 - **Game-end ties**: tied players share the win (no tie-break round).
 - **`minTurnsBeforeCall` = 0**: the brief asks for the parameter without a value.
 - **Penalty cards the pile cannot give are skipped** (`penaltySkipped` event), after the discard has been reshuffled in. Provisional: unasked edge case, to confirm with the owner.
+- **One missed quick discard per card** (`quickDiscard.oneMissPerCard`, ADR-0034, 2026-12-20): on by default after the owner's table emptied the pile with repeated wrong claims. `s.missed` is optional on `GameState` (states kept before it read as nobody); it is keyed by the top card's id, so a successful claim (new top) frees the missed player without an explicit reset, and the draw clears it.
 - **A drawn card goes into a filled slot only**: a slot emptied by a quick discard cannot take a swap, and taking the discard is refused (`mustSwap`) to a player with no card left.
 
 ## Quick discard window (2026-10-16)

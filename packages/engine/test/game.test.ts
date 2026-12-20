@@ -1,6 +1,6 @@
 import { parseRules } from '@tamalou/shared';
 import { describe, expect, it } from 'vitest';
-import { apply, createGame, legalActions, tableFits, viewFor } from '../src/index.ts';
+import { apply, createGame, type GameState, legalActions, tableFits, viewFor } from '../src/index.ts';
 import { act, handOf, label, newGame, play, refuse, rig, rules, top } from './helpers.ts';
 
 const base = rules();
@@ -253,6 +253,26 @@ describe('powers', () => {
   });
 });
 
+describe('nothing to draw', () => {
+  it('passes the turn of a player who can neither draw nor take the discard', () => {
+    // b has no card left, the pile is empty and the discard holds one card: b's turn passes to c.
+    // An empty hand calls nothing here (it would call Tamalou by default, which ends the turn flow another way).
+    const r = rules({ round: { emptyHand: 'nothing' } });
+    const s = structuredClone(newGame(r, 3).state);
+    const all = [...s.deck, ...s.discard.slice(0, -1), ...(s.hands.b ?? []).filter((c) => c !== null)];
+    s.deck = [];
+    s.discard = s.discard.slice(-1);
+    s.hands.b = [null, null, null, null];
+    s.hands.c = [...(s.hands.c ?? []), ...all];
+    const drew = act(s, { type: 'draw', by: 'a', from: 'discard' }, r).state;
+    const { state, events } = act(drew, { type: 'swap', by: 'a', slot: 0 }, r);
+    // The discard now holds one card again (a's), the pile is still empty: b cannot draw.
+    expect(events.map((e) => e.type)).toEqual(['swapped', 'turnStarted', 'turnPassed', 'turnStarted']);
+    expect(state.current).toBe('c');
+    expect(legalActions(viewFor(state, 'c', r), r).some((a) => a.type === 'draw')).toBe(true);
+  });
+});
+
 describe('quick discard', () => {
   const open = (r = base) =>
     rig(newGame(r, 3).state, {
@@ -306,6 +326,29 @@ describe('quick discard', () => {
       harsh,
     );
     expect(two.state.hands.c).toHaveLength(6);
+  });
+
+  it('allows one miss per card on the discard, then waits for another card (oneMissPerCard)', () => {
+    const s = open();
+    const miss = (st: GameState, slot: number) =>
+      ({ type: 'quickDiscard', by: 'c', target: { player: 'c', slot }, expectTop: top(st) }) as const;
+    const missed = act(s, miss(s, 0), base).state;
+    expect(viewFor(missed, 'c', base).quickDiscardMissed).toBe(true);
+    expect(viewFor(missed, 'b', base).quickDiscardMissed).toBe(false);
+    expect(refuse(missed, miss(missed, 1), base)).toBe('alreadyMissed');
+    expect(legalActions(viewFor(missed, 'c', base), base).some((a) => a.type === 'quickDiscard')).toBe(false);
+    // Someone else may still claim; a card that lands lets the missed player try again.
+    const b = act(
+      missed,
+      { type: 'quickDiscard', by: 'b', target: { player: 'b', slot: 0 }, expectTop: top(missed) },
+      base,
+    );
+    expect(viewFor(b.state, 'c', base).quickDiscardMissed).toBe(false);
+    expect(apply(b.state, miss(b.state, 1), base).ok).toBe(true);
+    // Unlimited when the game master turns it off.
+    const free = rules({ quickDiscard: { oneMissPerCard: false } });
+    const once = act(open(free), miss(s, 0), free).state;
+    expect(apply(once, miss(once, 1), free).ok).toBe(true);
   });
 
   it('cancels, without penalty, a claim aimed at a top card that has changed', () => {

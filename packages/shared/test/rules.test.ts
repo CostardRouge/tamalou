@@ -35,6 +35,7 @@ describe('RuleSet defaults', () => {
       allowOpponentCards: true,
       minWindowMs: 3000,
       onDealtCard: false,
+      oneMissPerCard: true,
     });
     expect(r.tamalou).toEqual({
       timing: 'startOfTurn',

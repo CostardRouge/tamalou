@@ -360,6 +360,9 @@ export const ja: Messages = {
   rule_opponentCards: '相手のカード',
   rule_opponentCards_help:
     '相手のカードが合っていれば捨てられます。そのあと、成功してから選んだ自分のカードを1枚、その相手に渡します。',
+  rule_oneMiss: '1枚につきミスは1回',
+  rule_oneMiss_help:
+    'ミスしたプレイヤーは、別のカードが捨て札に置かれるまで、もう一度挑戦できません。オフにすると、山札がなくなるまで何度でもミスできます。',
   rule_minWindow: '最短時間',
   rule_minWindow_help: '次に山札から引くまでに、全員が反応できる時間。',
   rule_dealtCard: '配ったときのカード',
@@ -485,6 +488,8 @@ export const ja: Messages = {
   sum_quickOwn: '自分のカードのみ。',
   sum_quickOpponents: '相手のカードも可：成功したら、自分のカードを1枚その相手に渡します。',
   sum_quickWindow: '反応時間は最低{s}秒。',
+  sum_quickOneMiss: '各カードでミスできるのは1人1回まで。',
+  sum_quickMissFree: '各カードで何度でもミスできます。',
   sum_quickDealt: '配ったときに表にしたカードにも可。',
   sum_quickNotDealt: '配ったときに表にしたカードには不可：最初の手を待ちます。',
   sum_quickOff: '早捨てなし。',

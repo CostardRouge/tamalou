@@ -71,7 +71,7 @@ const en: RulebookText = {
   quick1:
     'As soon as a card lands face up on the discard, any player, even out of turn, may throw one of their cards of the <b>same rank</b> onto it. They have one card fewer, so fewer points. The first one to do it wins; the others keep their card, with no penalty.',
   quick2:
-    'If the card thrown is not of the same rank, it goes back to its place and the player takes a penalty card, face down, without looking at it.',
+    'If the card thrown is not of the same rank, it goes back to its place and the player takes a penalty card, face down, without looking at it. They cannot try again until another card lands on the discard.',
   quick3:
     'You may also throw an opponent’s card when you know it matches. You then give them one of your own cards, of your choice.',
   quick4:

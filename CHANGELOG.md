@@ -8,6 +8,12 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+### Fixed
+
+- A quick discard can no longer be tried again and again on the same card: a player who gets it wrong waits for
+  another card to land on the discard before trying again, so nobody can empty the draw pile with penalty cards. The
+  game master can lift the limit in the rules («Une seule erreur par carte»).
+
 ### Changed
 
 - The solo path climbs more gently into chapter 2: its first steps now seat an apprentice bot, between the easy bot

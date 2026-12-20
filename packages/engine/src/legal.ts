@@ -45,7 +45,12 @@ export function legalActions(view: PlayerView, rules: RuleSet): Action[] {
     return myFilled.map((slot) => ({ type: 'giveCard', by: me, slot }));
   }
 
-  if ((view.phase === 'play' || view.phase === 'roundEnding') && view.quickDiscardOpen && view.discardTop) {
+  if (
+    (view.phase === 'play' || view.phase === 'roundEnding') &&
+    view.quickDiscardOpen &&
+    view.discardTop &&
+    !view.quickDiscardMissed
+  ) {
     const expectTop = view.discardTop.id;
     for (const target of ownSlots) out.push({ type: 'quickDiscard', by: me, target, expectTop });
     if (rules.quickDiscard.allowOpponentCards) {

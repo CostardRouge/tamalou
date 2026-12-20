@@ -362,6 +362,9 @@ export const de: Messages = {
   rule_opponentCards: 'Gegnerische Karten',
   rule_opponentCards_help:
     'Die Karte eines Gegners ablegen, wenn sie passt, und ihm dann eine eigene Karte geben, ausgewählt nach dem gelungenen Zug.',
+  rule_oneMiss: 'Nur ein Fehler pro Karte',
+  rule_oneMiss_help:
+    'Wer sich irrt, darf es erst wieder versuchen, wenn eine andere Karte auf dem Ablagestapel landet. Aus: beliebig viele Fehler, bis der Stapel leer ist.',
   rule_minWindow: 'Mindestdauer',
   rule_minWindow_help: 'Die Zeit, die alle zum Reagieren haben, bevor als Nächstes gezogen wird.',
   rule_dealtCard: 'Auf die erste Ablagekarte',
@@ -489,6 +492,8 @@ export const de: Messages = {
   sum_quickOwn: 'Nur die eigenen Karten.',
   sum_quickOpponents: 'Auch gegnerische Karten: Klappt es, gibt man dem Gegner eine eigene Karte.',
   sum_quickWindow: 'Mindestens {s} s zum Reagieren.',
+  sum_quickOneMiss: 'Nur ein Fehler pro Spieler und Karte.',
+  sum_quickMissFree: 'Beliebig viele Fehler pro Karte.',
   sum_quickDealt: 'Auch auf die beim Austeilen aufgedeckte Karte.',
   sum_quickNotDealt: 'Nicht auf die beim Austeilen aufgedeckte Karte: Man wartet den ersten Zug ab.',
   sum_quickOff: 'Kein schnelles Ablegen.',

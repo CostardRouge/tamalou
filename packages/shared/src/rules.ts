@@ -142,6 +142,11 @@ export const RuleSetSchema = z
          * the first quick discard of a round is on a card a player has thrown, never before anyone has played.
          */
         onDealtCard: z.boolean().default(false),
+        /**
+         * A player who missed a claim may not claim again until another card lands on the discard. On by default
+         * (the owner's table, 2026-12-20: a player kept missing on purpose and drew the whole pile as penalties).
+         */
+        oneMissPerCard: z.boolean().default(true),
       })
       .prefault({}),
 

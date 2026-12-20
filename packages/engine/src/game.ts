@@ -20,6 +20,7 @@ import {
   filledSlots,
   type GameState,
   isLocked,
+  missedTop,
   seatOf,
   slotCard,
   topOfDiscard,
@@ -93,6 +94,7 @@ export function createGame({ seed, players, rules, stack }: NewGame): { state: G
     reveal: null,
     window: false,
     owedGive: null,
+    missed: null,
     caller: null,
     lastTurns: [],
     turns: {},
@@ -126,6 +128,7 @@ function dealRound(s: GameState, rules: RuleSet, events: GameEvent[], stack?: Ca
   s.pendingPower = null;
   s.reveal = null;
   s.owedGive = null;
+  s.missed = null;
   s.caller = null;
   s.lastTurns = [];
   s.window = false;
@@ -232,10 +235,10 @@ function endTurn(s: GameState, rules: RuleSet, events: GameEvent[]): void {
     s.step = 'callDecision';
     return;
   }
-  advance(s, events);
+  advance(s, rules, events);
 }
 
-function advance(s: GameState, events: GameEvent[]): void {
+function advance(s: GameState, rules: RuleSet, events: GameEvent[], passed = 0): void {
   const player = s.current as PlayerId;
   if (s.caller !== null) {
     s.lastTurns = s.lastTurns.filter((p) => p !== player);
@@ -253,9 +256,24 @@ function advance(s: GameState, events: GameEvent[]): void {
     s.current = next.id;
     s.step = 'draw';
     events.push({ type: 'turnStarted', player: next.id });
+    // Nothing to draw: the turn passes (the owner's table, 2026-12-20: a player with an empty hand, the pile empty and
+    // one card on the discard held the game for good). Cards are somewhere, so someone can take the discard; the guard
+    // ends the round should a whole lap pass.
+    if (!canDraw(s, rules, next.id)) {
+      events.push({ type: 'turnPassed', player: next.id });
+      s.turns[next.id] = (s.turns[next.id] ?? 0) + 1;
+      if (passed >= order.length) enterRoundEnding(s);
+      else advance(s, rules, events, passed + 1);
+    }
     return;
   }
   enterRoundEnding(s);
+}
+
+/** Whether `player` can draw: from the pile (reshuffling the discard if need be) or by taking the discard. */
+function canDraw(s: GameState, rules: RuleSet, player: PlayerId): boolean {
+  if (s.deck.length > 0 || s.discard.length > 1) return true;
+  return s.discard.length === 1 && (!rules.discardPickup.mustSwap || filledSlots(s, player).length > 0);
 }
 
 /** The last turn is played: only quick discards remain, until the host scores the round. */
@@ -299,7 +317,7 @@ function checkEmptyHand(s: GameState, rules: RuleSet, events: GameEvent[]): bool
   if (s.phase !== 'play' || s.caller !== null) return false;
   call(s, empty.id, events, true);
   if (s.current === empty.id && (s.step === 'draw' || s.step === 'callDecision')) {
-    advance(s, events);
+    advance(s, rules, events);
     return true;
   }
   return false;
@@ -486,6 +504,7 @@ function step(s: GameState, a: Action, rules: RuleSet, events: GameEvent[]): Eng
         events.push({ type: 'drew', player: me, from: 'discard', card: cardOf(s, top) });
       }
       s.window = false;
+      s.missed = null;
       s.step = 'place';
       return null;
     }
@@ -576,7 +595,7 @@ function step(s: GameState, a: Action, rules: RuleSet, events: GameEvent[]): Eng
       call(s, me, events);
       // The call replaces the turn's draw; the card on the discard keeps its window open.
       s.window = true;
-      advance(s, events);
+      advance(s, rules, events);
       return null;
     }
 
@@ -584,7 +603,7 @@ function step(s: GameState, a: Action, rules: RuleSet, events: GameEvent[]): Eng
       if (s.phase !== 'play' || s.current !== me) return 'notYourTurn';
       if (s.step !== 'callDecision') return 'wrongStep';
       events.push({ type: 'callPassed', player: me });
-      advance(s, events);
+      advance(s, rules, events);
       return null;
     }
 
@@ -671,6 +690,7 @@ function quickDiscard(
   if (top === null) return 'discardEmpty';
   // Someone else's claim landed first: cancelled, no penalty (docs/SPEC.md §2).
   if (top !== expectTop) return 'staleTop';
+  if (missedTop(s, rules, me)) return 'alreadyMissed';
   const own = target.player === me;
   if (!own && !rules.quickDiscard.allowOpponentCards) return 'opponentCardsDisabled';
   const err = checkTarget(s, rules, me, target, own ? 'own' : 'opponent');
@@ -708,6 +728,8 @@ function quickDiscard(
     penalty.push(myHand.length - 1);
   }
   events.push({ type: 'quickDiscardFailed', player: me, target: { ...target }, card, penalty });
+  // One miss per card on the discard (oneMissPerCard): the next try waits for another card to land.
+  s.missed = s.missed?.top === top ? { top, players: [...s.missed.players, me] } : { top, players: [me] };
   if (missing > 0) events.push({ type: 'penaltySkipped', player: me, missing });
   return null;
 }
