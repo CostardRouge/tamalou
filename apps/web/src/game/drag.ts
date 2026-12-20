@@ -74,6 +74,17 @@ export function dropsFor(source: DragSource, ui: Interaction, view: PlayerView):
       if (give && view.owedGive) {
         out.push({ place: slotPlace(view.owedGive.to), send: give, label: { key: 'dropGive', n: ref.slot + 1 } });
       }
+      // My card onto the discard at my draw: the instinctive way to take the discard in its place (the owner's table,
+      // 2026-12-20). When a quick discard is open too, the drop asks which one is meant (a wrong claim costs a card).
+      const take = ui.find('draw', (a) => a.from === 'discard');
+      if (take) {
+        out.push({
+          place: 'discard',
+          send: take,
+          followUp: { type: 'swap', by: me, slot: ref.slot },
+          label: { key: 'dropTakeSwap', n: ref.slot + 1 },
+        });
+      }
       if (quick) out.push({ place: 'discard', send: quick, label: { key: 'dropQuick', n: ref.slot + 1 } });
       else {
         // During my own power: let it go, then the quick discard.
@@ -128,7 +139,9 @@ export function resolveDrop(
   const direct = hit(0);
   if (direct.length > 0) {
     const at = (d: Drop) => distance(boxes.get(d.place) as Box, point.x, point.y);
-    return [direct.reduce((best, d) => (at(d) < at(best) ? d : best))];
+    const best = direct.reduce((b, d) => (at(d) < at(b) ? d : b));
+    // Two moves on the same card (taking the discard or a quick discard onto it): the table asks.
+    return direct.filter((d) => d.place === best.place);
   }
   const near = hit(22);
   if (near.length > 0) return near;
@@ -139,7 +152,7 @@ export function resolveDrop(
     const dx = discard.x + discard.w / 2 - point.x;
     const dy = discard.y + discard.h / 2 - point.y;
     const cos = (dx * velocity.x + dy * velocity.y) / (Math.hypot(dx, dy) * speed || 1);
-    if (cos > 0.9) return [toDiscard];
+    if (cos > 0.9) return drops.filter((d) => d.place === 'discard');
   }
   const zone = drops.find((d) => d.place === MY_ZONE);
   const zoneBox = boxes.get(MY_ZONE);

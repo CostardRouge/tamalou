@@ -927,7 +927,12 @@ export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending
         <div className="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title">
           <h2 id="ask-title">{t('dropAsk')}</h2>
           {ask.map((d) => (
-            <button key={d.place} type="button" className="btn btn-secondary" onClick={() => perform(d)}>
+            <button
+              key={`${d.place}:${d.label.key}`}
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => perform(d)}
+            >
               {t(d.label.key, { n: d.label.n ?? '', name: d.label.player ? nameOf(d.label.player) : '' })}
             </button>
           ))}

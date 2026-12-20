@@ -13,18 +13,20 @@ code, though the game speaks French first. Codenames are French card words, in a
 - A rule for the game master, off by default: «Pouvoir en défausse rapide». A Jack laid on a Jack by a quick discard
   then gives its power too: the player who laid it plays it at once, and the turn it interrupted resumes.
 
+### Changed
+
+- Dragging one of your cards onto the discard at the start of your turn now takes the discard in its place, the way
+  most players reach for it. When a quick discard is also possible, the game asks which one you mean.
+- The solo path climbs more gently into chapter 2: its first steps now seat an apprentice bot, between the easy bot
+  of chapter 1 (which plays at random) and the medium ones — it thinks, but remembers less and claims a quick
+  discard more slowly. The café's fourth step pairs an apprentice with a medium bot, and the chapter still ends on
+  two medium bots. The step's sheet names each bot's level.
+
 ### Fixed
 
 - A quick discard can no longer be tried again and again on the same card: a player who gets it wrong waits for
   another card to land on the discard before trying again, so nobody can empty the draw pile with penalty cards. The
   game master can lift the limit in the rules («Une seule erreur par carte»).
-
-### Changed
-
-- The solo path climbs more gently into chapter 2: its first steps now seat an apprentice bot, between the easy bot
-  of chapter 1 (which plays at random) and the medium ones — it thinks, but remembers less and claims a quick
-  discard more slowly. The café's fourth step pairs an apprentice with a medium bot, and the chapter still ends on
-  two medium bots. The step's sheet names each bot's level.
 
 ## [0.18.0] - 2026-12-18 — Rami
 
