@@ -1,9 +1,17 @@
 import { parseRules } from '@tamalou/shared';
 import { describe, expect, it } from 'vitest';
-import { apply, createGame, type GameState, legalActions, tableFits, viewFor } from '../src/index.ts';
+import { apply, createGame, type GameState, legalActions, playOrder, tableFits, viewFor } from '../src/index.ts';
 import { act, handOf, label, newGame, play, refuse, rig, rules, top } from './helpers.ts';
 
 const base = rules();
+
+describe('the order of play', () => {
+  it('lists who plays after a player round the table, the eliminated left out and the player last', () => {
+    const seats = ['a', 'b', 'c', 'd'].map((id) => ({ id, eliminated: id === 'b' }));
+    expect(playOrder(seats, 'c').map((p) => p.id)).toEqual(['d', 'a', 'c']);
+    expect(playOrder(seats, 'd').map((p) => p.id)).toEqual(['a', 'c', 'd']);
+  });
+});
 
 describe('setup', () => {
   it('deals four cards each, flips one, and starts with the first seat', () => {

@@ -1,4 +1,4 @@
-import { cardValue } from '@tamalou/engine';
+import { cardValue, playOrder } from '@tamalou/engine';
 import {
   type Action,
   type Avatar as AvatarValue,
@@ -272,6 +272,15 @@ export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending
   const opponents = view.players.filter((p) => p.id !== view.me);
   // Where each opponent sits round the table when the screen is wide enough to seat them (app.css, the wide table).
   const around = tableSeats(opponents.length);
+  // Each opponent's place in the turns from me (the owner's pick B on the 2026-12-20 canvas): 1 plays right after me.
+  // Only with two opponents or more, and only for a player at the table (a spectator has no «after me»).
+  const turnRank = useMemo(
+    () =>
+      me && opponents.length > 1
+        ? new Map(playOrder(view.players, view.me).map((p, i) => [p.id, i + 1]))
+        : new Map<PlayerId, number>(),
+    [me, opponents.length, view.players, view.me],
+  );
 
   /** Sends a move, or stages it behind a question when every move is confirmed. */
   const go = (action: Action, ref: SlotRef | null, after?: () => void) => {
@@ -658,6 +667,7 @@ export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending
               </div>
               <Presence state={conn.presence?.(p.id) ?? null} />
               {view.caller === p.id ? <span className="badge">{t('badgeCaller')}</span> : null}
+              <TurnRank rank={turnRank.get(p.id)} />
               {seat(p, 'sm')}
             </div>
           ))}
@@ -1000,6 +1010,18 @@ function buzz(ms: number) {
 }
 
 /** The power the card I hold gives if I throw it: said before I choose, not only once it is thrown. */
+/** An opponent's place in the turns from me, on its seat's corner; the next one in the accent. */
+function TurnRank({ rank }: { rank: number | undefined }) {
+  if (rank === undefined) return null;
+  const words = rank === 1 ? t('seatNext') : t('seatOrder', { n: rank });
+  return (
+    <span className={`seat-order${rank === 1 ? ' seat-order-next' : ''}`} title={words}>
+      <span aria-hidden="true">{rank}</span>
+      <span className="sr-only">{words}</span>
+    </span>
+  );
+}
+
 function ThrownPower({ power }: { power: Parameters<typeof PowerMark>[0]['power'] }) {
   return (
     <span className="power-chip" aria-hidden="true">

@@ -663,6 +663,8 @@ export const en: Messages = {
   factStory: 'Discard',
   factStory_on: 'laid out',
   opponents: 'Opponents',
+  seatNext: 'Plays right after you',
+  seatOrder: 'Plays {n} turns after you',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'My profile',
   profileHint: 'This is how the others see you at the table.',

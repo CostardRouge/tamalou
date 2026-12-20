@@ -1979,6 +1979,28 @@ html:has(.game) body {
   margin: 0;
 }
 
+/* Its place in the turns from me (GameScreen's TurnRank) on the seat's top left corner (the right one holds the
+   score); 1, next to play, in the accent. The band's padding leaves it room. */
+.opponents .seat-order {
+  position: absolute;
+  top: -7px;
+  left: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 0.72rem / 1 var(--f-mono);
+}
+
+.opponents .seat-order-next {
+  background: var(--a);
+  color: var(--on-accent);
+}
+
 .opponents .grid {
   grid-template-columns: repeat(var(--opp-cols, var(--cols, 2)), auto);
 }

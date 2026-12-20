@@ -675,6 +675,8 @@ export const zhHant: Messages = {
   factStory: '棄牌',
   factStory_on: '有紀錄',
   opponents: '對手',
+  seatNext: '緊接在你之後輪到',
+  seatOrder: '在你之後第{n}個輪到',
   // Profile (profile/): the name and avatar this device plays under
   profile: '個人檔案',
   profileHint: '其他人在牌桌上看到的就是這樣。',

@@ -240,6 +240,20 @@ function endTurn(s: GameState, rules: RuleSet, events: GameEvent[]): void {
   advance(s, rules, events);
 }
 
+/**
+ * Who plays after `from`, in turn: the seats in order round the table, the eliminated left out, `from` itself last (if
+ * still in). The screen numbers the seats from it (the owner's pick B, 2026-12-20), so it always matches the turns.
+ */
+export function playOrder<P extends { id: PlayerId; eliminated: boolean }>(players: readonly P[], from: PlayerId): P[] {
+  const at = players.findIndex((p) => p.id === from);
+  const out: P[] = [];
+  for (let i = 1; i <= players.length; i++) {
+    const p = players[(at + i) % players.length] as P;
+    if (!p.eliminated) out.push(p);
+  }
+  return out;
+}
+
 function advance(s: GameState, rules: RuleSet, events: GameEvent[], passed = 0): void {
   const player = s.current as PlayerId;
   if (s.caller !== null) {
@@ -250,10 +264,7 @@ function advance(s: GameState, rules: RuleSet, events: GameEvent[], passed = 0):
     }
   }
   const order = s.players;
-  const from = order.findIndex((p) => p.id === player);
-  for (let i = 1; i <= order.length; i++) {
-    const next = order[(from + i) % order.length] as (typeof order)[number];
-    if (next.eliminated) continue;
+  for (const next of playOrder(order, player)) {
     if (s.caller !== null && !s.lastTurns.includes(next.id)) continue;
     s.current = next.id;
     s.step = 'draw';

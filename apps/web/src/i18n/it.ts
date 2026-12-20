@@ -688,6 +688,8 @@ export const it: Messages = {
   factStory: 'Scarti',
   factStory_on: 'con storia',
   opponents: 'Avversari',
+  seatNext: 'Gioca subito dopo di te',
+  seatOrder: '{n}º a giocare dopo di te',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Il mio profilo',
   profileHint: 'È così che gli altri ti vedono al tavolo.',

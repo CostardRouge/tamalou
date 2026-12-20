@@ -14,6 +14,8 @@ code, though the game speaks French first. Codenames are French card words, in a
   then gives its power too: the player who laid it plays it at once, and the turn it interrupted resumes.
 - Every face-up card at the table now shows in its corner what it is worth under the game's rules, and the icon of
   its power. It can be switched off in «Affichage» («Points et pouvoirs sur les cartes»).
+- Each opponent's seat now shows a small number: where that player comes in the turns after you, 1 being the one who
+  plays right after you.
 
 ### Changed
 

@@ -8,6 +8,7 @@ export {
   MAX_PLAYERS,
   MIN_PLAYERS,
   type NewGame,
+  playOrder,
   tableFits,
 } from './game.ts';
 export { hostAction, legalActions } from './legal.ts';

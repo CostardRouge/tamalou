@@ -686,6 +686,8 @@ export const pt: Messages = {
   factStory: 'Descarte',
   factStory_on: 'com história',
   opponents: 'Adversários',
+  seatNext: 'Joga logo depois de você',
+  seatOrder: '{n}º a jogar depois de você',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Meu perfil',
   profileHint: 'É assim que os outros veem você na mesa.',

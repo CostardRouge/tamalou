@@ -686,6 +686,8 @@ export const fr = {
   factStory: 'Défausse',
   factStory_on: 'racontée',
   opponents: 'Adversaires',
+  seatNext: 'Joue juste après toi',
+  seatOrder: '{n}e à jouer après toi',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Mon profil',
   profileHint: 'C’est ainsi que les autres te voient à la table.',

@@ -684,6 +684,8 @@ export const ja: Messages = {
   factStory: '捨て札',
   factStory_on: '履歴あり',
   opponents: '対戦相手',
+  seatNext: 'あなたのすぐ次に番が来る',
+  seatOrder: 'あなたの{n}人後に番が来る',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'プロフィール',
   profileHint: 'テーブルでは、ほかの人にこう見えます。',

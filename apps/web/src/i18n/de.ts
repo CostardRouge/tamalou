@@ -689,6 +689,8 @@ export const de: Messages = {
   factStory: 'Ablage',
   factStory_on: 'mit Verlauf',
   opponents: 'Gegner',
+  seatNext: 'Ist direkt nach dir dran',
+  seatOrder: 'Ist als {n}. nach dir dran',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Mein Profil',
   profileHint: 'So sehen dich die anderen am Tisch.',
