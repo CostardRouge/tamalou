@@ -41,6 +41,11 @@ export interface GameState {
    * existed reads as nobody.
    */
   missed?: { top: CardId; players: PlayerId[] } | null;
+  /**
+   * A power given by a quick discard (powers.onQuickDiscard) has the claimer play it as `current`, step `power`; this
+   * is the turn it interrupted, resumed once the power is done. Optional: an older state reads as none.
+   */
+  interrupted?: { current: PlayerId; step: Step } | null;
   caller: PlayerId | null;
   lastTurns: PlayerId[];
   /** Own turns completed this round, by player. */

@@ -8,6 +8,11 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 ## [Unreleased]
 
+### Added
+
+- A rule for the game master, off by default: «Pouvoir en défausse rapide». A Jack laid on a Jack by a quick discard
+  then gives its power too: the player who laid it plays it at once, and the turn it interrupted resumes.
+
 ### Fixed
 
 - A quick discard can no longer be tried again and again on the same card: a player who gets it wrong waits for

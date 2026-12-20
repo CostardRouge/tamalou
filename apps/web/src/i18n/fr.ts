@@ -360,6 +360,9 @@ export const fr = {
   rule_opponentCards: 'Cartes adverses',
   rule_opponentCards_help:
     'Défausser la carte d’un adversaire si elle correspond, puis lui donner une de ses cartes, choisie une fois le coup réussi.',
+  rule_quickPower: 'Pouvoir en défausse rapide',
+  rule_quickPower_help:
+    'Une carte à pouvoir posée en défausse rapide donne son pouvoir à celui qui l’a posée, tout de suite ; puis le tour reprend.',
   rule_oneMiss: 'Une seule erreur par carte',
   rule_oneMiss_help:
     'Qui se trompe ne peut plus retenter sa chance avant qu’une autre carte arrive sur la défausse. Désactivé, on peut se tromper sans limite, jusqu’à vider la pioche.',
@@ -490,6 +493,8 @@ export const fr = {
   sum_quickOwn: 'Seulement ses propres cartes.',
   sum_quickOpponents: 'Aussi les cartes adverses : réussi, on lui donne une de ses cartes.',
   sum_quickWindow: 'Au moins {s} s pour réagir.',
+  sum_quickPower: 'Une carte posée en défausse rapide donne aussi son pouvoir.',
+  sum_quickNoPower: 'Pas de pouvoir pour une carte posée en défausse rapide.',
   sum_quickOneMiss: 'Une seule erreur par joueur sur chaque carte.',
   sum_quickMissFree: 'Autant d’erreurs qu’on veut sur chaque carte.',
   sum_quickDealt: 'Aussi sur la carte retournée à la donne.',

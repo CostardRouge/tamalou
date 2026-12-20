@@ -27,6 +27,15 @@ describe('table host', () => {
     expect(t.view('b0').winners?.length).toBeGreaterThan(0);
   });
 
+  it('plays an all-bot game to the end when a quick discard gives its card’s power', () => {
+    const { t, clock } = table(seats('hard', 'medium', 'easy', 'hard'), { powers: { onQuickDiscard: true } }, 7);
+    for (let i = 0; i < 4000 && t.view('b0').phase !== 'gameOver'; i++) clock.advance(1000);
+    expect(t.view('b0').phase).toBe('gameOver');
+    // At least one claim handed its claimer a power, which the bot played or let go.
+    const log = t.publicEvents();
+    expect(log.some((e, i) => e.type === 'quickDiscard' && log[i + 1]?.type === 'powerOffered')).toBe(true);
+  });
+
   it('waits for the human, then lets the bots move after their delay', () => {
     const { t, clock } = table(seats('human', 'medium'));
     expect(t.view('h0').phase).toBe('initialPeek');

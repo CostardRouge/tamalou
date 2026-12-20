@@ -95,6 +95,7 @@ export function createGame({ seed, players, rules, stack }: NewGame): { state: G
     window: false,
     owedGive: null,
     missed: null,
+    interrupted: null,
     caller: null,
     lastTurns: [],
     turns: {},
@@ -126,6 +127,7 @@ function dealRound(s: GameState, rules: RuleSet, events: GameEvent[], stack?: Ca
   s.knows = {};
   s.drawn = null;
   s.pendingPower = null;
+  s.interrupted = null;
   s.reveal = null;
   s.owedGive = null;
   s.missed = null;
@@ -283,6 +285,7 @@ function enterRoundEnding(s: GameState): void {
   s.current = null;
   s.drawn = null;
   s.pendingPower = null;
+  s.interrupted = null;
   s.reveal = null;
   s.window = true;
 }
@@ -326,6 +329,15 @@ function checkEmptyHand(s: GameState, rules: RuleSet, events: GameEvent[]): bool
 function finishPower(s: GameState, rules: RuleSet, events: GameEvent[]): void {
   s.pendingPower = null;
   s.reveal = null;
+  // A power a quick discard gave: the turn it interrupted resumes, and the window opens on the claimed card.
+  const back = s.interrupted;
+  if (back) {
+    s.interrupted = null;
+    s.current = back.current;
+    s.step = back.step;
+    s.window = true;
+    return;
+  }
   endTurn(s, rules, events);
 }
 
@@ -709,9 +721,11 @@ function quickDiscard(
     // 2026-11-21). A claimer with no card left has nothing to give.
     if (!own && myHand.some((c) => c !== null)) {
       s.owedGive = { player: me, to: { ...target } };
+      // Its power, if the rules give one, waits behind the card owed (every other action is refused until then).
+      offerQuickPower(s, rules, me, card, events);
       return null;
     }
-    checkEmptyHand(s, rules, events);
+    if (!checkEmptyHand(s, rules, events)) offerQuickPower(s, rules, me, card, events);
     return null;
   }
 
@@ -732,6 +746,22 @@ function quickDiscard(
   s.missed = s.missed?.top === top ? { top, players: [...s.missed.players, me] } : { top, players: [me] };
   if (missing > 0) events.push({ type: 'penaltySkipped', player: me, missing });
   return null;
+}
+
+/**
+ * powers.onQuickDiscard: the claimer plays the claimed card's power at once, as the current player at step `power`;
+ * the turn it interrupts resumes in finishPower. Not once the last turn is played (only claims remain then).
+ */
+function offerQuickPower(s: GameState, rules: RuleSet, me: PlayerId, card: Card, events: GameEvent[]): void {
+  const power = rules.powers.byRank[card.rank];
+  if (!rules.powers.onQuickDiscard || power === 'none' || s.phase !== 'play' || !s.current || !s.step) return;
+  s.interrupted = { current: s.current, step: s.step };
+  s.current = me;
+  s.step = 'power';
+  s.pendingPower = { player: me, power };
+  // The power resolves before any other quick discard on the card (ADR-0006).
+  s.window = false;
+  events.push({ type: 'powerOffered', player: me, power });
 }
 
 function giveCard(s: GameState, rules: RuleSet, me: PlayerId, slot: number, events: GameEvent[]): EngineError | null {

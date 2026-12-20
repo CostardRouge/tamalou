@@ -107,6 +107,10 @@ export function summarize(r: RuleSet): SummarySection[] {
           q.allowOpponentCards !== d.quickDiscard.allowOpponentCards,
         ),
         line(
+          t(r.powers.onQuickDiscard ? 'sum_quickPower' : 'sum_quickNoPower'),
+          r.powers.onQuickDiscard !== d.powers.onQuickDiscard,
+        ),
+        line(
           t(q.oneMissPerCard ? 'sum_quickOneMiss' : 'sum_quickMissFree'),
           q.oneMissPerCard !== d.quickDiscard.oneMissPerCard,
         ),

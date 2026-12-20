@@ -362,6 +362,9 @@ export const de: Messages = {
   rule_opponentCards: 'Gegnerische Karten',
   rule_opponentCards_help:
     'Die Karte eines Gegners ablegen, wenn sie passt, und ihm dann eine eigene Karte geben, ausgewählt nach dem gelungenen Zug.',
+  rule_quickPower: 'Fähigkeit beim schnellen Ablegen',
+  rule_quickPower_help:
+    'Wird eine Karte mit Fähigkeit schnell abgelegt, nutzt der Spieler, der sie abgelegt hat, sofort ihre Fähigkeit; danach geht der Zug weiter.',
   rule_oneMiss: 'Nur ein Fehler pro Karte',
   rule_oneMiss_help:
     'Wer sich irrt, darf es erst wieder versuchen, wenn eine andere Karte auf dem Ablagestapel landet. Aus: beliebig viele Fehler, bis der Stapel leer ist.',
@@ -492,6 +495,8 @@ export const de: Messages = {
   sum_quickOwn: 'Nur die eigenen Karten.',
   sum_quickOpponents: 'Auch gegnerische Karten: Klappt es, gibt man dem Gegner eine eigene Karte.',
   sum_quickWindow: 'Mindestens {s} s zum Reagieren.',
+  sum_quickPower: 'Eine Fähigkeit wirkt auch bei einer schnell abgelegten Karte.',
+  sum_quickNoPower: 'Bei einer schnell abgelegten Karte wirkt keine Fähigkeit.',
   sum_quickOneMiss: 'Nur ein Fehler pro Spieler und Karte.',
   sum_quickMissFree: 'Beliebig viele Fehler pro Karte.',
   sum_quickDealt: 'Auch auf die beim Austeilen aufgedeckte Karte.',

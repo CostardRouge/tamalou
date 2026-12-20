@@ -351,6 +351,37 @@ describe('quick discard', () => {
     expect(apply(once, miss(once, 1), free).ok).toBe(true);
   });
 
+  it('gives the claimed card its power when the rules say so, then resumes the turn it interrupted', () => {
+    const claimB = (st: GameState) =>
+      ({ type: 'quickDiscard', by: 'b', target: { player: 'b', slot: 0 }, expectTop: top(st) }) as const;
+    // Off by default (the brief): a's turn goes on.
+    const plain = act(open(), claimB(open()), base).state;
+    expect(plain).toMatchObject({ current: 'a', step: 'draw', pendingPower: null });
+    const on = rules({ powers: { onQuickDiscard: true } });
+    const s = open(on);
+    const { state, events } = act(s, claimB(s), on);
+    expect(events.map((e) => e.type)).toEqual(['quickDiscard', 'powerOffered']);
+    expect(state).toMatchObject({ current: 'b', step: 'power', pendingPower: { player: 'b', power: 'peekOther' } });
+    expect(refuse(state, { type: 'draw', by: 'a', from: 'deck' }, on)).toBe('notYourTurn');
+    expect(viewFor(state, 'c', on).quickDiscardOpen).toBe(false);
+    const looked = act(state, { type: 'usePower', by: 'b', targets: [{ player: 'c', slot: 0 }] }, on).state;
+    const back = act(looked, { type: 'endReveal', by: 'b' }, on).state;
+    expect(back).toMatchObject({ current: 'a', step: 'draw', pendingPower: null, reveal: null, interrupted: null });
+    expect(viewFor(back, 'c', on).quickDiscardOpen).toBe(true);
+    expect(back.turns.b).toBe(state.turns.b);
+    // A card owed for an opponent's card comes first, then the power.
+    const owed = act(
+      s,
+      { type: 'quickDiscard', by: 'a', target: { player: 'b', slot: 0 }, expectTop: top(s) },
+      on,
+    ).state;
+    expect(owed.owedGive?.player).toBe('a');
+    expect(refuse(owed, { type: 'skipPower', by: 'a' }, on)).toBe('giveOwed');
+    const given = act(owed, { type: 'giveCard', by: 'a', slot: 1 }, on).state;
+    expect(given).toMatchObject({ current: 'a', step: 'power' });
+    expect(act(given, { type: 'skipPower', by: 'a' }, on).state).toMatchObject({ current: 'a', step: 'draw' });
+  });
+
   it('cancels, without penalty, a claim aimed at a top card that has changed', () => {
     const s = open();
     const first = act(

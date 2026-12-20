@@ -361,6 +361,9 @@ export const pt: Messages = {
   rule_opponentCards: 'Cartas adversárias',
   rule_opponentCards_help:
     'Descartar a carta de um adversário se ela bater e depois dar a ele uma das suas cartas, escolhida depois de acertar a jogada.',
+  rule_quickPower: 'Poder no descarte rápido',
+  rule_quickPower_help:
+    'Uma carta com poder jogada num descarte rápido dá o poder a quem a jogou, na hora; depois o turno continua.',
   rule_oneMiss: 'Um só erro por carta',
   rule_oneMiss_help:
     'Quem erra não pode tentar de novo até outra carta chegar ao descarte. Desativado, dá para errar sem limite, até esvaziar o monte.',
@@ -490,6 +493,8 @@ export const pt: Messages = {
   sum_quickOwn: 'Só as próprias cartas.',
   sum_quickOpponents: 'Também as cartas adversárias: se acertar, você dá a ele uma das suas cartas.',
   sum_quickWindow: 'Pelo menos {s} s para reagir.',
+  sum_quickPower: 'Uma carta jogada num descarte rápido também dá o poder.',
+  sum_quickNoPower: 'Uma carta jogada num descarte rápido não dá o poder.',
   sum_quickOneMiss: 'Um só erro por jogador em cada carta.',
   sum_quickMissFree: 'Quantos erros quiser em cada carta.',
   sum_quickDealt: 'Também na carta virada na distribuição.',

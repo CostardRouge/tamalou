@@ -111,6 +111,11 @@ export const RuleSetSchema = z
         byRank: powersByRank,
         /** drawPile: only a card drawn from the pile and discarded directly; anyPile: also one taken from the discard. */
         activation: z.enum(['drawPile', 'anyPile']).default('drawPile'),
+        /**
+         * A card laid by a quick discard gives its power to the claimer, at once, the turn it interrupts resuming
+         * after. Off by default (the brief: a power needs a card from the pile; the owner, 2026-12-20, ADR-0035).
+         */
+        onQuickDiscard: z.boolean().default(false),
       })
       .prefault({}),
 

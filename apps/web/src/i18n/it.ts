@@ -362,6 +362,9 @@ export const it: Messages = {
   rule_opponentCards: 'Carte avversarie',
   rule_opponentCards_help:
     'Scartare la carta di un avversario se corrisponde, poi dargli una delle proprie carte, scelta a mossa riuscita.',
+  rule_quickPower: 'Potere nello scarto rapido',
+  rule_quickPower_help:
+    'Una carta con potere giocata con uno scarto rapido dà subito il suo potere a chi l’ha giocata; poi il turno riprende.',
   rule_oneMiss: 'Un solo errore per carta',
   rule_oneMiss_help:
     'Chi sbaglia non può riprovare finché un’altra carta non arriva sugli scarti. Disattivato, si può sbagliare senza limiti, fino a svuotare il mazzo.',
@@ -492,6 +495,8 @@ export const it: Messages = {
   sum_quickOwn: 'Solo le proprie carte.',
   sum_quickOpponents: 'Anche le carte avversarie: se riesci, gli dai una delle tue carte.',
   sum_quickWindow: 'Almeno {s} s per reagire.',
+  sum_quickPower: 'Una carta giocata con uno scarto rapido dà anche il suo potere.',
+  sum_quickNoPower: 'Nessun potere per una carta giocata con uno scarto rapido.',
   sum_quickOneMiss: 'Un solo errore per giocatore su ogni carta.',
   sum_quickMissFree: 'Tutti gli errori che vuoi su ogni carta.',
   sum_quickDealt: 'Anche sulla carta scoperta alla distribuzione.',
