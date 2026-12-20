@@ -361,6 +361,12 @@ export const pt: Messages = {
   rule_opponentCards: 'Cartas adversárias',
   rule_opponentCards_help:
     'Descartar a carta de um adversário se ela bater e depois dar a ele uma das suas cartas, escolhida depois de acertar a jogada.',
+  rule_quickPower: 'Poder no descarte rápido',
+  rule_quickPower_help:
+    'Uma carta com poder jogada num descarte rápido dá o poder a quem a jogou, na hora; depois o turno continua.',
+  rule_oneMiss: 'Um só erro por carta',
+  rule_oneMiss_help:
+    'Quem erra não pode tentar de novo até outra carta chegar ao descarte. Desativado, dá para errar sem limite, até esvaziar o monte.',
   rule_minWindow: 'Duração mínima',
   rule_minWindow_help: 'O tempo que todos têm para reagir antes da próxima compra.',
   rule_dealtCard: 'Na carta da distribuição',
@@ -487,6 +493,10 @@ export const pt: Messages = {
   sum_quickOwn: 'Só as próprias cartas.',
   sum_quickOpponents: 'Também as cartas adversárias: se acertar, você dá a ele uma das suas cartas.',
   sum_quickWindow: 'Pelo menos {s} s para reagir.',
+  sum_quickPower: 'Uma carta jogada num descarte rápido também dá o poder.',
+  sum_quickNoPower: 'Uma carta jogada num descarte rápido não dá o poder.',
+  sum_quickOneMiss: 'Um só erro por jogador em cada carta.',
+  sum_quickMissFree: 'Quantos erros quiser em cada carta.',
   sum_quickDealt: 'Também na carta virada na distribuição.',
   sum_quickNotDealt: 'Não na carta virada na distribuição: espera-se a primeira jogada.',
   sum_quickOff: 'Sem descarte rápido.',
@@ -676,6 +686,8 @@ export const pt: Messages = {
   factStory: 'Descarte',
   factStory_on: 'com história',
   opponents: 'Adversários',
+  seatNext: 'Joga logo depois de você',
+  seatOrder: '{n}º a jogar depois de você',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Meu perfil',
   profileHint: 'É assim que os outros veem você na mesa.',
@@ -942,6 +954,10 @@ export const pt: Messages = {
   speedNormal: 'Normal',
   speedSoft: 'Suave',
   cardSpeedHint: 'Se o seu aparelho pede menos animações, as cartas vão direto para o lugar.',
+  cardInfo: 'Pontos e poderes nas cartas',
+  cardInfoHint: 'Cada carta visível mostra no canto quanto vale e o ícone do seu poder.',
+  cardPoints_one: '{n} pt',
+  cardPoints_other: '{n} pts',
   drawView: 'Minha carta comprada',
   drawViewHeld: 'Na mão',
   drawViewBig: 'Em destaque',

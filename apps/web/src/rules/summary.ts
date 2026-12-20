@@ -106,6 +106,14 @@ export function summarize(r: RuleSet): SummarySection[] {
           t(q.allowOpponentCards ? 'sum_quickOpponents' : 'sum_quickOwn'),
           q.allowOpponentCards !== d.quickDiscard.allowOpponentCards,
         ),
+        line(
+          t(r.powers.onQuickDiscard ? 'sum_quickPower' : 'sum_quickNoPower'),
+          r.powers.onQuickDiscard !== d.powers.onQuickDiscard,
+        ),
+        line(
+          t(q.oneMissPerCard ? 'sum_quickOneMiss' : 'sum_quickMissFree'),
+          q.oneMissPerCard !== d.quickDiscard.oneMissPerCard,
+        ),
         line(t('sum_quickWindow', { s: q.minWindowMs / 1000 }), q.minWindowMs !== d.quickDiscard.minWindowMs),
         line(t(q.onDealtCard ? 'sum_quickDealt' : 'sum_quickNotDealt'), q.onDealtCard !== d.quickDiscard.onDealtCard),
       ]

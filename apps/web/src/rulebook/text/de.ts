@@ -71,7 +71,7 @@ const de: RulebookText = {
   quick1:
     'Sobald eine Karte offen auf dem Ablagestapel landet, darf jeder Spieler, auch außerhalb seines Zugs, eine seiner Karten mit <b>gleichem Rang</b> darauflegen. Er hat dann eine Karte weniger, also weniger Punkte. Wer zuerst ablegt, gewinnt; die anderen behalten ihre Karte, ohne Strafe.',
   quick2:
-    'Hat die abgelegte Karte nicht den gleichen Rang, kommt sie an ihren Platz zurück, und der Spieler bekommt eine Strafkarte, verdeckt, ohne sie anzusehen.',
+    'Hat die abgelegte Karte nicht den gleichen Rang, kommt sie an ihren Platz zurück, und der Spieler bekommt eine Strafkarte, verdeckt, ohne sie anzusehen. Er darf es erst wieder versuchen, wenn eine andere Karte auf dem Ablagestapel landet.',
   quick3:
     'Man darf auch die Karte eines Gegners ablegen, wenn man weiß, dass sie passt. Dafür gibt man ihm eine eigene Karte nach Wahl.',
   quick4:

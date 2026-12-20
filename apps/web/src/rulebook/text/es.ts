@@ -71,7 +71,7 @@ const es: RulebookText = {
   quick1:
     'En cuanto una carta cae boca arriba en el descarte, cualquier jugador, aunque no sea su turno, puede tirar encima una de sus cartas que sea <b>igual</b>: mismo número o misma figura. Tiene una carta menos, así que menos puntos. Gana el primero que lo hace; los demás se quedan con su carta, sin penalización.',
   quick2:
-    'Si la carta tirada no es igual, vuelve a su lugar y el jugador se lleva una carta de penalización, boca abajo, sin mirarla.',
+    'Si la carta tirada no es igual, vuelve a su lugar y el jugador se lleva una carta de penalización, boca abajo, sin mirarla. No puede volver a intentarlo hasta que llegue otra carta al descarte.',
   quick3:
     'También puedes tirar la carta de un rival si sabes que es igual. A cambio, le das una de tus propias cartas, la que elijas.',
   quick4:

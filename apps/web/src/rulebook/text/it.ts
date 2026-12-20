@@ -71,7 +71,7 @@ const it: RulebookText = {
   quick1:
     'Appena una carta cade scoperta sugli scarti, qualsiasi giocatore, anche fuori dal suo turno, può scartarci sopra una delle sue carte dello <b>stesso rango</b>. Ha una carta in meno, quindi meno punti. Vince il primo che lo fa; gli altri tengono la loro carta, senza penalità.',
   quick2:
-    'Se la carta scartata non è dello stesso rango, torna al suo posto e il giocatore prende una carta di penalità, coperta, senza guardarla.',
+    'Se la carta scartata non è dello stesso rango, torna al suo posto e il giocatore prende una carta di penalità, coperta, senza guardarla. Non può riprovare finché un’altra carta non arriva sugli scarti.',
   quick3:
     'Si può anche scartare la carta di un avversario quando si sa che corrisponde. Gli si dà allora una delle proprie carte, a scelta.',
   quick4:

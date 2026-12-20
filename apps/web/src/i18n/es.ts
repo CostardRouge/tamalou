@@ -361,6 +361,12 @@ export const es: Messages = {
   rule_opponentCards: 'Cartas rivales',
   rule_opponentCards_help:
     'Descartar la carta de un rival si coincide y luego darle una carta propia, elegida tras acertar la jugada.',
+  rule_quickPower: 'Poder en el descarte rápido',
+  rule_quickPower_help:
+    'Una carta con poder jugada en un descarte rápido da su poder a quien la jugó, enseguida; luego sigue el turno.',
+  rule_oneMiss: 'Un solo error por carta',
+  rule_oneMiss_help:
+    'Quien se equivoca no puede volver a intentarlo hasta que llegue otra carta al descarte. Desactivado, se puede fallar sin límite, hasta vaciar el mazo.',
   rule_minWindow: 'Duración mínima',
   rule_minWindow_help: 'El tiempo que tienen todos para reaccionar antes del siguiente robo.',
   rule_dealtCard: 'Sobre la carta del reparto',
@@ -488,6 +494,10 @@ export const es: Messages = {
   sum_quickOwn: 'Solo las cartas propias.',
   sum_quickOpponents: 'También las cartas rivales: si aciertas, le das una de tus cartas.',
   sum_quickWindow: 'Al menos {s} s para reaccionar.',
+  sum_quickPower: 'Una carta jugada en un descarte rápido también da su poder.',
+  sum_quickNoPower: 'Una carta jugada en un descarte rápido no da su poder.',
+  sum_quickOneMiss: 'Un solo error por jugador en cada carta.',
+  sum_quickMissFree: 'Tantos errores como quieras en cada carta.',
   sum_quickDealt: 'También sobre la carta que se da la vuelta al repartir.',
   sum_quickNotDealt: 'No sobre la carta que se da la vuelta al repartir: se espera a la primera jugada.',
   sum_quickOff: 'Sin descarte rápido.',
@@ -677,6 +687,8 @@ export const es: Messages = {
   factStory: 'Descarte',
   factStory_on: 'con historia',
   opponents: 'Rivales',
+  seatNext: 'Juega justo después de ti',
+  seatOrder: '{n}.º en jugar después de ti',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Mi perfil',
   profileHint: 'Así es como te ven los demás en la mesa.',
@@ -941,6 +953,10 @@ export const es: Messages = {
   speedNormal: 'Normal',
   speedSoft: 'Suave',
   cardSpeedHint: 'Si tu dispositivo pide menos animaciones, las cartas van directas a su lugar.',
+  cardInfo: 'Puntos y poderes en las cartas',
+  cardInfoHint: 'Cada carta visible lleva en su esquina lo que vale y el icono de su poder.',
+  cardPoints_one: '{n} pt',
+  cardPoints_other: '{n} pts',
   drawView: 'Mi carta robada',
   drawViewHeld: 'En la mano',
   drawViewBig: 'En grande',

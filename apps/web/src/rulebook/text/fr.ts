@@ -84,7 +84,7 @@ const fr = {
   quick1:
     'Dès qu’une carte tombe face visible sur la défausse, n’importe quel joueur, même hors de son tour, peut y jeter une de ses cartes du <b>même rang</b>. Il a une carte de moins, donc moins de points. Le premier qui le fait l’emporte ; les autres gardent leur carte, sans pénalité.',
   quick2:
-    'Si la carte jetée n’est pas du même rang, elle reprend sa place et le joueur prend une carte de pénalité, face cachée, sans la regarder.',
+    'Si la carte jetée n’est pas du même rang, elle reprend sa place et le joueur prend une carte de pénalité, face cachée, sans la regarder. Il ne peut plus retenter sa chance avant qu’une autre carte arrive sur la défausse.',
   quick3:
     'On peut aussi jeter la carte d’un adversaire quand on sait qu’elle correspond. On lui donne alors une de ses propres cartes, au choix.',
   quick4:

@@ -1,5 +1,5 @@
 import type { Card, CardId, PlayerId, PlayerView, RuleSet, SlotView } from '@tamalou/shared';
-import { cardOf, type GameState, isLocked, topOfDiscard } from './state.ts';
+import { cardOf, type GameState, isLocked, missedTop, topOfDiscard } from './state.ts';
 
 // The only way out of the engine for a player: everything they may know, nothing more. A card face is put in the view
 // only when one of these holds for `me`: it is the discard's top; it is my initial peek (until I am ready); it is the
@@ -61,6 +61,7 @@ export function viewFor(s: GameState, me: PlayerId, rules: RuleSet): PlayerView 
         }
       : null,
     quickDiscardOpen: rules.quickDiscard.enabled && s.window,
+    quickDiscardMissed: missedTop(s, rules, me),
     owedGive: s.owedGive ? { player: s.owedGive.player, to: { ...s.owedGive.to } } : null,
     caller: s.caller,
     lastTurns: [...s.lastTurns],

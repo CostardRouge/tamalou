@@ -49,6 +49,8 @@ export type GameEvent =
   | { type: 'tamalouCalled'; player: PlayerId; empty?: true }
   | { type: 'callPassed'; player: PlayerId }
   | { type: 'turnStarted'; player: PlayerId }
+  /** Nothing to draw (the pile empty, the discard down to one card the player cannot take): the turn passes. */
+  | { type: 'turnPassed'; player: PlayerId }
   | { type: 'lastTurns'; players: PlayerId[] }
   | { type: 'handsRevealed'; hands: { player: PlayerId; cards: (Card | null)[] }[] }
   | { type: 'roundEnded'; result: RoundResult }

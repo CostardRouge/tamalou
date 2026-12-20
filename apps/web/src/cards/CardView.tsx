@@ -1,6 +1,7 @@
 import type { Card } from '@tamalou/shared';
 import { motion } from 'motion/react';
 import { useCardTheme } from './context.ts';
+import { useCardInfo } from './info.ts';
 
 // A card in place: it flips (Motion) between its back and, when the viewer may see it, its face. Interactive when given
 // `onSelect`: a real button with its label, so a keyboard or a screen reader plays it like a finger.
@@ -40,6 +41,7 @@ export function CardView({
   mark,
 }: CardViewProps) {
   const theme = useCardTheme();
+  const info = useCardInfo();
   if (empty) {
     return <div className={`card card-${size} card-empty`} role="img" aria-label={label} data-place={place} />;
   }
@@ -63,7 +65,14 @@ export function CardView({
       animate={{ rotateY: card ? 0 : 180 }}
       transition={{ type: 'spring', stiffness: 260, damping: 26 }}
     >
-      <div className="card-side card-front">{card ? <theme.Face card={card} /> : null}</div>
+      <div className="card-side card-front">
+        {card ? <theme.Face card={card} /> : null}
+        {card && info ? (
+          <span className="card-info" aria-hidden="true">
+            {info(card)}
+          </span>
+        ) : null}
+      </div>
       <div className="card-side card-back">
         <theme.Back />
       </div>

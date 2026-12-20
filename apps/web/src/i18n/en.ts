@@ -341,6 +341,12 @@ export const en: Messages = {
   rule_opponentCards: 'Opponents’ cards',
   rule_opponentCards_help:
     'Discard an opponent’s matching card, then give them one of yours, picked once the claim has gone through.',
+  rule_quickPower: 'Power on a quick discard',
+  rule_quickPower_help:
+    'A card with a power laid by a quick discard gives its power to whoever laid it, at once; then the turn resumes.',
+  rule_oneMiss: 'One mistake per card',
+  rule_oneMiss_help:
+    'A player who gets it wrong cannot try again until another card lands on the discard. Off, mistakes are unlimited, until the draw pile runs out.',
   rule_minWindow: 'Minimum time',
   rule_minWindow_help: 'The time everyone gets to react before the next draw.',
   rule_dealtCard: 'On the dealt card',
@@ -465,6 +471,10 @@ export const en: Messages = {
   sum_quickOwn: 'Only one’s own cards.',
   sum_quickOpponents: 'Opponents’ cards too: on a match, you give them one of yours.',
   sum_quickWindow: 'At least {s} s to react.',
+  sum_quickPower: 'A card laid by a quick discard gives its power too.',
+  sum_quickNoPower: 'No power for a card laid by a quick discard.',
+  sum_quickOneMiss: 'One mistake per player on each card.',
+  sum_quickMissFree: 'As many mistakes as you like on each card.',
   sum_quickDealt: 'Also on the card the deal turns over.',
   sum_quickNotDealt: 'Not on the card the deal turns over: wait for the first move.',
   sum_quickOff: 'No quick discard.',
@@ -653,6 +663,8 @@ export const en: Messages = {
   factStory: 'Discard',
   factStory_on: 'laid out',
   opponents: 'Opponents',
+  seatNext: 'Plays right after you',
+  seatOrder: 'Plays {n} turns after you',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'My profile',
   profileHint: 'This is how the others see you at the table.',
@@ -917,6 +929,10 @@ export const en: Messages = {
   speedNormal: 'Normal',
   speedSoft: 'Gentle',
   cardSpeedHint: 'If your device asks for less motion, cards go straight to their place.',
+  cardInfo: 'Points and powers on the cards',
+  cardInfoHint: 'Every face-up card shows in its corner what it is worth, and the icon of its power.',
+  cardPoints_one: '{n} pt',
+  cardPoints_other: '{n} pts',
   drawView: 'My drawn card',
   drawViewHeld: 'In hand',
   drawViewBig: 'Large',

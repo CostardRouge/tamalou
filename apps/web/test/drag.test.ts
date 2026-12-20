@@ -52,6 +52,31 @@ describe('what a card carried by hand may land on', () => {
     expect(drops[0]?.place).toBe('discard');
     expect(drops[0]?.send).toMatchObject({ type: 'quickDiscard', target: { player: 'bot', slot: 2 } });
   });
+
+  it('takes the discard in place of my card dropped on it, and asks when a quick discard is open too', () => {
+    const s = start();
+    const who = s.current as string;
+    const { view, ui } = uiOf(s, who);
+    const drops = dropsFor({ kind: 'slot', ref: { player: who, slot: 1 } }, ui, view);
+    const onDiscard = drops.filter((d) => d.place === 'discard');
+    expect(onDiscard.map((d) => d.send.type)).toEqual(['draw', 'quickDiscard']);
+    expect(onDiscard[0]?.followUp).toEqual({ type: 'swap', by: who, slot: 1 });
+    const box = new Map<string, Box>([['discard', { x: 0, y: 0, w: 70, h: 98 }]]);
+    expect(resolveDrop(drops, box, { x: 35, y: 49 }, { x: 0, y: 0 })).toHaveLength(2);
+    // Window shut (quick discard off): the drop takes the discard straight away.
+    const off = parseRules({ hand: { initialPeek: { count: 0 } }, quickDiscard: { enabled: false } });
+    const quiet = createGame({
+      seed: 11,
+      players: [
+        { id: 'me', name: 'Moi' },
+        { id: 'bot', name: 'Ada' },
+      ],
+      rules: off,
+    }).state;
+    const v = viewFor(quiet, quiet.current as string, off);
+    const only = dropsFor({ kind: 'slot', ref: { player: v.me, slot: 1 } }, interaction(v, off, NONE), v);
+    expect(only.map((d) => d.send.type)).toEqual(['draw']);
+  });
 });
 
 describe('where a release lands', () => {

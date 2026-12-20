@@ -111,6 +111,11 @@ export const RuleSetSchema = z
         byRank: powersByRank,
         /** drawPile: only a card drawn from the pile and discarded directly; anyPile: also one taken from the discard. */
         activation: z.enum(['drawPile', 'anyPile']).default('drawPile'),
+        /**
+         * A card laid by a quick discard gives its power to the claimer, at once, the turn it interrupts resuming
+         * after. Off by default (the brief: a power needs a card from the pile; the owner, 2026-12-20, ADR-0035).
+         */
+        onQuickDiscard: z.boolean().default(false),
       })
       .prefault({}),
 
@@ -142,6 +147,11 @@ export const RuleSetSchema = z
          * the first quick discard of a round is on a card a player has thrown, never before anyone has played.
          */
         onDealtCard: z.boolean().default(false),
+        /**
+         * A player who missed a claim may not claim again until another card lands on the discard. On by default
+         * (the owner's table, 2026-12-20: a player kept missing on purpose and drew the whole pile as penalties).
+         */
+        oneMissPerCard: z.boolean().default(true),
       })
       .prefault({}),
 

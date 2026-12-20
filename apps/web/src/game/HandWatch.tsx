@@ -25,6 +25,15 @@ export function HandWatch({ name }: { name: string }) {
   const settings = useSettings();
   return (
     <>
+      <label className="toggle">
+        <span>{t('cardInfo')}</span>
+        <input
+          type="checkbox"
+          checked={settings.cardInfo}
+          onChange={(e) => updateSettings({ cardInfo: e.target.checked })}
+        />
+      </label>
+      <small className="muted">{t('cardInfoHint')}</small>
       <fieldset className="field">
         <legend>{t('drawView')}</legend>
         <div className="segmented">

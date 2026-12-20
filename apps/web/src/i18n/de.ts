@@ -362,6 +362,12 @@ export const de: Messages = {
   rule_opponentCards: 'Gegnerische Karten',
   rule_opponentCards_help:
     'Die Karte eines Gegners ablegen, wenn sie passt, und ihm dann eine eigene Karte geben, ausgewählt nach dem gelungenen Zug.',
+  rule_quickPower: 'Fähigkeit beim schnellen Ablegen',
+  rule_quickPower_help:
+    'Wird eine Karte mit Fähigkeit schnell abgelegt, nutzt der Spieler, der sie abgelegt hat, sofort ihre Fähigkeit; danach geht der Zug weiter.',
+  rule_oneMiss: 'Nur ein Fehler pro Karte',
+  rule_oneMiss_help:
+    'Wer sich irrt, darf es erst wieder versuchen, wenn eine andere Karte auf dem Ablagestapel landet. Aus: beliebig viele Fehler, bis der Stapel leer ist.',
   rule_minWindow: 'Mindestdauer',
   rule_minWindow_help: 'Die Zeit, die alle zum Reagieren haben, bevor als Nächstes gezogen wird.',
   rule_dealtCard: 'Auf die erste Ablagekarte',
@@ -489,6 +495,10 @@ export const de: Messages = {
   sum_quickOwn: 'Nur die eigenen Karten.',
   sum_quickOpponents: 'Auch gegnerische Karten: Klappt es, gibt man dem Gegner eine eigene Karte.',
   sum_quickWindow: 'Mindestens {s} s zum Reagieren.',
+  sum_quickPower: 'Eine Fähigkeit wirkt auch bei einer schnell abgelegten Karte.',
+  sum_quickNoPower: 'Bei einer schnell abgelegten Karte wirkt keine Fähigkeit.',
+  sum_quickOneMiss: 'Nur ein Fehler pro Spieler und Karte.',
+  sum_quickMissFree: 'Beliebig viele Fehler pro Karte.',
   sum_quickDealt: 'Auch auf die beim Austeilen aufgedeckte Karte.',
   sum_quickNotDealt: 'Nicht auf die beim Austeilen aufgedeckte Karte: Man wartet den ersten Zug ab.',
   sum_quickOff: 'Kein schnelles Ablegen.',
@@ -679,6 +689,8 @@ export const de: Messages = {
   factStory: 'Ablage',
   factStory_on: 'mit Verlauf',
   opponents: 'Gegner',
+  seatNext: 'Ist direkt nach dir dran',
+  seatOrder: 'Ist als {n}. nach dir dran',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Mein Profil',
   profileHint: 'So sehen dich die anderen am Tisch.',
@@ -943,6 +955,10 @@ export const de: Messages = {
   speedNormal: 'Normal',
   speedSoft: 'Sanft',
   cardSpeedHint: 'Wünscht dein Gerät weniger Animationen, gehen die Karten direkt an ihren Platz.',
+  cardInfo: 'Punkte und Fähigkeiten auf den Karten',
+  cardInfoHint: 'Jede offene Karte zeigt in ihrer Ecke, was sie wert ist, und das Symbol ihrer Fähigkeit.',
+  cardPoints_one: '{n} Pkt.',
+  cardPoints_other: '{n} Pkt.',
   drawView: 'Meine gezogene Karte',
   drawViewHeld: 'In der Hand',
   drawViewBig: 'Groß',

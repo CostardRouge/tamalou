@@ -362,6 +362,12 @@ export const it: Messages = {
   rule_opponentCards: 'Carte avversarie',
   rule_opponentCards_help:
     'Scartare la carta di un avversario se corrisponde, poi dargli una delle proprie carte, scelta a mossa riuscita.',
+  rule_quickPower: 'Potere nello scarto rapido',
+  rule_quickPower_help:
+    'Una carta con potere giocata con uno scarto rapido dà subito il suo potere a chi l’ha giocata; poi il turno riprende.',
+  rule_oneMiss: 'Un solo errore per carta',
+  rule_oneMiss_help:
+    'Chi sbaglia non può riprovare finché un’altra carta non arriva sugli scarti. Disattivato, si può sbagliare senza limiti, fino a svuotare il mazzo.',
   rule_minWindow: 'Durata minima',
   rule_minWindow_help: 'Il tempo lasciato a tutti per reagire prima della pescata successiva.',
   rule_dealtCard: 'Sulla carta della distribuzione',
@@ -489,6 +495,10 @@ export const it: Messages = {
   sum_quickOwn: 'Solo le proprie carte.',
   sum_quickOpponents: 'Anche le carte avversarie: se riesci, gli dai una delle tue carte.',
   sum_quickWindow: 'Almeno {s} s per reagire.',
+  sum_quickPower: 'Una carta giocata con uno scarto rapido dà anche il suo potere.',
+  sum_quickNoPower: 'Nessun potere per una carta giocata con uno scarto rapido.',
+  sum_quickOneMiss: 'Un solo errore per giocatore su ogni carta.',
+  sum_quickMissFree: 'Tutti gli errori che vuoi su ogni carta.',
   sum_quickDealt: 'Anche sulla carta scoperta alla distribuzione.',
   sum_quickNotDealt: 'Non sulla carta scoperta alla distribuzione: si aspetta la prima mossa.',
   sum_quickOff: 'Niente scarto rapido.',
@@ -678,6 +688,8 @@ export const it: Messages = {
   factStory: 'Scarti',
   factStory_on: 'con storia',
   opponents: 'Avversari',
+  seatNext: 'Gioca subito dopo di te',
+  seatOrder: '{n}º a giocare dopo di te',
   // Profile (profile/): the name and avatar this device plays under
   profile: 'Il mio profilo',
   profileHint: 'È così che gli altri ti vedono al tavolo.',
@@ -942,6 +954,10 @@ export const it: Messages = {
   speedNormal: 'Normale',
   speedSoft: 'Dolce',
   cardSpeedHint: 'Se il tuo dispositivo chiede meno animazioni, le carte vanno dritte al loro posto.',
+  cardInfo: 'Punti e poteri sulle carte',
+  cardInfoHint: 'Ogni carta scoperta mostra nell’angolo quanto vale e l’icona del suo potere.',
+  cardPoints_one: '{n} pt',
+  cardPoints_other: '{n} pt',
   drawView: 'La mia carta pescata',
   drawViewHeld: 'In mano',
   drawViewBig: 'In grande',

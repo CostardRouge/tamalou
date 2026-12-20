@@ -153,6 +153,74 @@
   padding-top: 18%;
 }
 
+/* A face's points and power (the device's setting «Points et pouvoirs sur les cartes», cards/info.ts), in the corner
+   the classic index leaves free, the power's icon under the points so a «10» index keeps its room; a small card shows
+   the number alone. */
+.card-info {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 3px 2px;
+  border-radius: calc(var(--w) * 0.08);
+  background: color-mix(in srgb, var(--card-ink) 82%, transparent);
+  color: var(--card-face);
+  font-family: var(--f-body);
+  font-size: max(9px, calc(var(--w) * 0.13));
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.card-info b {
+  font-weight: 700;
+}
+
+.card-info .card-n {
+  display: none;
+}
+
+.card-info .power-mark {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+.card-info .power-mark .icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.card-sm .card-info {
+  padding: 0 3px;
+  border-radius: var(--r-pill);
+  font-size: max(8px, calc(var(--w) * 0.24));
+}
+
+.card-sm .card-info .card-pts,
+.card-sm .card-info .power-mark {
+  display: none;
+}
+
+.card-sm .card-info .card-n {
+  display: inline;
+}
+
+/* Turned round with the card (an opponent's arc or fan): the badge goes to the corner that ends up top right, upright. */
+.lay-across .card-info {
+  top: auto;
+  right: auto;
+  bottom: 4%;
+  left: 5%;
+  transform: rotate(180deg);
+}
+
 /* A small card turned round (an opponent's arc or fan, seen from across the table, app.css): the other corner, upright
    once turned, carries the index. */
 .lay-across .card-sm .classic-face .corner.br {

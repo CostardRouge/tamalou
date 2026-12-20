@@ -125,6 +125,18 @@ export const SECTIONS: Section[] = [
         when: (r) => r.quickDiscard.enabled,
       },
       {
+        id: 'quickPower',
+        kind: 'toggle',
+        path: ['powers', 'onQuickDiscard'],
+        when: (r) => r.quickDiscard.enabled,
+      },
+      {
+        id: 'oneMiss',
+        kind: 'toggle',
+        path: ['quickDiscard', 'oneMissPerCard'],
+        when: (r) => r.quickDiscard.enabled,
+      },
+      {
         id: 'minWindow',
         kind: 'number',
         path: ['quickDiscard', 'minWindowMs'],
