@@ -49,7 +49,7 @@ describe('cues', () => {
 });
 
 describe('settings', () => {
-  it('start with sounds and vibrations on, the hand in a row, the others’ hands shown, my drawn card held and the classic cards, and change one at a time', () => {
+  it('start with sounds and vibrations on, the hand in a row, the others’ hands shown, my drawn card held, the classic cards and their points shown, and change one at a time', () => {
     const defaults = {
       sound: true,
       haptics: true,
@@ -61,6 +61,7 @@ describe('settings', () => {
       drawView: 'held',
       deck: { color: 'cobalt', pattern: 'stripes', mark: 'T', effect: 'none' },
       countDevice: true,
+      cardInfo: true,
     };
     expect(getSettings()).toEqual(defaults);
     updateSettings({ sound: false });

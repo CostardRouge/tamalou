@@ -23,6 +23,8 @@ export interface Settings {
   cardSpeed: CardSpeed;
   /** My drawn card: held just above my hand, or large in the middle of the table. */
   drawView: DrawView;
+  /** A face-up card shows its points and its power's picture in a corner (cards/info.ts). */
+  cardInfo: boolean;
   /** How my cards look: the back's colour, pattern and mark, an effect (cards/deck.ts). */
   deck: DeckStyle;
   /** The game statistics may carry this device's random number, so the owner sees devices come back (usage.ts). */
@@ -39,6 +41,7 @@ const DEFAULTS: Settings = {
   showHands: true,
   cardSpeed: 'normal',
   drawView: DEFAULT_DRAW_VIEW,
+  cardInfo: true,
   deck: DEFAULT_DECK,
   countDevice: true,
 };
@@ -56,6 +59,7 @@ function load(): Settings {
       showHands: typeof data.showHands === 'boolean' ? data.showHands : DEFAULTS.showHands,
       cardSpeed: isCardSpeed(data.cardSpeed) ? data.cardSpeed : DEFAULTS.cardSpeed,
       drawView: isDrawView(data.drawView) ? data.drawView : DEFAULTS.drawView,
+      cardInfo: typeof data.cardInfo === 'boolean' ? data.cardInfo : DEFAULTS.cardInfo,
       deck: data.deck ? readDeck(data.deck) : DEFAULTS.deck,
       countDevice: typeof data.countDevice === 'boolean' ? data.countDevice : DEFAULTS.countDevice,
     };

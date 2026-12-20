@@ -1,3 +1,4 @@
+import { cardValue } from '@tamalou/engine';
 import {
   type Action,
   type Avatar as AvatarValue,
@@ -21,6 +22,7 @@ import {
 } from 'react';
 import { CardView } from '../cards/CardView.tsx';
 import { DeckPicker } from '../cards/DeckPicker.tsx';
+import { type CardInfo, CardInfoContext } from '../cards/info.ts';
 import type { GameChallenge } from '../challenge/daily.ts';
 import type { GameConnection } from '../connection/types.ts';
 import { getSettings, updateSettings, useSettings } from '../feedback/settings.ts';
@@ -90,6 +92,23 @@ export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending
   // The cards are dealt on this table, from the deck to every hand: the game is already there when the deal ends.
   const [replayFrom] = useState(() => dealToReplay(events));
   const settings = useSettings();
+  // Each face-up card's points and power, from this table's rules (the device's setting, cards/info.ts).
+  const cardInfo = useMemo<CardInfo | null>(
+    () =>
+      settings.cardInfo
+        ? (card) => {
+            const power = rules.powers.byRank[card.rank];
+            return (
+              <>
+                <b className="card-pts">{plural('cardPoints', cardValue(card, rules))}</b>
+                <b className="card-n">{cardValue(card, rules)}</b>
+                {power !== 'none' ? <PowerMark power={power} /> : null}
+              </>
+            );
+          }
+        : null,
+    [settings.cardInfo, rules],
+  );
   const currentRef = useRef(view.current);
   currentRef.current = view.current;
   // The others' moves played by their hand (game/pace.ts): a named cursor with a mouse, a fingertip on a touch screen.
@@ -564,398 +583,407 @@ export function GameScreen({ conn, onQuit, onReplay, banner, replayLabel, ending
   }
 
   return (
-    // More than three opponents wrap onto a second row on a phone: the cards make room for it (app.css, --opp-rows). A
-    // third row (seven to nine opponents) is counted as a second: counted whole, it shrank my cards to nothing on a
-    // short phone, while the opponents' cards are already at their smallest.
-    <div
-      className={`game${opponents.length > 3 ? ' game-crowded' : ''}${opponents.length > 6 ? ' game-packed' : ''}${spot}${choosing ? ' choosing' : ''}${drag ? ' dragging' : ''}${quickOpen || throwing ? ' quick-open' : ''}${looking ? ' revealing' : ''}${big ? ' drawing-big' : ''}${livePower ? ' power-live' : ''}${paused ? ' paused' : ''}${journalOpen ? ' journal-open' : ''}`}
-      style={{ '--opp-rows': opponents.length > 3 ? 2 : 1 } as CSSProperties}
-    >
-      {/* The top bar (the owner's pick A on the 2026-11-24 header canvas): the way out, the round, the journal, and the
+    <CardInfoContext.Provider value={cardInfo}>
+      {/* More than three opponents wrap onto a second row on a phone: the cards make room for it (app.css, --opp-rows). A
+        third row (seven to nine opponents) is counted as a second: counted whole, it shrank my cards to nothing on a
+        short phone, while the opponents' cards are already at their smallest. */}
+      <div
+        className={`game${opponents.length > 3 ? ' game-crowded' : ''}${opponents.length > 6 ? ' game-packed' : ''}${spot}${choosing ? ' choosing' : ''}${drag ? ' dragging' : ''}${quickOpen || throwing ? ' quick-open' : ''}${looking ? ' revealing' : ''}${big ? ' drawing-big' : ''}${livePower ? ' power-live' : ''}${paused ? ' paused' : ''}${journalOpen ? ' journal-open' : ''}`}
+        style={{ '--opp-rows': opponents.length > 3 ? 2 : 1 } as CSSProperties}
+      >
+        {/* The top bar (the owner's pick A on the 2026-11-24 header canvas): the way out, the round, the journal, and the
           rest in the "⋯" menu (GameMenu.tsx). */}
-      <header className="game-bar">
-        <button type="button" className="bar-btn" aria-label={t('quitGame')} onClick={quit}>
-          <svg className="bar-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-        <span className="mono round">{t('roundShort', { n: view.round })}</span>
-        <span className="bar-actions">
-          {logMode !== 'off' ? (
-            <button
-              type="button"
-              className={`bar-btn${journalOpen ? ' on' : ''}`}
-              aria-label={t('journal')}
-              aria-expanded={journalOpen}
-              onClick={() => setShowLog((s) => !s)}
+        <header className="game-bar">
+          <button type="button" className="bar-btn" aria-label={t('quitGame')} onClick={quit}>
+            <svg className="bar-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <span className="mono round">{t('roundShort', { n: view.round })}</span>
+          <span className="bar-actions">
+            {logMode !== 'off' ? (
+              <button
+                type="button"
+                className={`bar-btn${journalOpen ? ' on' : ''}`}
+                aria-label={t('journal')}
+                aria-expanded={journalOpen}
+                onClick={() => setShowLog((s) => !s)}
+              >
+                <BarIcon name="history" />
+              </button>
+            ) : null}
+            <GameMenu
+              canPause={canPause && !paused}
+              sound={settings.sound}
+              haptics={settings.haptics}
+              onPause={() => conn.setPaused?.(true)}
+              onSound={() => updateSettings({ sound: !settings.sound })}
+              onHaptics={() => {
+                // Switched on, the phone says so in the hand (where it can vibrate at all).
+                if (!settings.haptics) navigator.vibrate?.(15);
+                updateSettings({ haptics: !settings.haptics });
+              }}
+              onDisplay={() => setShowDisplay(true)}
+              onRules={() => setShowRules(true)}
+              onQuit={quit}
+            />
+          </span>
+        </header>
+        {banner}
+
+        <section className="opponents" aria-label={t('opponents')}>
+          {opponents.map((p, i) => (
+            <div
+              key={p.id}
+              data-seat={p.id}
+              className={`seat${view.current === p.id ? ' seat-turn' : ''}${p.eliminated ? ' seat-out' : ''}`}
+              style={{ '--sx': `${around[i]?.x ?? 50}%`, '--sy': `${around[i]?.y ?? 20}%` } as CSSProperties}
             >
-              <BarIcon name="history" />
-            </button>
-          ) : null}
-          <GameMenu
-            canPause={canPause && !paused}
-            sound={settings.sound}
-            haptics={settings.haptics}
-            onPause={() => conn.setPaused?.(true)}
-            onSound={() => updateSettings({ sound: !settings.sound })}
-            onHaptics={() => {
-              // Switched on, the phone says so in the hand (where it can vibrate at all).
-              if (!settings.haptics) navigator.vibrate?.(15);
-              updateSettings({ haptics: !settings.haptics });
-            }}
-            onDisplay={() => setShowDisplay(true)}
-            onRules={() => setShowRules(true)}
-            onQuit={quit}
-          />
-        </span>
-      </header>
-      {banner}
-
-      <section className="opponents" aria-label={t('opponents')}>
-        {opponents.map((p, i) => (
-          <div
-            key={p.id}
-            data-seat={p.id}
-            className={`seat${view.current === p.id ? ' seat-turn' : ''}${p.eliminated ? ' seat-out' : ''}`}
-            style={{ '--sx': `${around[i]?.x ?? 50}%`, '--sy': `${around[i]?.y ?? 20}%` } as CSSProperties}
-          >
-            <div className="seat-head">
-              <span className="seat-who">
-                <Avatar avatar={faceOf(p.id)} size="xs" />
-                <span className="seat-name">
-                  {view.current === p.id ? <span aria-hidden="true">▸ </span> : null}
-                  {p.name}
+              <div className="seat-head">
+                <span className="seat-who">
+                  <Avatar avatar={faceOf(p.id)} size="xs" />
+                  <span className="seat-name">
+                    {view.current === p.id ? <span aria-hidden="true">▸ </span> : null}
+                    {p.name}
+                  </span>
                 </span>
-              </span>
-              {livePower?.player === p.id ? (
-                <PowerMark power={livePower.power} />
-              ) : voiceOf(p.id) ? (
-                <span className="voice-mark" aria-hidden="true">
-                  <Icon name={VOICE_ICON[(voiceOf(p.id) as Voice).bubble.key]} />
-                </span>
-              ) : null}
-              <span className="mono seat-total">{p.total}</span>
+                {livePower?.player === p.id ? (
+                  <PowerMark power={livePower.power} />
+                ) : voiceOf(p.id) ? (
+                  <span className="voice-mark" aria-hidden="true">
+                    <Icon name={VOICE_ICON[(voiceOf(p.id) as Voice).bubble.key]} />
+                  </span>
+                ) : null}
+                <span className="mono seat-total">{p.total}</span>
+              </div>
+              <Presence state={conn.presence?.(p.id) ?? null} />
+              {view.caller === p.id ? <span className="badge">{t('badgeCaller')}</span> : null}
+              {seat(p, 'sm')}
             </div>
-            <Presence state={conn.presence?.(p.id) ?? null} />
-            {view.caller === p.id ? <span className="badge">{t('badgeCaller')}</span> : null}
-            {seat(p, 'sm')}
-          </div>
-        ))}
-      </section>
+          ))}
+        </section>
 
-      {/* The band (the owner's pick A on the 2026-11-21 canvas): everything the table says, one line at a time, in a
+        {/* The band (the owner's pick A on the 2026-11-21 canvas): everything the table says, one line at a time, in a
           row of its own between the others and the piles, never over a card. By priority: my turn, a power being
           played, what another player says, else the journal's last line. */}
-      <Band
-        hello={hello}
-        power={
-          livePower
-            ? {
-                power: livePower.power,
-                kicker:
-                  livePower.player === view.me
-                    ? t('powerKicker_you')
-                    : t('powerKicker', { name: nameOf(livePower.player) }),
-                words: powerWords(livePower.power, livePower.player === view.me),
-              }
-            : null
-        }
-        voice={voice ? { ...voice, name: nameOf(voice.bubble.player), color: colorOf(voice.bubble.player) } : null}
-        log={lines.at(-1) ?? null}
-      />
+        <Band
+          hello={hello}
+          power={
+            livePower
+              ? {
+                  power: livePower.power,
+                  kicker:
+                    livePower.player === view.me
+                      ? t('powerKicker_you')
+                      : t('powerKicker', { name: nameOf(livePower.player) }),
+                  words: powerWords(livePower.power, livePower.player === view.me),
+                }
+              : null
+          }
+          voice={voice ? { ...voice, name: nameOf(voice.bubble.player), color: colorOf(voice.bubble.player) } : null}
+          log={lines.at(-1) ?? null}
+        />
 
-      <section className="center" aria-label={t('table')}>
-        <div className="pile">
-          {carry(
-            { kind: 'deck' },
-            'deck',
-            <CardView
-              card={null}
-              place="deck"
-              label={plural('deckCount', view.deckSize + fly.leaving('deck'))}
-              size="md"
-              hint={!!ui.find('draw', (a) => a.from === 'deck')}
-              onSelect={
-                ui.find('draw', (a) => a.from === 'deck')
-                  ? () => send(ui.find('draw', (a) => a.from === 'deck'))
-                  : undefined
-              }
-            />,
-          )}
-          {/* It counts down as the cards leave it, not all at once when the round is dealt. */}
-          <span className="pile-label mono">{view.deckSize + fly.leaving('deck')}</span>
-        </div>
-        <div className="pile pile-discard">
-          {/* No entrance of its own: the card that lands here flies in (FlightLayer), and a second drop after it
-              read as a flicker (the owner, 2026-10-25). */}
-          <div key={shownDiscard?.id ?? 'empty'}>
+        <section className="center" aria-label={t('table')}>
+          <div className="pile">
             {carry(
-              { kind: 'discard' },
-              'discard',
+              { kind: 'deck' },
+              'deck',
               <CardView
-                card={shownDiscard}
-                place="discard"
-                mark={mark('discard')}
-                // Not ghosted: the top from before stays in sight until the inbound card lands on it.
-                empty={!shownDiscard}
-                label={shownDiscard ? `${t('discard')} : ${cardName(shownDiscard)}` : t('discardEmpty')}
+                card={null}
+                place="deck"
+                label={plural('deckCount', view.deckSize + fly.leaving('deck'))}
                 size="md"
-                // A touch lifts it (nothing is sent until it is put on one of my cards); while I lift the card I
-                // drew, a touch here throws it.
-                hint={(ui.canLift('discard') && !lifted) || (lifted === 'drawn' && !!ui.find('discardDrawn'))}
-                selected={lifted === 'discard'}
+                hint={!!ui.find('draw', (a) => a.from === 'deck')}
                 onSelect={
-                  lifted === 'drawn' && ui.find('discardDrawn')
-                    ? () => send(ui.find('discardDrawn'))
-                    : ui.canLift('discard')
-                      ? () => setPending(lifted === 'discard' ? NONE : { kind: 'lift', source: 'discard' })
-                      : undefined
+                  ui.find('draw', (a) => a.from === 'deck')
+                    ? () => send(ui.find('draw', (a) => a.from === 'deck'))
+                    : undefined
                 }
               />,
             )}
+            {/* It counts down as the cards leave it, not all at once when the round is dealt. */}
+            <span className="pile-label mono">{view.deckSize + fly.leaving('deck')}</span>
           </div>
-          {quickOpen || throwing ? (
-            <span className="pile-label drop-hint" aria-hidden="true">
-              {t(drag?.hot.includes('discard') ? 'dropHintHot' : 'dropHint')}
-            </span>
-          ) : (
-            <span className={`pile-label${view.quickDiscardOpen ? ' open' : ''}`}>{t('discard')}</span>
-          )}
-        </div>
-        {/* Its own icon, in the column beside the discard: a touch on the discard takes it, so it cannot open this. */}
-        {story && story.cards.length > 0 ? (
-          <StoryButton count={story.cards.filter((c) => !c.takenBy).length} onOpen={() => setShowStory(true)} />
-        ) : null}
-      </section>
-
-      {me ? (
-        <section
-          className={`mine${myTurn ? ' seat-turn' : ''}${drag?.hot.includes(MY_ZONE) ? ' zone-hot' : ''}`}
-          aria-label={t('you')}
-          data-seat={view.me}
-          data-zone="mine"
-        >
-          <div className="seat-head">
-            <span className="seat-who">
-              <Avatar avatar={faceOf(me.id)} size="xs" />
-              <span className="seat-name">{me.name}</span>
-            </span>
-            {view.caller === view.me ? <span className="badge">{t('badgeCaller')}</span> : null}
-            <span className="mono seat-total">{plural('points', me.total)}</span>
-          </div>
-          {seat(me, 'lg')}
-          {holdingMine && !big ? (
-            <div className="held drawn">
-              {drawnCard}
-              <div className="held-words">
-                <span className="held-label">{t('drawnHeld')}</span>
-                {thrownPower ? <ThrownPower power={thrownPower} /> : null}
-              </div>
+          <div className="pile pile-discard">
+            {/* No entrance of its own: the card that lands here flies in (FlightLayer), and a second drop after it
+              read as a flicker (the owner, 2026-10-25). */}
+            <div key={shownDiscard?.id ?? 'empty'}>
+              {carry(
+                { kind: 'discard' },
+                'discard',
+                <CardView
+                  card={shownDiscard}
+                  place="discard"
+                  mark={mark('discard')}
+                  // Not ghosted: the top from before stays in sight until the inbound card lands on it.
+                  empty={!shownDiscard}
+                  label={shownDiscard ? `${t('discard')} : ${cardName(shownDiscard)}` : t('discardEmpty')}
+                  size="md"
+                  // A touch lifts it (nothing is sent until it is put on one of my cards); while I lift the card I
+                  // drew, a touch here throws it.
+                  hint={(ui.canLift('discard') && !lifted) || (lifted === 'drawn' && !!ui.find('discardDrawn'))}
+                  selected={lifted === 'discard'}
+                  onSelect={
+                    lifted === 'drawn' && ui.find('discardDrawn')
+                      ? () => send(ui.find('discardDrawn'))
+                      : ui.canLift('discard')
+                        ? () => setPending(lifted === 'discard' ? NONE : { kind: 'lift', source: 'discard' })
+                        : undefined
+                  }
+                />,
+              )}
             </div>
+            {quickOpen || throwing ? (
+              <span className="pile-label drop-hint" aria-hidden="true">
+                {t(drag?.hot.includes('discard') ? 'dropHintHot' : 'dropHint')}
+              </span>
+            ) : (
+              <span className={`pile-label${view.quickDiscardOpen ? ' open' : ''}`}>{t('discard')}</span>
+            )}
+          </div>
+          {/* Its own icon, in the column beside the discard: a touch on the discard takes it, so it cannot open this. */}
+          {story && story.cards.length > 0 ? (
+            <StoryButton count={story.cards.filter((c) => !c.takenBy).length} onOpen={() => setShowStory(true)} />
           ) : null}
         </section>
-      ) : (
-        // A shared screen between two players: the whole table, every hand face down, in the opponents' row above.
-        <section className="mine mine-empty" aria-label={t('table')} />
-      )}
 
-      <footer className="controls">
-        {/* A power being played is said here too (the owner's pick A, 2026-11-21): in the page's flow, waiting on no
-            animation, so nothing can hide it. */}
-        {livePower && !staged && !claim && !fly.dealing && (livePower.player === view.me || pending.kind === 'none') ? (
-          <div className={`prompt prompt-power${livePower.player === view.me ? ' power-mine' : ''}`} aria-live="polite">
-            <PowerMark power={livePower.power} />
-            <span className="power-words">
-              <small>
-                {livePower.player === view.me
-                  ? t('powerKicker_you')
-                  : t('powerKicker', { name: nameOf(livePower.player) })}
-              </small>
-              <b>
-                {livePower.player === view.me && (pending.kind !== 'none' || view.step === 'reveal')
-                  ? prompt
-                  : powerWords(livePower.power, livePower.player === view.me)}
-              </b>
-            </span>
-          </div>
-        ) : (
-          <p className="prompt" aria-live="polite">
-            {prompt}
-          </p>
-        )}
-        <ActionBar
-          acts={
-            fly.dealing
-              ? []
-              : staged
-                ? [
-                    {
-                      key: 'confirm',
-                      label: t('actConfirm'),
-                      icon: 'keep',
-                      tone: staged.action.type === 'callTamalou' ? 'call' : 'primary',
-                      main: true,
-                      onClick: confirmStaged,
-                    },
-                    cancelAct(dropStaged),
-                  ]
-                : claim === 'who'
-                  ? [
-                      ...whoCanClaim.map((id): Act => ({ key: id, label: nameOf(id), onClick: () => setClaim(id) })),
-                      cancelAct(() => setClaim(null)),
-                    ]
-                  : claim
-                    ? [cancelAct(() => setClaim(null))]
-                    : [
-                        ...actsFor(ui, pending, view, rules.hand.initialPeek.count, send, setPending),
-                        ...(pending.kind === 'none' && whoCanClaim.length > 0
-                          ? [quickAct(() => setClaim('who'), false)]
-                          : []),
-                      ]
-          }
-        />
-      </footer>
-
-      {journalOpen ? (
-        <Journal
-          items={journalFor(
-            journalOf(played, nameOf, view.me),
-            logMode,
-            view.players.filter((p) => !p.eliminated).length,
-          )}
-          mode={logMode}
-          nameOf={nameOf}
-          faceOf={faceOf}
-          onClose={() => setShowLog(false)}
-        />
-      ) : null}
-
-      {paused ? (
-        <PauseCurtain
-          by={paused.by === view.me || !conn.presence ? null : nameOf(paused.by)}
-          canResume={!!conn.setPaused}
-          onResume={() => conn.setPaused?.(false)}
-          onRules={() => setShowRules(true)}
-          onQuit={() => (window.confirm(t('confirmQuit')) ? onQuit() : null)}
-        />
-      ) : null}
-
-      {showStory && story ? (
-        <DiscardStoryPanel
-          story={story}
-          me={view.me}
-          nameOf={nameOf}
-          faceOf={faceOf}
-          onClose={() => setShowStory(false)}
-        />
-      ) : null}
-
-      {showRules ? <RulesPanel rules={rules} onClose={() => setShowRules(false)} /> : null}
-
-      {showDisplay ? (
-        // At the top, over the opponents: my hand stays in sight and changes as the player picks.
-        <Overlay className="overlay-top" labelledBy="display-title" onClose={() => setShowDisplay(false)}>
-          <div className="panel">
-            <div className="panel-head">
-              <h2 id="display-title">{t('display')}</h2>
-              <button type="button" className="ghost" onClick={() => setShowDisplay(false)} ref={focusOnMount}>
-                {t('close')}
-              </button>
-            </div>
-            <HandPicker name="hand-table" />
-            <HandWatch name="watch-table" />
-            <DeckPicker name="deck-table" />
-            {/* Which build this device runs, to tell a phone that kept an old version (2026-11-21). */}
-            <p className="version mono">{BUILD}</p>
-          </div>
-        </Overlay>
-      ) : null}
-
-      <AnimatePresence>
-        {feedback.splash ? (
-          <motion.div
-            key="splash"
-            className="splash"
-            role="status"
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 1.15, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+        {me ? (
+          <section
+            className={`mine${myTurn ? ' seat-turn' : ''}${drag?.hot.includes(MY_ZONE) ? ' zone-hot' : ''}`}
+            aria-label={t('you')}
+            data-seat={view.me}
+            data-zone="mine"
           >
-            <strong>{t('splashTamalou')}</strong>
-            <span>
-              {feedback.splash === view.me ? t('splashByYou') : t('splashBy', { name: nameOf(feedback.splash) })}
-            </span>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+            <div className="seat-head">
+              <span className="seat-who">
+                <Avatar avatar={faceOf(me.id)} size="xs" />
+                <span className="seat-name">{me.name}</span>
+              </span>
+              {view.caller === view.me ? <span className="badge">{t('badgeCaller')}</span> : null}
+              <span className="mono seat-total">{plural('points', me.total)}</span>
+            </div>
+            {seat(me, 'lg')}
+            {holdingMine && !big ? (
+              <div className="held drawn">
+                {drawnCard}
+                <div className="held-words">
+                  <span className="held-label">{t('drawnHeld')}</span>
+                  {thrownPower ? <ThrownPower power={thrownPower} /> : null}
+                </div>
+              </div>
+            ) : null}
+          </section>
+        ) : (
+          // A shared screen between two players: the whole table, every hand face down, in the opponents' row above.
+          <section className="mine mine-empty" aria-label={t('table')} />
+        )}
 
-      {looking ? (
-        <RevealStage
-          key={`${looking.target.player}:${looking.target.slot}:${looking.card.id}`}
-          card={looking.card}
-          place={slotPlace(looking.target)}
-          caption={
-            looking.target.player === view.me
-              ? t('slotMine', { n: looking.target.slot + 1 })
-              : t('slotOf', { n: looking.target.slot + 1, name: nameOf(looking.target.player) })
-          }
-        />
-      ) : null}
-      {front ? (
-        <FrontCard
-          holder={front.holder}
-          name={nameOf(front.holder)}
-          named={!settings.showHands}
-          color={colorOf(front.holder)}
-          card={front.card}
-          label={`${t('drawnBy', { name: nameOf(front.holder) })}${front.card ? ` : ${cardName(front.card)}` : ''}`}
-          ghost={fly.landing.has('drawn')}
-        />
-      ) : null}
-      {big && view.drawn ? (
-        <DrawStage
-          caption={view.drawn.card ? t('drawnCaption', { card: cardName(view.drawn.card) }) : t('drawn')}
-          note={thrownPower ? <ThrownPower power={thrownPower} /> : null}
-        >
-          {drawnCard}
-        </DrawStage>
-      ) : null}
-      {fly.layer}
-
-      {ask ? (
-        <div className="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title">
-          <h2 id="ask-title">{t('dropAsk')}</h2>
-          {ask.map((d) => (
-            <button
-              key={`${d.place}:${d.label.key}`}
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => perform(d)}
+        <footer className="controls">
+          {/* A power being played is said here too (the owner's pick A, 2026-11-21): in the page's flow, waiting on no
+            animation, so nothing can hide it. */}
+          {livePower &&
+          !staged &&
+          !claim &&
+          !fly.dealing &&
+          (livePower.player === view.me || pending.kind === 'none') ? (
+            <div
+              className={`prompt prompt-power${livePower.player === view.me ? ' power-mine' : ''}`}
+              aria-live="polite"
             >
-              {t(d.label.key, { n: d.label.n ?? '', name: d.label.player ? nameOf(d.label.player) : '' })}
-            </button>
-          ))}
-          <button type="button" className="btn" onClick={() => setAsk(null)}>
-            {t('actCancel')}
-          </button>
-        </div>
-      ) : null}
+              <PowerMark power={livePower.power} />
+              <span className="power-words">
+                <small>
+                  {livePower.player === view.me
+                    ? t('powerKicker_you')
+                    : t('powerKicker', { name: nameOf(livePower.player) })}
+                </small>
+                <b>
+                  {livePower.player === view.me && (pending.kind !== 'none' || view.step === 'reveal')
+                    ? prompt
+                    : powerWords(livePower.power, livePower.player === view.me)}
+                </b>
+              </span>
+            </div>
+          ) : (
+            <p className="prompt" aria-live="polite">
+              {prompt}
+            </p>
+          )}
+          <ActionBar
+            acts={
+              fly.dealing
+                ? []
+                : staged
+                  ? [
+                      {
+                        key: 'confirm',
+                        label: t('actConfirm'),
+                        icon: 'keep',
+                        tone: staged.action.type === 'callTamalou' ? 'call' : 'primary',
+                        main: true,
+                        onClick: confirmStaged,
+                      },
+                      cancelAct(dropStaged),
+                    ]
+                  : claim === 'who'
+                    ? [
+                        ...whoCanClaim.map((id): Act => ({ key: id, label: nameOf(id), onClick: () => setClaim(id) })),
+                        cancelAct(() => setClaim(null)),
+                      ]
+                    : claim
+                      ? [cancelAct(() => setClaim(null))]
+                      : [
+                          ...actsFor(ui, pending, view, rules.hand.initialPeek.count, send, setPending),
+                          ...(pending.kind === 'none' && whoCanClaim.length > 0
+                            ? [quickAct(() => setClaim('who'), false)]
+                            : []),
+                        ]
+            }
+          />
+        </footer>
 
-      {view.phase === 'roundOver' || view.phase === 'gameOver' ? (
-        <RoundOver
-          view={view}
-          conn={conn}
-          nameOf={nameOf}
-          onQuit={onQuit}
-          onLeave={quit}
-          onReplay={onReplay}
-          replayLabel={replayLabel}
-          ending={ending}
-          challenge={challenge}
-        />
-      ) : null}
-    </div>
+        {journalOpen ? (
+          <Journal
+            items={journalFor(
+              journalOf(played, nameOf, view.me),
+              logMode,
+              view.players.filter((p) => !p.eliminated).length,
+            )}
+            mode={logMode}
+            nameOf={nameOf}
+            faceOf={faceOf}
+            onClose={() => setShowLog(false)}
+          />
+        ) : null}
+
+        {paused ? (
+          <PauseCurtain
+            by={paused.by === view.me || !conn.presence ? null : nameOf(paused.by)}
+            canResume={!!conn.setPaused}
+            onResume={() => conn.setPaused?.(false)}
+            onRules={() => setShowRules(true)}
+            onQuit={() => (window.confirm(t('confirmQuit')) ? onQuit() : null)}
+          />
+        ) : null}
+
+        {showStory && story ? (
+          <DiscardStoryPanel
+            story={story}
+            me={view.me}
+            nameOf={nameOf}
+            faceOf={faceOf}
+            onClose={() => setShowStory(false)}
+          />
+        ) : null}
+
+        {showRules ? <RulesPanel rules={rules} onClose={() => setShowRules(false)} /> : null}
+
+        {showDisplay ? (
+          // At the top, over the opponents: my hand stays in sight and changes as the player picks.
+          <Overlay className="overlay-top" labelledBy="display-title" onClose={() => setShowDisplay(false)}>
+            <div className="panel">
+              <div className="panel-head">
+                <h2 id="display-title">{t('display')}</h2>
+                <button type="button" className="ghost" onClick={() => setShowDisplay(false)} ref={focusOnMount}>
+                  {t('close')}
+                </button>
+              </div>
+              <HandPicker name="hand-table" />
+              <HandWatch name="watch-table" />
+              <DeckPicker name="deck-table" />
+              {/* Which build this device runs, to tell a phone that kept an old version (2026-11-21). */}
+              <p className="version mono">{BUILD}</p>
+            </div>
+          </Overlay>
+        ) : null}
+
+        <AnimatePresence>
+          {feedback.splash ? (
+            <motion.div
+              key="splash"
+              className="splash"
+              role="status"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 1.15, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+            >
+              <strong>{t('splashTamalou')}</strong>
+              <span>
+                {feedback.splash === view.me ? t('splashByYou') : t('splashBy', { name: nameOf(feedback.splash) })}
+              </span>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+
+        {looking ? (
+          <RevealStage
+            key={`${looking.target.player}:${looking.target.slot}:${looking.card.id}`}
+            card={looking.card}
+            place={slotPlace(looking.target)}
+            caption={
+              looking.target.player === view.me
+                ? t('slotMine', { n: looking.target.slot + 1 })
+                : t('slotOf', { n: looking.target.slot + 1, name: nameOf(looking.target.player) })
+            }
+          />
+        ) : null}
+        {front ? (
+          <FrontCard
+            holder={front.holder}
+            name={nameOf(front.holder)}
+            named={!settings.showHands}
+            color={colorOf(front.holder)}
+            card={front.card}
+            label={`${t('drawnBy', { name: nameOf(front.holder) })}${front.card ? ` : ${cardName(front.card)}` : ''}`}
+            ghost={fly.landing.has('drawn')}
+          />
+        ) : null}
+        {big && view.drawn ? (
+          <DrawStage
+            caption={view.drawn.card ? t('drawnCaption', { card: cardName(view.drawn.card) }) : t('drawn')}
+            note={thrownPower ? <ThrownPower power={thrownPower} /> : null}
+          >
+            {drawnCard}
+          </DrawStage>
+        ) : null}
+        {fly.layer}
+
+        {ask ? (
+          <div className="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+            <h2 id="ask-title">{t('dropAsk')}</h2>
+            {ask.map((d) => (
+              <button
+                key={`${d.place}:${d.label.key}`}
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => perform(d)}
+              >
+                {t(d.label.key, { n: d.label.n ?? '', name: d.label.player ? nameOf(d.label.player) : '' })}
+              </button>
+            ))}
+            <button type="button" className="btn" onClick={() => setAsk(null)}>
+              {t('actCancel')}
+            </button>
+          </div>
+        ) : null}
+
+        {view.phase === 'roundOver' || view.phase === 'gameOver' ? (
+          <RoundOver
+            view={view}
+            conn={conn}
+            nameOf={nameOf}
+            onQuit={onQuit}
+            onLeave={quit}
+            onReplay={onReplay}
+            replayLabel={replayLabel}
+            ending={ending}
+            challenge={challenge}
+          />
+        ) : null}
+      </div>
+    </CardInfoContext.Provider>
   );
 }
 

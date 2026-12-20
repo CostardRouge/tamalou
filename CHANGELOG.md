@@ -12,6 +12,8 @@ code, though the game speaks French first. Codenames are French card words, in a
 
 - A rule for the game master, off by default: «Pouvoir en défausse rapide». A Jack laid on a Jack by a quick discard
   then gives its power too: the player who laid it plays it at once, and the turn it interrupted resumes.
+- Every face-up card at the table now shows in its corner what it is worth under the game's rules, and the icon of
+  its power. It can be switched off in «Affichage» («Points et pouvoirs sur les cartes»).
 
 ### Changed
 
