@@ -53,3 +53,8 @@ Read before touching `apps/web/index.html`, `en/`, `play/`, `jouer/`, `mentions-
 ## Variants (2026-10-17)
 
 Three directions were drawn on a Claude Design canvas (https://claude.ai/artifact/HLFy6j4DoTsqsKTAgeqpZk, private to the owner): A, a round that plays itself; B, play your first round; C, a poster with a hand quiz. **The owner chose B, with C's quiz inserted right after the first block.** A shipped first and was removed; don't bring back a self-playing table without asking.
+
+## The README (2027-01-02)
+
+- **Decision → why**: the README presents the game to players, in French and in pictures, on the model of MeTube Sender's and Sketchbook's (the owner's pick): a won round recorded, three steps, the powers on real cards, the modes, then four phone screens. Everything for developers and the LAN server's settings moved to `CONTRIBUTING.md`. **How to apply**: keep commands, package names and milestones out of the README; it links the domain (`tamalou.steevepommier.com`), never the GitHub Pages copy, which has no rooms.
+- The pictures (`.github/readme/`, WebP) are the real game driven by Playwright like `scripts/screenshots.ts`, cards taken from the rules page so the card theme draws them. The demo is a real round at 1100×760 against two easy bots, `Math.random` seeded with 22 (two red kings, called at 6), the waits cut and the bots sped up in the edit; the clicks are real, the pointer is drawn over the page. Take them again after a visible change to the table, the day's challenge, the path's map, the rules screen or the card picker. Rounded corners are in the files' alpha because GitHub strips CSS.
